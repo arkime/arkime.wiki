@@ -1,0 +1,8 @@
+'[[_TOC_]]
+
+h1. elasticsearch
+h2. Why
+h2. How
+h1. capture
+h2. why
+h2. how
