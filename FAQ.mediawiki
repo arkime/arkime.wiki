@@ -1,4 +1,12 @@
 = Elasticsearch =
+== How many elasticsearch nodes or machines do I need? ==
+
+The answer of course is "it depends".  Factors include how much memory each box has, how many days you want to store meta data for, how fast the disks are, what percentage of the traffic is HTTP, the average transfer rate of all the interfaces, if the sessions are long lived or short lived, how fast response times should be for operators, how many operators are querying at the same time, etc.
+
+A rough guideline for NODES is 1/3 * Number_of_Gigabit_Interfaces * Number_of_Days_of_History.  If you have large machines then you can run multiple nodes per MACHINE.
+
+The good news is it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems you can reduce the number of days of meta data that are stored.  Just use the elastic head interface to delete the oldest sessions-* index.
+
 == Data never gets deleted==
 Make sure you set up the db/daily.sh script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
@@ -6,14 +14,17 @@ Make sure you set up the db/daily.sh script to run once a day, during off peak. 
 If queries are too slow then the easiest fix is to add additional elasticsearch nodes.  
 You should also use the bigdesk http://moloches-machine:9200/_plugin/bigdesk/ and watch the
 heap memory graph, if it is approaching the max it is time to add more nodes or reduce the number
-of days being stored.
+of days being stored. 
+
+Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever have one you should immediate delete the oldest sessions-* index, update the daily.sh script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
 == Adding additional nodes ==
-* After starting the new elasticsearch nodes make sure they show up in bigdesk
+* Use the same elasticsearch.yml file on the new nodes, no changes are usually required
+* After starting the new elasticsearch nodes make sure they show up in bigdesk, if they don't show up check the logs and firewall issues
 * Edit the db/sessions.json file and change the number_of_shards variable to match the new number of nodes
 * Run the update.sh script
 
-NOTE: Today and past days will not take advantage of the new nodes, since by default Moloch uses the number of shardes equal to the number of nodes.
+NOTE: Today and past days will NOT take advantage of the new nodes.  Only NEW sessions-* indexes will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
 
 == How to enable elastic search replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
@@ -24,9 +35,9 @@ To fix future days
 
 == Elasticsearch crashed and now won't return green ==
 Make sure all the nodes are actually running by checking bigdesk.
-First of all you should make sure to wait at least 5-10 minutes after restarting before giving up.
-Most likely cause is the _state directory is missing.  
-If you can live without the ENTIRE day that isn't going green the easiest solution is to use elastic head to just delete the day. http://moloches-machine:9200/_plugin/head/
+Before starting to scream, make sure to wait at least 5-10 minutes after restarting before giving up.
+The most likely cause is the _state directory is missing for various shards.
+If you can live without the ENTIRE day that isn't going green the easiest solution is to use elastic head to just delete the day, the sessions-* index. http://moloches-machine:9200/_plugin/head/
 
 If you want to try and recover the rest of the day then you need
 * Find the machines with the missing index
