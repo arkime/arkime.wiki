@@ -2,7 +2,7 @@
 == Data never gets deleted==
 Make sure you set up the db/daily.sh script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
-== When do I add addition nodes?==
+== When do I add additional nodes?  Why are queries slow?==
 If queries are too slow then the easiest fix is to add additional elasticsearch nodes.  
 You should also use the bigdesk http://moloches-machine:9200/_plugin/bigdesk/ and watch the
 heap memory graph, if it is approaching the max it is time to add more nodes or reduce the number
