@@ -1,1 +1,3 @@
-Welcome to the moloch wiki!
+Welcome to the Moloch wiki!
+
+[[FAQ]]
