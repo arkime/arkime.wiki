@@ -58,3 +58,8 @@ Need to check disk IO (iostat -xm 5) and CPU utilization/interrupts
 = Viewer =
 == Where do I learn more about the expressions available ==
 Click on the owl
+
+== Map counts are wrong ==
+* The source and destination ips are each counted, so the map should total twice the number of sessions
+* Currently elasticsearch only has accurate counts up to 2 billion uniques
+* Some countries aren't shown, but can still be searched using their ISO-3
