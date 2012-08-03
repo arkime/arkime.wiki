@@ -1,1 +1,1 @@
-[[MolochArch.gif]]
+[[MolochArch.png]]
