@@ -49,7 +49,7 @@ If you want to try and recover the rest of the day then you need
 == Why am I dropping packets? ==
 Need to check disk IO (iostat -xm 5) and CPU utilization/interrupts
 * If using RAID 5 make sure you have write cache enabled on the RAID card
-** Adaptec Example: arcconf 1 LOGICALDRIVE 1 WBB
+** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
 * Make sure you use taskset to give moloch-capture its own CPU 
 * Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
 * Make sure other processes aren't using the same CPU as moloch-capture
