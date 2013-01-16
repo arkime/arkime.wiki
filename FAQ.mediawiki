@@ -21,17 +21,16 @@ Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever
 == Adding additional nodes ==
 * Use the same elasticsearch.yml file on the new nodes, no changes are usually required
 * After starting the new elasticsearch nodes make sure they show up in bigdesk, if they don't show up check the logs and firewall issues
-* Edit the db/sessions.json file and change the number_of_shards variable to match the new number of nodes
-* Run the update.sh script
+* Run the "db/db.pl <ESHOST:ESPORT> upgrade" script
 
-NOTE: Today and past days will NOT take advantage of the new nodes.  Only NEW sessions-* indexes will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
+NOTE: Today and past days will NOT take advantage of the new nodes.  Only FUTURE days (sessions-* indexes) will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
 
 == How to enable elastic search replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
 
 To fix future days
-* Edit the db/sessions.json file and change the number_of_replicas from 0 to 1
-* Run the update.sh script
+* Edit the db/db.pl file and change the number_of_replicas from 0 to 1
+* Run the "db/db.pl <ESHOST:ESPORT> upgrade" script
 
 == Elasticsearch crashed and now won't return green ==
 Make sure all the nodes are actually running by checking bigdesk.
@@ -43,6 +42,8 @@ If you want to try and recover the rest of the day then you need
 * Find the machines with the missing index
 * Check to see if the shard even exists (For example shard 4 on 120715 would live in /disk1/data/Moloch/nodes/0/indices/sessions-120715/4)
 * If that directory is missing you need to create it by copying a empty version of the same directory from a temporary elastic search instance.
+
+Upgrade to 0.19.10 or later which seems to fix this issue
 
 = Capture =
 
