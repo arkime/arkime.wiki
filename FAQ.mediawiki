@@ -55,7 +55,7 @@ Need to check disk IO (iostat -xm 5) and CPU utilization/interrupts
 * Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
 * Make sure other processes aren't using the same CPU as moloch-capture
 * For ifdrop's increase the ring buffer using ethtool -g to view maximum and ethtool -G to set
-
+== How do I import existing PCAPs? ==
 = Viewer =
 == Where do I learn more about the expressions available ==
 Click on the owl
