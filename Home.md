@@ -2,6 +2,6 @@ Welcome to the Moloch wiki!
 
 [[FAQ]]
 
-[[Multi host deployment]]
+[[Multiple-Host-HOWTO]]
 
 [[Architecture]]
