@@ -74,3 +74,15 @@ Click on the owl
 * The source and destination ips are each counted, so the map should total twice the number of sessions
 * Currently elasticsearch only has accurate counts up to 2 billion uniques
 * Some countries aren't shown, but can still be searched using their ISO-3
+
+== Browser security exception/replacing cert ==
+By default the easybutton-singlehost.sh script creates a self signed cert.  This will cause good browsers to throw a security exception.
+
+=== Quick Fix ===
+Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with this google query https://www.google.com/search?q=adding+a+self+signed+certificate for suggestions on your browser 
+
+=== Correct Fix ===
+* Contact your pki folks and ask for a new cert, or purchase one 
+* if you will have multiple viewer machines (or think you will) it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it
+* Replace the /data/moloch/etc/moloch.crt and moloch.key files on all the viewer nodes
+* Restart the viewer (node) process
