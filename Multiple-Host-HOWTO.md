@@ -58,8 +58,8 @@ curl -XPOST http://localhost:9200/_shutdown
 NOTE: Today and past days will NOT take advantage of the new nodes. Only FUTURE days (sessions-* indexes) will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
 
 * Edit elasticsarch.yml file
-** Change gateway.recover_after_nodes and gateway.expected_nodes to the total number of nodes
-** Update discovery.zen.ping.unicast.hosts with up to 4 node names
+ * Change gateway.recover_after_nodes and gateway.expected_nodes to the total number of nodes
+ * Update discovery.zen.ping.unicast.hosts with up to 4 node names
 * Start new nodes
 * Verify the new elasticsearch show up in bigdesk, if they don't show up check the logs and firewall issues
 * Upgrade DB by running the "db/db.pl upgrade" script
