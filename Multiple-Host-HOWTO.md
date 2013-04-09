@@ -2,7 +2,7 @@ Going from a single host to a multiple host deployment isn't too difficult.
 
 # Moving ElasticSearch
 
-The single node you have now can be moved to a new machine, or left in place.
+The single node can be moved to a new machine, or left in place.
 
 * Shutdown the node
  
@@ -19,7 +19,7 @@ ps aux | grep elastic
  ```
 tar cvzf /tmp/moloch_all.tgz /data/moloch
  ```
-* Copy tar file to new machine and untar
+* Copy tar file to new machine and untar.  NOTE: Only copy the data directory to one new machine, not all the new machines.
  
  ```
 scp /tmp/moloch_all.tgz newmachine:/tmp
@@ -28,15 +28,13 @@ scp /tmp/moloch_all.tgz newmachine:/tmp
 ## Give ES enough memory
 edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZE to about 2/3 the amount of the free memory you have.  This leaves 1/3 for the disk cache
 
-Follow the instructions below about opening up
-
 # Open up ElasticSearch 
 
 Modify your central ElasticSearch cluster (single node at this point) config so that it listens to your local network.  Security of your ES cluster is your responsibility!  If you expose ElasticSearch publicly, bad things are easy to accomplish.
 
 * Edit '/data/moloch/etc/elasticsearch.yml'
-** Change network.bind_host from 127.0.0.1 to 0.0.0.0
-** Change discovery.zen.ping.unicast.hosts from localhost to the fqdn
+ * Change network.bind_host from 127.0.0.1 to 0.0.0.0
+ * Change discovery.zen.ping.unicast.hosts from localhost to the fqdn
 * Shutdown your ElasticSearch cluster (execute on your central ES node).  Restarting ES like this is a one time action only necessary in order to modify its architecture to expose the ES tier for growth and accessibility to other moloch-capture processes across a network.
  
  ```
