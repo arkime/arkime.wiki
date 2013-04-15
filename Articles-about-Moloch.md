@@ -1,0 +1,8 @@
+* [http://www.tekdefense.com/news/2013/3/10/tektip-ep24-moloch.html](http://www.tekdefense.com/news/2013/3/10/tektip-ep24-moloch.html)
+
+* [http://www.securitytube.net/video/7108](http://www.securitytube.net/video/7108)
+
+* [http://blog.alejandronolla.com/2013/04/06/moloch-capturing-and-indexing-network-traffic-in-realtime/](http://blog.alejandronolla.com/2013/04/06/moloch-capturing-and-indexing-network-traffic-in-realtime/)
+
+* [http://www.rsreese.com/running-moloch/](http://www.rsreese.com/running-moloch/)
+
