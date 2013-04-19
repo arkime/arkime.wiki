@@ -70,6 +70,10 @@ See ${moloch_dir}/bin/moloch-capture --help for more info
 == Where do I learn more about the expressions available ==
 Click on the owl
 
+== SPI View tab missing ==
+
+The SPI View tab requires that elasticsearch version 0.90 RC2 or later be installed.
+
 == Map counts are wrong ==
 * The source and destination ips are each counted, so the map should total twice the number of sessions
 * Currently elasticsearch only has accurate counts up to 2 billion uniques
