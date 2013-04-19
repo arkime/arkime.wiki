@@ -3,7 +3,7 @@
 
 The answer of course is "it depends".  Factors include how much memory each box has, how many days you want to store meta data for, how fast the disks are, what percentage of the traffic is HTTP, the average transfer rate of all the interfaces, if the sessions are long lived or short lived, how fast response times should be for operators, how many operators are querying at the same time, etc.
 
-A rough guideline for NODES is 1/3 * Number_of_Gigabit_Interfaces * Number_of_Days_of_History.  If you have large machines then you can run multiple nodes per MACHINE.
+A rough guideline for NODES is 1/4 * Number_of_Gigabit_Interfaces * Number_of_Days_of_History.  If you have large machines then you can run multiple nodes per MACHINE.
 
 The good news is it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems you can reduce the number of days of meta data that are stored.  Just use the elastic head interface to delete the oldest sessions-* index.
 
