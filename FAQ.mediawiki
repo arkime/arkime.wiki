@@ -94,5 +94,4 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 === Cert Install for Single Host Setup ===
 *  Send your data/moloch/etc/moloch.csr file to your ssl folks.  They will give you a CRT file back.
 *  Overwrite data/moloch/etc/moloch.crt with the file you received.
-*  Reboot (not sure if this is necessary)
-*  Restart the Moloch processes
+*  Restart viewer process
