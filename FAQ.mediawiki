@@ -87,11 +87,7 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 
 === Correct Fix ===
 * Contact your pki folks and ask for a new cert, or purchase one
-* if you will have multiple viewer machines (or think you will) it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it
+** They may require a csr, you can use the /data/moloch/etc/moloch.csr file or create a new one
+** if you will have multiple viewer machines (or think you will) it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it
 * Replace the /data/moloch/etc/moloch.crt and moloch.key files on all the viewer nodes
 * Restart the viewer (node) process
-
-=== Cert Install for Single Host Setup ===
-*  Send your data/moloch/etc/moloch.csr file to your ssl folks.  They will give you a CRT file back.
-*  Overwrite data/moloch/etc/moloch.crt with the file you received.
-*  Restart viewer process
