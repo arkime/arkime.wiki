@@ -1,3 +1,15 @@
+= General =
+== How do I reset Moloch? ==
+
+First shutdown any running viewer or capture processes so no new data is recorded, leave elasticsearch running.
+
+To delete all the SPI data stored in elasticsearch use the db.pl script with either the init or wipe command.  The only different between the two commands is that wipe leaves the added users so they don't need to be re-added.
+
+    /data/moloch/db/db.pl ESHOST:ESPORT wipe
+
+Now you need to delete the pcap files, which are just stored on the file system in raw format.  This you need to do on all the capture machines
+    /bin/rm -f /data/moloch/raw/*
+
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
 
