@@ -55,7 +55,23 @@ If you want to try and recover the rest of the day then you need
 * Check to see if the shard even exists (For example shard 4 on 120715 would live in /disk1/data/Moloch/nodes/0/indices/sessions-120715/4)
 * If that directory is missing you need to create it by copying a empty version of the same directory from a temporary elastic search instance.
 
-Upgrade to 0.19.10 or later which seems to fix this issue
+Upgrade to 0.20.6 or later which seems to fix this issue
+
+== How do I upgrade Elastic Search? ==
+
+If using a multi node elastic search cluster you must shutdown the entire cluster and restart the entire cluster with the new version.  Current versions of elastic search do not handle mismatch versions.
+
+* Download latest elasticsearch from http://www.elasticsearch.org/downloads/
+* Un compress archive and move into /data/moloch (if using single host config)
+* Install recommended plugins
+    cd elasticsearch-NEWVERSION
+    bin/plugin -install mobz/elasticsearch-head
+    bin/plugin -install lukas-vlcek/bigdesk
+* edit the ES start script so it has the correct version, /data/moloch/bin/run_es.sh (if using single hostconfig)
+* Shutdown current elasticsearch node
+    curl -XPOST http://localhost:9200/_shutdown
+* Start the new version back up
+    /data/moloch/bin/run_es.sh
 
 = Capture =
 
