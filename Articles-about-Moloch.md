@@ -7,3 +7,5 @@
 * [http://www.rsreese.com/running-moloch/](http://www.rsreese.com/running-moloch/)
 
 * [http://bigsnarf.wordpress.com/2013/04/26/aol-moloch-is-pcap-elasticsearch-full-packet-search/](http://bigsnarf.wordpress.com/2013/04/26/aol-moloch-is-pcap-elasticsearch-full-packet-search/)
+
+* [http://blog.alejandronolla.com/2013/05/29/moloch-erasing-data-and-restore-database/](http://blog.alejandronolla.com/2013/05/29/moloch-erasing-data-and-restore-database/)
