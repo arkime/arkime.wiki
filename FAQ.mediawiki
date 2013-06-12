@@ -94,6 +94,29 @@ For an entire directory, use -R [pcap directory]
 See ${moloch_dir}/bin/moloch-capture --help for more info
 
 
+==How do I monitor multiple interfaces?==
+A capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes. 
+* Since by default moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Usually appending a, b, c, ... or the interface number to the hostname is a good method.
+* edit the /data/moloch/etc/config.ini and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section the only thing thing that MUST be set is the interface item.  It is also common if running a cluster of elasticsearch nodes to have each moloch node talk to a different elasticsearch node. 
+ [moloch-m01a]
+ interface=eth2
+ [moloch-m01b]
+ interface=eth5
+* create two start up scripts, you will now need to specify the moloch node name with the -n option and change the log files so they are separate.
+ TDIR=/data/moloch
+ cd ${TDIR}/bin
+ /bin/rm -f ${TDIR}/capturea.log.old
+ /bin/mv ${TDIR}/logs/capturea.log ${TDIR}/logs/capturea.log.old
+ ${TDIR}/bin/moloch-capture -n moloch-m01a -c ${TDIR}/etc/config.ini > ${TDIR}/logs/capturea.log 2>&1
+
+and
+
+ TDIR=/data/moloch
+ cd ${TDIR}/bin
+ /bin/rm -f ${TDIR}/captureb.log.old
+ /bin/mv ${TDIR}/logs/captureb.log ${TDIR}/logs/captureb.log.old
+ ${TDIR}/bin/moloch-capture -n moloch-m01b -c ${TDIR}/etc/config.ini > ${TDIR}/logs/captureb.log 2>&1
+* Add both scripts to inittab or upstart
 = Viewer =
 == Where do I learn more about the expressions available ==
 Click on the owl
