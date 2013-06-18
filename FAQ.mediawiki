@@ -121,6 +121,9 @@ and
 == Where do I learn more about the expressions available ==
 Click on the owl
 
+== Exported pcap files are corrupt, sometimes session detail fails ==
+* Most common problem is that the timestamps between the moloch machines are different.  Make sure ntp is running everywhere, or that the time stamps are in sync.
+
 == SPI View tab missing ==
 
 The SPI View tab requires that elasticsearch version 0.90 RC2 or later be installed.
