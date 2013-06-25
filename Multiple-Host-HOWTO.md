@@ -68,7 +68,7 @@ NOTE: Today and past days will NOT take advantage of the new nodes. Only FUTURE 
  ```
 curl -XPOST http://localhost:9200/_shutdown
  ```
-* Start all nodes, ES can be flaky if starting up the entire cluster at once, it is usually best to start a single node (one of the nodes listed in discovery.zen.ping.unicast.hosts) and wait 10 seconds before starting the rest of the nodes.
+* Start all nodes (or just the new ones if you didn't issue the shutdown), ES can be flaky if starting up the entire cluster at once, it is usually best to start a single node (one of the nodes listed in discovery.zen.ping.unicast.hosts) and wait 10 seconds before starting the rest of the nodes.
  ```
 /data/moloch/bin/run_es.sh
  ```
