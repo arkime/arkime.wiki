@@ -31,11 +31,7 @@ of days being stored.
 Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever have one you should immediate delete the oldest sessions-* index, update the daily.sh script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
 == Adding additional nodes ==
-* Use the same elasticsearch.yml file on the new nodes, no changes are usually required
-* After starting the new elasticsearch nodes make sure they show up in bigdesk, if they don't show up check the logs and firewall issues
-* Run the "db/db.pl <ESHOST:ESPORT> upgrade" script
-
-NOTE: Today and past days will NOT take advantage of the new nodes.  Only FUTURE days (sessions-* indexes) will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
+See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
 == How to enable elastic search replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
