@@ -1,10 +1,10 @@
-Going from a single host to a multiple host deployment isn't too difficult.
+Going from a single host to a multiple host deployment isn't too difficult.  The biggest issues are around opening up elasticsearch to more then just localhost and getting the elasticsearch configuration right.  These instructions assume you've used the easybutton scripts to create a single machine moloch cluster and installed everything into /data/moloch.
 
 # Moving ElasticSearch
 
-The single node can be moved to a new machine, or left in place.
+If you still have the single node elasticsearch you can either leave it in place and add more elasticsearch nodes to the cluster OR move it to a new machine first.  If you choose to move it here are some basic instructions for moving.
 
-* Shutdown the node
+* Shutdown the cluster
  
  ```
 curl -XPOST http://localhost:9200/_shutdown
@@ -19,18 +19,18 @@ ps aux | grep elastic
  ```
 tar cvzf /tmp/moloch_all.tgz /data/moloch
  ```
-* Copy tar file to new machine and untar.  NOTE: Only copy the data directory to one new machine, not all the new machines.
+* Copy tar file to new machine and untar.  NOTE: Only copy the /data/moloch/data directory to ONE new machine, not all the new machines.
  
  ```
 scp /tmp/moloch_all.tgz newmachine:/tmp
  ```
 
 ## Give ES enough memory
-edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZE to about 2/3 the amount of the free memory you have.  This leaves 1/3 for the disk cache
+On the NEW machine edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZE to about 2/3 the amount of the free memory you have.  This leaves 1/3 for the disk cache
 
 # Open up ElasticSearch 
 
-Modify your central ElasticSearch cluster (single node at this point) config so that it listens to your local network.  Security of your ES cluster is your responsibility!  If you expose ElasticSearch publicly, bad things are easy to accomplish.
+The easybutton scripts by default lock down elasticsearch to the local machine.  If there will be multiple machines in the elasticsearch cluster you will need modify your central ElasticSearch cluster (single node at this point) config so that it listens to your local network.  Security of your ES cluster is your responsibility!  If you expose ElasticSearch to the internet at large, bad things are easy to accomplish.
 
 * Edit '/data/moloch/etc/elasticsearch.yml'
  * Change network.bind_host from 127.0.0.1 to 0.0.0.0
@@ -58,7 +58,7 @@ If you've already followed the opening up instructions you don't have to shutdow
 
 NOTE: Today and past days will NOT take advantage of the new nodes. Only FUTURE days (sessions-* indexes) will use the new nodes since by default Moloch uses the number of shardes equal to the number of nodes.
 
-* Edit elasticsearch.yml file - ALL ES nodes should have the SAME yml file
+* Edit elasticsearch.yml file - ALL ES nodes should have the SAME yml file, unless you are running a separate no data master.
  * Change network.bind_host from 127.0.0.1 to 0.0.0.0
  * Change discovery.zen.ping.unicast.hosts from localhost to the fqdn
  * Change gateway.recover_after_nodes and gateway.expected_nodes to the TOTAL number of ES nodes
@@ -82,7 +82,7 @@ http://moloches.fqdn:9200/_plugin/bigdesk/
 curl -XPOST 'http://bad-moloch-node.fqdn:9200/_cluster/nodes/_local/_shutdown'
  ```
 
-* Upgrade DB by running the "db/db.pl upgrade" script.  Make sure the number of ES nodes it sees is correct.
+* Upgrade DB by running the "db/db.pl ESHOST:ESPORT upgrade" script.  Make sure the number of ES nodes it sees is correct.  You only need to do this on ONE ES node.
 
 
 
@@ -93,7 +93,7 @@ Assuming you have identical/similar gear, you don't have to build everything fro
 * Create a tarball of deps from your current build.
  
  ```
-tar cvfz /tmp/moloch_and_nodejs.tgz --exclude /data/moloch/elasticsearch* --exclude 'data/moloch/data' /data/moloch/
+tar cvfz /tmp/moloch_and_nodejs.tgz --exclude /data/moloch/elasticsearch* --exclude '/data/moloch/data' /data/moloch/
  ```
 
 * Copy tarball to machines
