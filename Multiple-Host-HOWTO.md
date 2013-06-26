@@ -63,7 +63,7 @@ NOTE: Today and past days will NOT take advantage of the new nodes. Only FUTURE 
  * Change gateway.recover_after_nodes and gateway.expected_nodes to the TOTAL number of ES nodes
  * Update discovery.zen.ping.unicast.hosts with up to 4 ES node names.
  * Copy the elasticsearch.yml file to all ES nodes
-*  Read section aboue about giving ES enough memory 
+* Read section aboue about [Give ES enough memory](#give-es-enough-memory) 
 * Shutdown current nodes (required if ES was not previously opened up)
  ```
 curl -XPOST http://localhost:9200/_shutdown
