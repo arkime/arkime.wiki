@@ -2,7 +2,7 @@ Going from a single host to a multiple host deployment isn't too difficult.  The
 
 # Moving ElasticSearch
 
-If you still have the single node elasticsearch you can either leave it in place and add more elasticsearch nodes to the cluster OR move it to a new machine first.  If you choose to move it here are some basic instructions for moving.
+If you still have the single node elasticsearch you can either leave it in place and add more elasticsearch nodes to the cluster OR move it to a new machine first.  If you choose to move it here are some basic instructions for moving, otherwise you can skip this step.  For big elasticsearch clusters it is recommended that you use REAL java.
 
 * Shutdown the cluster
  
@@ -26,11 +26,11 @@ scp /tmp/moloch_all.tgz newmachine:/tmp
  ```
 
 ## Give ES enough memory
-On the NEW machine edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZE to about 2/3 the amount of the free memory you have.  This leaves 1/3 for the disk cache
+On the NEW machine(s) edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZE to about 2/3 the amount of the free memory you have, up to 30G.  This leaves 1/3 for the disk cache.  In general you don't want to give ES more then 30G so that it can use Compressed OOPs.  Our current recommendations - 32G of memory run 1 22G node, 48G of memory run 1 30G node, 64G of memory run 2 22G nodes, 96G of memory run 2 30G nodes.  Use REAL java for big clusters, and uncomment the UseCompressedOops line in the run_es.sh file.
 
 # Open up ElasticSearch 
 
-The easybutton scripts by default lock down elasticsearch to the local machine.  If there will be multiple machines in the elasticsearch cluster you will need modify your central ElasticSearch cluster (single node at this point) config so that it listens to your local network.  Security of your ES cluster is your responsibility!  If you expose ElasticSearch to the internet at large, bad things are easy to accomplish.
+The easybutton scripts by default locks down elasticsearch to the local machine.  If there will be multiple machines in the elasticsearch cluster you will need modify your central ElasticSearch cluster (single node at this point) config so that it listens to your local network.  Security of your ES cluster is your responsibility!  If you expose ElasticSearch to the internet at large, bad things are easy to accomplish.
 
 * Edit '/data/moloch/etc/elasticsearch.yml'
  * Change network.bind_host from 127.0.0.1 to 0.0.0.0
@@ -60,10 +60,10 @@ NOTE: Today and past days will NOT take advantage of the new nodes. Only FUTURE 
 
 * Edit elasticsearch.yml file - ALL ES nodes should have the SAME yml file, unless you are running a separate no data master.
  * Change network.bind_host from 127.0.0.1 to 0.0.0.0
- * Change discovery.zen.ping.unicast.hosts from localhost to the fqdn
  * Change gateway.recover_after_nodes and gateway.expected_nodes to the TOTAL number of ES nodes
  * Update discovery.zen.ping.unicast.hosts with up to 4 ES node names.
  * Copy the elasticsearch.yml file to all ES nodes
+*  Read section aboue about giving ES enough memory 
 * Shutdown current nodes (required if ES was not previously opened up)
  ```
 curl -XPOST http://localhost:9200/_shutdown
