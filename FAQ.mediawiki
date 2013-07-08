@@ -141,3 +141,6 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 ** if you will have multiple viewer machines (or think you will) it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it
 * Replace the /data/moloch/etc/moloch.crt and moloch.key files on all the viewer nodes
 * Restart the viewer (node) process
+
+==What browsers are supported?==
+Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac so it gets the most attention.  Firefox on Windows is used heavily by the analysts.  Currently no testing or development is done with IE or Opera.
