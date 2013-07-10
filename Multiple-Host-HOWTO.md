@@ -2,7 +2,7 @@ Going from a single host to a multiple host deployment isn't too difficult.  The
 
 # Moving ElasticSearch
 
-If you still have the single node elasticsearch you can either leave it in place and add more elasticsearch nodes to the cluster OR move it to a new machine first.  If you choose to move it here are some basic instructions for moving, otherwise you can skip this step.  For big elasticsearch clusters it is recommended that you use REAL java.
+If you still have the single node elasticsearch you can either leave it in place and add more elasticsearch nodes to the cluster OR move it to a new machine first.  If you choose to move it here are some basic instructions for moving, otherwise you can skip this step.  For big elasticsearch clusters it is recommended that you use REAL Java 7.
 
 * Shutdown the cluster
  
