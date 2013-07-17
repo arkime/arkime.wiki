@@ -144,3 +144,13 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 
 ==What browsers are supported?==
 Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac so it gets the most attention.  Firefox on Windows is used heavily by the analysts.  Currently no testing or development is done with IE or Opera.
+
+==Viewer doesn't run after upgrading node.js==
+The packages that viewer depends on must be reinstalled after upgrading node.js on a machine.
+```
+cd /data/moloch/viewer
+mv node_modules node_modules.save
+npm cache clean
+npm install
+```
+
