@@ -72,10 +72,24 @@ If using a multi node elastic search cluster you must shutdown the entire cluste
 = Capture =
 
 == Why am I dropping packets? ==
-Need to check disk IO (iostat -xm 5) and CPU utilization/interrupts
+
+The most common reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
+
+* Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you need
+** At least 5 spindles if using a RAID 5 card with write cache enabled
+** At least 15 spindles (or more) if using a RAID 5 card with write cache disabled
+* Make sure your RAID card can actually handle the write rate, many onboard RAID controllers can not handle sustained 1G write rates
+* Switch to RAID 0 from RAID 5 if you can live with the data loss on a single disk failure
+
+To check your disk IO run ```iostat -xm 5``` and look at the following
+* wMB/s will give you the current write rate, does it match up with what you expect?
+* avgqu-sz should be near or less then 1, otherwise linux is queueing instead of doing
+* await should be near or less then 10, otherwise the IO system is slow, which will slow moloch-capture down
+
+Other things to do/check
 * If using RAID 5 make sure you have write cache enabled on the RAID card
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
-* Make sure you use taskset to give moloch-capture its own CPU 
+* Use taskset to give moloch-capture its own CPU 
 * Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
 * Make sure other processes aren't using the same CPU as moloch-capture
 * For ifdrop's increase the ring buffer using ethtool -g to view maximum and ethtool -G to set
@@ -153,4 +167,3 @@ mv node_modules node_modules.save
 npm cache clean
 npm install
 ```
-
