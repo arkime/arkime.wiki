@@ -81,7 +81,7 @@ The most common reason is the disk IO subsystem can't keep up which is causing m
 * Make sure your RAID card can actually handle the write rate, many onboard RAID controllers can not handle sustained 1G write rates
 * Switch to RAID 0 from RAID 5 if you can live with the data loss on a single disk failure
 
-To check your disk IO run ```iostat -xm 5``` and look at the following
+To check your disk IO run <code>iostat -xm 5</code> and look at the following
 * wMB/s will give you the current write rate, does it match up with what you expect?
 * avgqu-sz should be near or less then 1, otherwise linux is queueing instead of doing
 * await should be near or less then 10, otherwise the IO system is slow, which will slow moloch-capture down
@@ -97,11 +97,11 @@ Other things to do/check
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
 
-* ${moloch_dir}/bin/moloch-capture -c [config_file] -r [pcap_file]
+<code>${moloch_dir}/bin/moloch-capture -c [config_file] -r [pcap_file]</code>
 
 For an entire directory, use -R [pcap directory]
 
-See ${moloch_dir}/bin/moloch-capture --help for more info
+See <code>${moloch_dir}/bin/moloch-capture --help</code> for more info
 
 
 ==How do I monitor multiple interfaces?==
