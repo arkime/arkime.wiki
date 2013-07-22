@@ -75,6 +75,7 @@ If using a multi node elastic search cluster you must shutdown the entire cluste
 
 The most common reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
 
+* Don't run capture and elasticsearch on the same machine
 * Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you need
 ** At least 5 spindles if using a RAID 5 card with write cache enabled
 ** At least 15 spindles (or more) if using a RAID 5 card with write cache disabled
