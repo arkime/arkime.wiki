@@ -79,8 +79,13 @@ The most common reason is the disk IO subsystem can't keep up which is causing m
 * Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you need
 ** At least 5 spindles if using a RAID 5 card with write cache enabled
 ** At least 15 spindles (or more) if using a RAID 5 card with write cache disabled
-* Make sure your RAID card can actually handle the write rate, many onboard RAID controllers can not handle sustained 1G write rates
-* Switch to RAID 0 from RAID 5 if you can live with the data loss on a single disk failure
+* Make sure your RAID card can actually handle the write rate, many onboard RAID 5 controllers can not handle sustained 1G write rates
+* Switch to RAID 0 from RAID 5 if you can live with the TOTAL data loss on a single disk failure
+
+If using EMC for disks
+* Make sure write cache is enabled for the LUNs
+* If it is a CX with SATA drives, RAID-3 is optimized for large sequential I/O
+* Monitor EMC lun queue depth, may be too many hosts sharing it
 
 To check your disk IO run <code>iostat -xm 5</code> and look at the following
 * wMB/s will give you the current write rate, does it match up with what you expect?
