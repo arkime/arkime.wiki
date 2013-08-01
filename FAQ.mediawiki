@@ -112,12 +112,13 @@ See <code>${moloch_dir}/bin/moloch-capture --help</code> for more info
 
 ==How do I monitor multiple interfaces?==
 A capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes. 
-* Since by default moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Usually appending a, b, c, ... or the interface number to the hostname is a good method.
+* Since by default moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
 * edit the /data/moloch/etc/config.ini and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section the only thing thing that MUST be set is the interface item.  It is also common if running a cluster of elasticsearch nodes to have each moloch node talk to a different elasticsearch node. 
  [moloch-m01a]
  interface=eth2
  [moloch-m01b]
  interface=eth5
+* If <code>hostname</code> on the machine doesn't return a FQDN you'll also need to set a viewUrl
 * create two start up scripts, you will now need to specify the moloch node name with the -n option and change the log files so they are separate.
  TDIR=/data/moloch
  cd ${TDIR}/bin
@@ -172,4 +173,20 @@ cd /data/moloch/viewer
 mv node_modules node_modules.save
 npm cache clean
 npm install
+```
+==Error: getaddrinfo EADDRINFO==
+This seems to be caused when proxying requests from one viewer node to another and the machines don't use FQDNs for their hostnames and the short hostnames are not resolvable by DNS.  You can check if your machine uses FQDNs by running the <code>hostname</code> command.  There are several options to resolve the error
+# Configure the OS to use FQDNs
+# Make it so DNS can resolve the shortnames or add the shortnames to the hosts file
+# Edit config.ini and add a viewUrl for each node.  This part of the config file must be the same on all machines.  (We recommend you just use the same config file everywhere).  Example:
+```
+[node1_eth0]
+interface=eth0
+viewUrl=http://node1.fqdn
+[node1_eth1]
+interface=eth1
+viewUrl=http://node1.fqdn
+[node2]
+interface=eth1
+viewUrl=http://node2.fqdn
 ```
