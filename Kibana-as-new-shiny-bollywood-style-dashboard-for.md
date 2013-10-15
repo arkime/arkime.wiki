@@ -66,7 +66,7 @@ To _fix _ that we add new map for cabana ...
 * Click tab header 'index'
 * Select from 'Timestamping' day
 * Now you should see 'Index pattern' : _[logstash-]YYYY.MM.DD_
-* Replace it to **[sessions-]YYMMDD**
+* Change it to **[sessions-]YYMMDD**
 * Click tab header 'timepicker'
 * You should see Time Field: _@timestamp_
 * Replace it to **fpd**
@@ -90,7 +90,7 @@ To _fix _ that we add new map for cabana ...
 * Select 'select panel type' _ map_
 * Set 'field' to **g1**
 * Select from map list 'world_en'
-* Click 'add panel' and close'
+* Click 'add panel' and 'close'
 * Empty world map should appear right to the chart with running spinner
 * Wait for spinner to stop
 * Hover over the map....
