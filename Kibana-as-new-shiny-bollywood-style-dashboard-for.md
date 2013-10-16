@@ -56,7 +56,13 @@ To _fix _ that we add new map for cabana ...
 
 * Point your browser at your shiny new installation
 
-`http://192.168.1.2/kibana3/src`
+`http://192.168.1.2/kibana3/`
+
+* You should see big "Oops. Looks like you've upgraded from an old version"
+
+* Click _src/_ link 
+
+`http://192.168.1.2/kibana3/src/index.html`
 
 * Scroll down and click on "Blank Dashboard"
 
