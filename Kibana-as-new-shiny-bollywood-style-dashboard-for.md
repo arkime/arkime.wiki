@@ -103,7 +103,21 @@ To _fix _ that we add new map for cabana ...
 
 
  
+# Troubleshoot
 
+* cant get clone working
+
+> try http://www.elasticsearch.org/overview/kibana/installation/
+
+### Map
+
+* cant see **world_en** in map selection list
+
+> did you refresh page - angular does heavy inside browser caching - close all 'kibana tabs' and open new window
+
+* got javascript error 
+
+> did you spell it all same, filename is map.**world_en**.js and in editor.html there is ng-options="f for f in ['world','**world_en**','europe','usa']" and in map.world_en.js is $.fn.vectorMap('addMap', '**world_en**',{"insets": 
 
 
 ***
