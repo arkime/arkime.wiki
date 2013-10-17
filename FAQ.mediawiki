@@ -190,3 +190,19 @@ viewUrl=http://node1.fqdn
 interface=eth1
 viewUrl=http://node2.fqdn
 ```
+
+==How do I proxy Moloch using Apache==
+Apache, and other web servers, can be used to provide authentication or other services for Moloch.  While operators will use the proxy, the viewer processes still need direct access to each other.
+* Install apache, turn on the auth method of your choice, and make sure mod_ssl is loaded
+* Set up a SSL proxy
+```
+SSLProxyEngine On
+ProxyRequests On
+ProxyPass        /moloch/ https://localhost:8005/ retry=0
+ProxyPassReverse /moloch/ https://localhost:8005/
+```
+* Edit Moloch's config.ini and tell it to use the REMOTE_USER header (or whatever header your auth package uses
+```
+userNameHeader=remote_user
+```
+* Using the Moloch UI (by going directly to Moloch) make sure the "Web Auth Header" is checked for the users.
