@@ -134,6 +134,21 @@ and
  /bin/mv ${TDIR}/logs/captureb.log ${TDIR}/logs/captureb.log.old
  ${TDIR}/bin/moloch-capture -n moloch-m01b -c ${TDIR}/etc/config.ini > ${TDIR}/logs/captureb.log 2>&1
 * Add both scripts to inittab or upstart
+
+==Moloch capture crashes==
+Please file a ticket on github with the stack trace.
+
+* You'll need to allow suid or user changing programs to save core dumps.  Use sysctl to change until the next reboot, setting it to 0 will change it back to the default.
+```
+sysctl -w fs.suid_dumpable=2
+```
+* Run moloch-capture and get it to crash
+* Look for the most recent core file
+* Run gdb (You may need to install the gdb package first)
+```
+gdb /data/moloch/bin/moloch-capture corefilename
+```
+* Get the back trace using the "bt" command
 = Viewer =
 == Where do I learn more about the expressions available ==
 Click on the owl
