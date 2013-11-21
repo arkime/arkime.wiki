@@ -4,9 +4,7 @@ Join the mailing list [Moloch-fpc](https://groups.google.com/forum/?fromgroups#!
 
 Follow @Moloch_fpc for the latest in Owl news.
 
-> Try [Moloch](https://moloch.wow.com/?date=-1)!
-> user: moloch
-> pass: moloch
+Moloch [demo](https://moloch.wow.com/?date=-1)!   user: moloch  pass: moloch
 
 
 [[FAQ]]
