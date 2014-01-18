@@ -216,8 +216,9 @@ ProxyRequests On
 ProxyPass        /moloch/ https://localhost:8005/ retry=0
 ProxyPassReverse /moloch/ https://localhost:8005/
 ```
-* Edit Moloch's config.ini and tell it to use the REMOTE_USER header (or whatever header your auth package uses
+* Edit Moloch's config.ini and tell it to use the REMOTE_USER header, or whatever header your auth package uses.  For the config file use the all lower case version of the header.
 ```
 userNameHeader=remote_user
 ```
 * Using the Moloch UI (by going directly to Moloch) make sure the "Web Auth Header" is checked for the users.
+* To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth, or you can always temporarily add one with the addUser.js script.
