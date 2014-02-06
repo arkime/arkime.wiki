@@ -227,7 +227,7 @@ Apache, and other web servers, can be used to provide authentication or other se
 * Set up a SSL proxy
 ```
 SSLProxyEngine On
-ProxyRequests On
+#ProxyRequests On #You probably don't need this line
 ProxyPass        /moloch/ https://localhost:8005/ retry=0
 ProxyPassReverse /moloch/ https://localhost:8005/
 ```
