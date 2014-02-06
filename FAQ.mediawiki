@@ -149,6 +149,21 @@ sysctl -w fs.suid_dumpable=2
 gdb /data/moloch/bin/moloch-capture corefilename
 ```
 * Get the back trace using the "bt" command
+
+==Capture log is full of libnids errors at start==
+
+When starting Capture, capture log is full of errors like
+```
+Feb  * 1:24:45 nids.c:917 moloch_nids_syslog(): NIDSIP: Invalid IP header - Length issue, was packet truncated?
+```
+
+Disable rx-checksumming for the interface with ethtool.
+```
+ethtool -K eth0 rx off
+```
+
+After that the errors should be gone.
+
 = Viewer =
 == Where do I learn more about the expressions available ==
 Click on the owl
