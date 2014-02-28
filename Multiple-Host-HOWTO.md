@@ -103,6 +103,13 @@ curl -XPOST 'http://bad-moloch-node.fqdn:9200/_cluster/nodes/_local/_shutdown'
  ```
 curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{"cluster.routing.allocation.disable_allocation": true}}'
  ```
+* If there are many shards that need to be redistributed the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (so 60mb/sec) to something higher like 6 streams at 50mb (so 300mb/sec).  Obviously adjust for speed of you new nodes disks.
+ 
+ ```
+curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
+   "indices.recovery.concurrent_streams":6, 
+   "indices.recovery.max_bytes_per_sec":"50mb"}}'
+``` 
 
 # Capture/Viewer nodes
 
