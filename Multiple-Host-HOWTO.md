@@ -101,7 +101,7 @@ curl -XPOST 'http://bad-moloch-node.fqdn:9200/_cluster/nodes/_local/_shutdown'
 * Once the cluster goes YELLOW and GREEN and the only unavailable shards are tags*, stats*, sequence run the following command.  This will cause ES to distribute the current shards.
  
  ```
-curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{"cluster.routing.allocation.disable_allocation": true}}'
+curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{"cluster.routing.allocation.disable_allocation": false}}'
  ```
 * If there are many shards that need to be redistributed the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously adjust for speed of the new nodes' disks and network.
  
