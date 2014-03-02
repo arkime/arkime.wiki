@@ -81,6 +81,7 @@ curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{"cluster.routing.a
  ```
 curl -XPOST http://localhost:9200/_shutdown
  ```
+* Verify that the limits are set correctly on the new machines by checking ```ulimit -a```.  Open files should be at least 65k, max locked memory should be at least whatever size you've given ES, and max user processes should be at least 10240.  Most of these are set in ```/etc/security/limits.conf``` however on Centos 6 max user processes is set in ```/etc/security/limits.d/90-nproc.conf``` 
 * Start all nodes (or just the new ones if you didn't issue the shutdown), ES can be flaky if starting up the entire cluster at once, it is usually best to start a single node (one of the nodes listed in discovery.zen.ping.unicast.hosts) and wait 10 seconds before starting the rest of the nodes.
  
  ```
