@@ -72,8 +72,16 @@ If using a multi node elasticsearch cluster you must shutdown the entire cluster
 = Capture =
 
 == Why am I dropping packets? ==
+First make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway since we want to capture what is on the network instead of what the OS sees.  Example configuration:
+```
+# Set ring buf size, see max with ethool -g eth0
+ethtool -G eth0 rx 4096 tx 4096
+# Turn off feature, see available features with ethtool -k eth0
+ethtool -K eth0 rx off tx off gs off tso off gso off
+```
 
-The most common reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
+
+Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
 
 * Don't run capture and elasticsearch on the same machine
 * Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you need
@@ -95,10 +103,9 @@ To check your disk IO run <code>iostat -xm 5</code> and look at the following
 Other things to do/check
 * If using RAID 5 make sure you have write cache enabled on the RAID card
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
-* Use taskset to give moloch-capture its own CPU 
-* Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
-* Make sure other processes aren't using the same CPU as moloch-capture
-* For ifdrop's increase the ring buffer using '''ethtool eth0 -g''' to view maximum and ethtool -G to set
+* Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod=thread-direct this isn't needed for recent versions
+** Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
+** Make sure other processes aren't using the same CPU as moloch-capture
 
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
