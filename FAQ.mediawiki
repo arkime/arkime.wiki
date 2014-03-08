@@ -164,9 +164,9 @@ When starting Capture, capture log is full of errors like
 Feb  * 1:24:45 nids.c:917 moloch_nids_syslog(): NIDSIP: Invalid IP header - Length issue, was packet truncated?
 ```
 
-Many ethernet cards have advanced features for offloading operations.  Moloch doesn't like this.  The most common problems are the rex-checksumming and the generic-segmentation-offload.  You can disable both with ethtool.
+Many ethernet cards have advanced features for offloading operations.  Moloch doesn't like this, plus it can hide what packets are actually on the network.  The most common problems are the rx-checksumming and the generic-segmentation-offload.  You can disable both with ethtool.
 ```
-ethtool -K eth0 rx off gso off
+ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 
 After that the errors should be gone.  If not you can use '''ethtool -k eth0''' to find other features of the network card and turn those off also.
