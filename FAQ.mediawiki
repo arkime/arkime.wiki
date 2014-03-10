@@ -80,15 +80,17 @@ ethtool -G eth0 rx 4096 tx 4096
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 
+There are conflicting reports that disabling irqbalancer may help.
 
 Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
 
 * Don't run capture and elasticsearch on the same machine
-* Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you need
-** At least 5 spindles if using a RAID 5 card with write cache enabled
-** At least 15 spindles (or more) if using a RAID 5 card with write cache disabled
+* Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you may need
+** At least 4 spindles if using a RAID 5 card with write cache enabled
+** At least 8 spindles (or more) if using a RAID 5 card with write cache disabled
 * Make sure your RAID card can actually handle the write rate, many onboard RAID 5 controllers can not handle sustained 1G write rates
 * Switch to RAID 0 from RAID 5 if you can live with the TOTAL data loss on a single disk failure
+* Use the new thread or thread-direct pcapWriteMethod setting
 
 If using EMC for disks
 * Make sure write cache is enabled for the LUNs
@@ -103,7 +105,7 @@ To check your disk IO run <code>iostat -xm 5</code> and look at the following
 Other things to do/check
 * If using RAID 5 make sure you have write cache enabled on the RAID card
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
-* Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod=thread-direct this isn't needed for recent versions
+* Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod thread or thread-direct setting this isn't needed, and may hurt
 ** Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
 ** Make sure other processes aren't using the same CPU as moloch-capture
 
