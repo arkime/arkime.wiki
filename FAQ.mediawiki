@@ -236,21 +236,23 @@ Apache, and other web servers, can be used to provide authentication or other se
 * Set up a SSL proxy
 ```
 SSLProxyEngine On
-#ProxyRequests On #You probably don't need this line
+#ProxyRequests On # You probably don't want this line
 ProxyPass        /moloch/ https://localhost:8005/ retry=0
 ProxyPassReverse /moloch/ https://localhost:8005/
 ```
 * Restart apache
 * Using the Moloch UI (by going directly to a non proxy moloch) make sure the "Web Auth Header" is checked for the users.
-* Edit Moloch's config.ini and tell it to use the REMOTE_USER header, or whatever header your auth package uses.  For the config file use the all lower case version of the header.
-```
-userNameHeader=remote_user
-```
-* Edit Moloch's config.ini and add a new section for the proxy host.  Set the webBasePath to the path used above.  All other sections should NOT have a webBasePath.
+* Edit Moloch's config.ini
+** Create a new section for the moloch proxy
+** set userNameHeader to the lower case version of the header apache is setting.
+** Set the webBasePath to the path used above, all other sections should NOT have a webBasePath
+** Add a viewHost so externals can't just set the userNameHeader and access moloch with no auth
 ```
 [moloch-proxy]
-viewPort = 8005
+userNameHeader=remote_user
 webBasePath = /moloch/
+viewPort = 8005
+viewHost = localhost
 ```
 * Start the moloch-proxy viewer
 * To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth, or you can always temporarily add one with the addUser.js script.
