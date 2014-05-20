@@ -33,6 +33,21 @@ Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever
 == Adding additional nodes ==
 See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
+== Removing nodes ==
+* First telling elasticsearch to exclude the nodes you are removing.  In this example we want to remove nodes moloches-05a, moloches-05b, moloches-06a, moloches-06b at the same time. We are using _name, but you can also use _ip.  
+    curl -XPUT http://localhost:9200/_cluster/settings -d '{
+        "transient" : {
+            "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
+        }
+    }'
+* If you look at localhost:9200/_plugin/head you should see the non session* indexes start to move
+* If you are reducing the number of nodes and not just replacing/changing nodes, then you must tell ES that its ok to put multiple shards on 1 host.  In this example we are saying its ok to have 2 shards per node, if you are removing more nodes you might need a bigger number.
+    curl -XPUT 'moloches-frr01.itsec.aol.com:9200/sessions*/_settings' -d '{
+        "index.routing.allocation.total_shards_per_node": 2
+    }'
+* Once the node's are empty you can shut them down
+    curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-m05a,moloches-m05b,moloches-m06a,moloches-m06b/_shutdown'
+
 == How to enable elasticsearch replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
 
