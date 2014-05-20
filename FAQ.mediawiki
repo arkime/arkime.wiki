@@ -47,6 +47,11 @@ See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
     }'
 * Once the node's are empty you can shut them down
     curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-m05a,moloches-m05b,moloches-m06a,moloches-m06b/_shutdown'
+* If there are many shards that need to be redistributed the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously adjust for speed of the new nodes' disks and network.
+    curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
+       "indices.recovery.concurrent_streams":6, 
+       "indices.recovery.max_bytes_per_sec":"50mb"}
+    }'
 
 == How to enable elasticsearch replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
