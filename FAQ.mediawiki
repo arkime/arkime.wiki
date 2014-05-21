@@ -34,19 +34,19 @@ Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever
 See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
 == Removing nodes ==
-* First telling elasticsearch to exclude the nodes you are removing.  In this example we want to remove nodes moloches-05a, moloches-05b, moloches-06a, moloches-06b at the same time. We are using _name, but you can also use _ip.  
+* First configure elasticsearch to exclude the nodes being removed.  In this example nodes moloches-05a, moloches-05b, moloches-06a, moloches-06b are all being removed. Either _name or _ip can be used to match.  
     curl -XPUT http://localhost:9200/_cluster/settings -d '{
         "transient" : {
             "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
         }
     }'
-* If you look at localhost:9200/_plugin/head you should see the non session* indexes start to move
-* If you are reducing the number of nodes and not just replacing/changing nodes, then you must tell ES that its ok to put multiple shards on 1 host.  In this example we are saying its ok to have 2 shards per node, if you are removing more nodes you might need a bigger number.
+* Now look at localhost:9200/_plugin/head and make sure some indexes start to move
+* If reducing the number of nodes and not just replacing/changing nodes, then elasticsearch must be configured to allow multiple shards per node.  At minimum elasticsearch must be configured allowing 2 shards per node, although a large number may be required if removing many nodes.
     curl -XPUT 'moloches-frr01.itsec.aol.com:9200/sessions*/_settings' -d '{
         "index.routing.allocation.total_shards_per_node": 2
     }'
-* Once the node's are empty you can shut them down
-    curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-m05a,moloches-m05b,moloches-m06a,moloches-m06b/_shutdown'
+* Once the nodes no longer have any session* shards shut them down
+    curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-05*,moloches-m06*/_shutdown'
 * If there are many shards that need to be redistributed the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously adjust for speed of the new nodes' disks and network.
     curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
        "indices.recovery.concurrent_streams":6, 
