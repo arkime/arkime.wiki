@@ -42,7 +42,7 @@ See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
     }'
 * Now look at localhost:9200/_plugin/head and make sure some indexes start to move
 * If reducing the number of nodes and not just replacing/changing nodes, then elasticsearch must be configured to allow multiple shards per node.  At minimum elasticsearch must be configured allowing 2 shards per node, although a large number may be required if removing many nodes.
-    curl -XPUT 'moloches-frr01.itsec.aol.com:9200/sessions*/_settings' -d '{
+    curl -XPUT 'localhost:9200/sessions*/_settings' -d '{
         "index.routing.allocation.total_shards_per_node": 2
     }'
 * Once the nodes no longer have any session* shards shut them down
