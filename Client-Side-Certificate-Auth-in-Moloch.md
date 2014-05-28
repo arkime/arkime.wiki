@@ -49,8 +49,8 @@ server {
 	}
 	location ~ ^/moloch$ {
 
-	  proxy_pass http://_PUT_YOUR_MOLOCH_SERVER_HERE;
-	  proxy_read_timeout 90;
+	  proxy_pass http://_PUT_YOUR_MOLOCH_SERVER_IP_AND_PORT_HERE_;
+	  proxy_read_timeout 600;
 	}
 }  
 
