@@ -2,6 +2,7 @@ Moloch presentations
 
 # ES Meetup May 2014
 * Slides: https://github.com/aol/moloch/wiki/MolochMeetupMay2014.pptx
+* Video: http://www.elasticsearch.org/videos/moloch-elasticsearch-powering-network-forensics-aol/
 
 #ShmooCon 2013
 * Slides: https://speakerdeck.com/awick/moloch-shmoocon-2013
