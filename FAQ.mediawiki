@@ -191,7 +191,7 @@ Many ethernet cards have advanced features for offloading operations.  Moloch do
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 
-After that the errors should be gone.  If not you can use '''ethtool -k eth0''' to find other features of the network card and turn those off also.
+After that the errors should be gone.  If not you can use <code>ethtool -k eth0</code> to find other features of the network card and turn those off also.
 
 = Viewer =
 == Where do I learn more about the expressions available ==
@@ -219,7 +219,7 @@ By default the easybutton-singlehost.sh script creates a self signed cert.  This
 Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with this google query https://www.google.com/search?q=adding+a+self+signed+certificate for suggestions on your browser 
 
 ==== Correct Fix ====
-* Contact your pki folks and ask for a new cert, or purchase one
+* Contact your PKI folks and ask for a new cert, or purchase one
 ** They may require a csr, you can use the /data/moloch/etc/moloch.csr file or create a new one
 ** if you will have multiple viewer machines (or think you will) it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it
 * Replace the /data/moloch/etc/moloch.crt and moloch.key files on all the viewer nodes
@@ -228,15 +228,15 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 This is only an issue when using multiple viewer nodes and they try and proxy requests to each other. Node.js will try and verify the certs chain correctly, and with certs that are self signed, or signed by a cert that node.js doesn't know about viewer will output "proxy errors".
 
 ==== Quick Fix ====
-Add ````export NODE_TLS_REJECT_UNAUTHORIZED='0```` to the viewer startup script.  This will cause node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the node.js server talks to another https server.
+Add <code>export NODE_TLS_REJECT_UNAUTHORIZED=0</code> to the viewer startup script.  This will cause node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the node.js server talks to another https server.
 
 ==== Correct Fix ====
-Possible to purchase multi year certs for $25 or less, go buy one
+Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or less now)
 
 ==== Possible Fix ====
 * Create a file with the internal root cert or self signed certs
 * Place on all viewer machines
-* Set ````caTrustFile=FILEPATH```` in the default section and restart all the viewers
+* Set <code>caTrustFile=FILEPATH</code> in the default section and restart all the viewers
 
 ==What browsers are supported?==
 Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac so it gets the most attention.  Firefox on Windows is used heavily by the analysts.  Currently no testing or development is done with IE or Opera.
