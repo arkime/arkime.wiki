@@ -227,8 +227,8 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 === Viewer issues with multiple nodes ===
 This is only an issue when using multiple viewer nodes and they try and proxy requests to each other. Node.js will try and verify the certs chain correctly, and with certs that are self signed, or signed by a cert that node.js doesn't know about viewer will output "proxy errors".
 
-==== Quick Fix ====
-Add <code>export NODE_TLS_REJECT_UNAUTHORIZED=0</code> to the viewer startup script.  This will cause node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the node.js server talks to another https server.
+==== Bad Fix ====
+Add <code>export NODE_TLS_REJECT_UNAUTHORIZED=0</code> to the viewer startup script.  This will cause node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the node.js server talks to another https server.  '''This is insecure,''' only use for proof of concept.
 
 ==== Correct Fix ====
 Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or less now)
