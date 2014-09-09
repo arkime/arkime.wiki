@@ -60,6 +60,9 @@ To fix future days
 * Edit the db/db.pl file and change the number_of_replicas from 0 to 1
 * Run the "db/db.pl <ESHOST:ESPORT> upgrade" script
 
+Session index replication
+* Inorder to enable session replication you must also change routing.allocation.total_shards_per_node from 1 to 2
+
 == Elasticsearch crashed and now won't return green ==
 Make sure all the nodes are actually running by checking bigdesk.
 Before starting to scream, make sure to wait at least 5-10 minutes after restarting before giving up.
