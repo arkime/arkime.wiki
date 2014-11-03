@@ -221,6 +221,18 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | pcapWriteSize
 | 262144
 | Buffer size when writing pcap files.  Should be a multiple of the raid 5/xfs stripe size and multiple of 4096 if using direct/thread-direct '''pcapWriteMethod'''
+|-
+|prefix
+|EMPTY
+|It is possible for multiple Moloch clusters to live inside the same Elasticsearch cluster by giving each Moloch cluster a different prefix value.  (Added 0.11.3)
+|-
+|usersElasticsearch
+|EMPTY
+|It is possible for multiple Moloch clusters to share the same users table, so that the same accounts and settings work across all clusters. (Added 0.11.3)
+|-
+|usersPrefix
+|[PREFIX] if set otherwise EMPTY
+|Like prefix but only for the users table.
 |}
 
 ==Debug Settings==
@@ -264,6 +276,44 @@ cluster2=url:https://cluster2.example.com:8005;passwordSecret:foo;name:Test Clus
 |-
 |name
 |Friendly name to display in UI
+|}
+
+==Multi Viewer Settings==
+The multi viewer is useful when you have multiple Moloch clusters that you want to search across.  To use an extra viewer process and a multies process must be started.  These two processes can share the same config file and node name section.  The viewer process uses the SAME configuration values as above.
+
+A sample configuration for multi viewer.  The elasticsearch variable points to the multies.js process.
+```
+[multi-viewer]
+elasticsearch=127.0.0.1:8200
+viewPort = 8009
+viewHost = localhost
+multiES = true
+multiESPort = 8200
+multiESHost = localhost
+multiESNodes = escluster1.example.com:9200,prefix:PREFIX;escluster2.example.com:9200
+```
+
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| multiES
+| false
+| This is the multiES node
+|-
+|multiESPort
+|8200
+|Port that multies.js should listen on
+|-
+|multiESHost
+|EMPTY
+|Host interface that multies.js should listen on
+|-
+|multiESNodes
+|EMPTY
+|'''Semicolon''' separated list of Elasticsearch nodes that MultiES should connect to.  The first node listed will be considered the primary node and is used for users/views/queries.  An optional "prefix:" element can follow each host if that cluster was setup with an Elasticsearch prefix.
 |}
 
 ==override-ips==
