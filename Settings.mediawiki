@@ -1,0 +1,25 @@
+Moloch uses a tiered system for configuration variables.  This allows Moloch to share one config file for many machines.  The ordering of sections in the config file doesn't matter.
+
+Order of config variables:
+# [optional] The section titled with the node name is used first. Moloch will always tag sessions with node:<node name>
+# [optional] If a node has a nodeClass variable, the section titled with the nodeClass name is used next.  Sessions will be tagged with node:<node class name> which is useful if watching different network classes. 
+# The section titled "default" is used last.
+
+
+==Basic Settings==
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|elasticsearch
+|localhost:9200
+|A '''comma''' separated list of host:port pairs to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.
+|-
+|rotateIndex
+|daily
+| Specifies how often to create a new index in Elasticsearch.  Use daily or hourly for busy live instances, use weekly or monthly for research instances.  Changing the value will cause previous sessions to be unreachable thru the interface.  If using the multi viewer then all Moloch clusters must have the same value.
+<br>
+Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
+|}
