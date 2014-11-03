@@ -13,13 +13,165 @@ Order of config variables:
 |'''Default'''
 |'''Description'''
 |-
+|bpf
+|EMPTY
+|The bpf filter used to reduce traffic.  Used both on live and file traffic.
+|-
+|certFile
+|EMPTY
+| Public certificate to use for https, if not set then http will be used.  '''keyFile''' must also be set.
+|-
+|dontSaveTags
+|EMPTY
+|Semicolon ';' seperated list of tags which once capture sets for a session causes the remaining pcap from being saved for the session.  It is likely that the initial packets '''WILL''' be saved for the session since tags usually aren't set until after several packets
+|-
+|dropGroup
+|EMPTY
+|Group to drop privileges to. The pcapDir must be writable by this group or to the user specified by '''dropUser'''
+|-
+|dropUser
+|EMPTY
+|User to drop privileges to. The pcapDir must be writable by this user or to the group specified by '''dropGroup'''
+|-
 |elasticsearch
 |localhost:9200
 |A '''comma''' separated list of host:port pairs to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.
+|-
+|freeSpaceG
+|100
+|Delete pcap files when free space is lower then this.  This does NOT delete the session records in the database. It is recommended this value is between 5% and 10% of the disk.  Database deletes are done by the db.pl expire.  Can also be specified using a percentage.
+|-
+|geoipASNFile
+|EMPTY
+|Path to the maxmind geoip ASN file.  Download free version from: http://www.maxmind.com/download/geoip/database/asnum/GeoIPASNum.dat.gz
+|-
+|geoipFile
+|EMPTY
+|Path to the maxmind geoip country file.  Download free version from: http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz
+|-
+|httpRealm
+|Moloch
+|HTTP Digest Realm - Must be in the '''default''' section of configuration file.  Changing the value will cause all previous stored passwords to no longer work.
+|-
+|icmpTimeout
+|10
+| For ICMP sessions, Moloch writes a session record after this many seconds of inactivity since the last session save.
+|-
+|interface
+|EMPTY
+| The interface to listen on for live traffice
+|-
+|keyFile
+|EMPTY
+| Private certificate to use for https, if not set then http will be used.  '''certFile''' must also be set.
+|-
+|maxFileSizeG
+|4
+| The max raw pcap file size in gigabytes.  The disk should have room for at least 10*maxFileSizeG files.
+|-
+|maxFileTimeM
+| 0
+|The max time in minutes between rotating pcap files.  Useful if there is an external utility that needs to look for closed files every so many minutes.  Setting to 0 means only use '''maxFileSizeG'''
+|-
+|maxPackets
+|10000
+|Moloch writes a session record after this many packets since the last save.
+|-
+|maxStreams
+|1500000
+|An aproximiate maximum number of active sessions Moloch/libnids will try and monitor
+|-
+|passwordSecret
+|EMPTY
+| Server-to-server and password hash secret - Must be in default section. Since elasticsearch is wide open by default, we encrypt the stored password hashes with this so a malicous person can't insert a working new account.  It is also used for secure server-to-server communication. Don't set for no user authentication.  Changing the value will make all previously stored passwords no longer work.
+|-
+|parseQAValue
+|false
+|Parse HTTP QA values
+|-
+|parseSMB
+|true
+|Parse extra SMB traffic info
+|-
+|parseSMTP
+|true
+|Parse extra SMTP traffic info
+|-
+|pcapDir
+|EMPTY
+|'''Semicolon''' separated list of directories to save pcap files to.  The directory to save to is currently picked using round robin, need to add a smarter algorithm eventually.
+|-
+|parsersDir
+|/data/moloch/parsers ; ./parsers
+|'''Semicolon''' seperated list of directories to load parsers from
+|-
+|pluginsDir
+|EMPTY
+|'''Semicolon''' seperated list of directories to load plugins from
+|-
+|plugins
+|EMPTY
+|'''Semicolon''' seperated list of plugins to load and the order to load them in.  Must include the trailing .so
+|-
+|rirFile
+|EMPTY
+|Path of the RIR assignments file. Download from https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv
 |-
 |rotateIndex
 |daily
 | Specifies how often to create a new index in Elasticsearch.  Use daily or hourly for busy live instances, use weekly or monthly for research instances.  Changing the value will cause previous sessions to be unreachable thru the interface.  If using the multi viewer then all Moloch clusters must have the same value.
 <br>
 Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
+|-
+|smtpIpHeaders
+|EMPTY
+|'''Semicolon''' seperated list of SMTP Headers that have ips, need to have the terminating colon ':'
+|-
+|spiDataMaxIndices
+|1
+|Specify the max number of indices we calculate spidata for. Elasticsearch will blow up if we allow the spiData to search too many indices.
+|-
+|tcpSaveTimeout
+|480
+|For TCP sessions, Moloch writes a session record after this many seconds since the last session save, no matter if active or inactive.
+|-
+|tcpTimeout
+|480
+| For TCP sessions, Moloch writes a session record after this many seconds of inactivity since the last session save.
+|-
+|titleTemplate
+|_cluster_ - _page_ _-view_ _-expression_
+| * _cluster_ = ES cluster name
+* _userId_  = logged in User Id
+* _userName_ = logged in User Name
+* _page_ = internal page name
+* _expression_ = current search expression if set, otherwise blank
+* _-expression_ = " - " + current search expression if set, otherwise blank, prior spaces removed
+* _view_ = current view if set, otherwise blank
+* _-view_ = " - " + current view if set, otherwise blank, prior spaces removed
+ titleTemplate=_cluster_ - _page_ _-view_ _-expression_
+|-
+|udpTimeout
+|60
+| For UDP sessions, Moloch writes a session record after this many seconds of inactivity since the last session save.
+|-
+|userNameHeader
+|EMPTY
+|Header to use for determining the username to check in the database for instead of using http digest.  Use this if you have apache or something else doing the auth.  The '''Web Auth Header''' checkbox must be set for user.
+|-
+|viewPort
+|8005
+|Port for viewer to listen on
+|-
+|viewUrl
+|http[s]://hostname:[viewport]
+|The URL used to accecss this viewer instance
+|-
+|webBasePath
+|/
+|The base url for Moloch web requests.  Must end with a / or bad things will happen.
+|-
+|yara
+|EMPTY
+|Where to load Yara rules from.
 |}
