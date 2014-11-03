@@ -175,3 +175,73 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |Where to load Yara rules from.
 |}
+
+==Advanced Settings==
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|compressES
+| false
+| Compress requests to ES, reduces ES bandwidth by ~80% at the cost of increased CPU. MUST have "http.compression: true" in elasticsearch.yml file
+|-
+|dbBulkSize
+| 20000
+| Size of indexing request to send to Elasticsearch.  Increase if monitoring a high bandwidth network.
+|-
+|dbFlushTimeout
+| 5
+| Number of seconds before we force a flush to Elasticsearch
+|-
+|maxESConns
+| 20 
+| Max number of connections to Elasticsearch from capture process
+|-
+|maxESRequests
+| 500
+| Max number of Elasticsearch requests outstanding in queue
+|-
+| packetsPerPoll
+| 50000
+| Number of packets to ask libnids/libpcap to read per poll/spin. Increasing may hurt stats and Elasticsearch performance, decreasing may cause more dropped packets.
+|-
+|pcapBufferSize
+|100000
+| pcap library buffer size, see man pcap_set_buffer_size
+|-
+|pcapWriteMethod
+|normal
+|* normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
+ * direct = use O_DIRECT with open/write - writes directly to drives, no page cache, increase pcapWriteSize (>= 256k, must be multiple of 4096) and packetsPerPoll (>= 100k)
+ * thread = like normal, but use a thread for all the writes
+ * thread-direct = direct and thread together
+|-
+| pcapWriteSize
+| 262144
+| Buffer size when writing pcap files.  Should be a multiple of the raid 5/xfs stripe size and multiple of 4096 if using direct/thread-direct '''pcapWriteMethod'''
+|}
+
+==Debug Settings==
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|logESRequests
+| false
+| Write to stdout Elasticsearch requests
+|-
+|logEventXPackets
+| 50000
+| Write to stdout info every X packets. Set to -1 to never log status.
+|-
+|logFileCreation
+| false
+|Write to stdout file creation information
+|-
+|logUnknownProtocols
+| false
+| Write to stdout unknown IP protocols
+|}
