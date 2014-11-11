@@ -95,17 +95,25 @@ If using a multi node elasticsearch cluster you must shutdown the entire cluster
 = Capture =
 
 == Why am I dropping packets? ==
-First make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway since we want to capture what is on the network instead of what the OS sees.  Example configuration:
+===Network Card Config===
+Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
 ```
 # Set ring buf size, see max with ethool -g eth0
 ethtool -G eth0 rx 4096 tx 4096
 # Turn off feature, see available features with ethtool -k eth0
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
+===Moloch Config===
+Use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.
 
-There are conflicting reports that disabling irqbalancer may help.
+===Kernel and TPACKET_V3 support===
+Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running
+<code>nm moloch-capture | grep pcap_read_linux_mmap_v3</code>
 
-Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.
+For those stuck on Centos 6 use elrepo and install kernel-ml-headers <b>AND</b> kernel-ml.  Both are needed, and a force install of the headers.  Download from <code>http://elrepo.org/linux/kernel/el6/x86_64/RPMS/</code>
+
+===Disk===
+Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  This should no longer happen if you use <code>pcapWriteMethod=thread-direct</code>.
 
 * Don't run capture and elasticsearch on the same machine
 * Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you may need
@@ -113,7 +121,6 @@ Another possible reason is the disk IO subsystem can't keep up which is causing 
 ** At least 8 spindles (or more) if using a RAID 5 card with write cache disabled
 * Make sure your RAID card can actually handle the write rate, many onboard RAID 5 controllers can not handle sustained 1G write rates
 * Switch to RAID 0 from RAID 5 if you can live with the TOTAL data loss on a single disk failure
-* Use the new thread or thread-direct pcapWriteMethod setting
 
 If using EMC for disks
 * Make sure write cache is enabled for the LUNs
@@ -129,8 +136,11 @@ Other things to do/check
 * If using RAID 5 make sure you have write cache enabled on the RAID card
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
 * Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod thread or thread-direct setting this isn't needed, and may hurt
-** Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
-** Make sure other processes aren't using the same CPU as moloch-capture
+
+===Other===
+* There are conflicting reports that disabling irqbalancer may help.
+* Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
+* Make sure other processes aren't using the same CPU as moloch-capture
 
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
