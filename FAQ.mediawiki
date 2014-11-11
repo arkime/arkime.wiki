@@ -113,7 +113,7 @@ Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 1
 For those stuck on Centos 6 use elrepo and install kernel-ml-headers <b>AND</b> kernel-ml.  Both are needed, and a force install of the headers.  Download from <code>http://elrepo.org/linux/kernel/el6/x86_64/RPMS/</code>
 
 ===Disk===
-Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  This should no longer happen if you use <code>pcapWriteMethod=thread-direct</code>.
+Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  This should happen less often if you use <code>pcapWriteMethod=thread-direct</code> have a good RAID card.
 
 * Don't run capture and elasticsearch on the same machine
 * Make sure you actually have enough disk write thru capacity and disks.  For example for a 1G link with RAID 5 you may need
