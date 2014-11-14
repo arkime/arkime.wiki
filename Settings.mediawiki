@@ -47,7 +47,7 @@ Order of config variables:
 |-
 |geoipFile
 |EMPTY
-|Path to the maxmind geoip country file.  [[Download free version|http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz
+|Path to the maxmind geoip country file.  [[Download free version|http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz]]
 |-
 |httpRealm
 |Moloch
