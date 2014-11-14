@@ -43,11 +43,11 @@ Order of config variables:
 |-
 |geoipASNFile
 |EMPTY
-|Path to the maxmind geoip ASN file.  Download free version from: http://www.maxmind.com/download/geoip/database/asnum/GeoIPASNum.dat.gz
+|Path to the maxmind geoip ASN file.  [[Download free version| http://www.maxmind.com/download/geoip/database/asnum/GeoIPASNum.dat.gz]]
 |-
 |geoipFile
 |EMPTY
-|Path to the maxmind geoip country file.  Download free version from: http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz
+|Path to the maxmind geoip country file.  [[Download free version|http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz
 |-
 |httpRealm
 |Moloch
@@ -115,7 +115,7 @@ Order of config variables:
 |-
 |rirFile
 |EMPTY
-|Path of the RIR assignments file. Download from https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv
+|Path of the RIR assignments file. [[Download|https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.csv]]
 |-
 |rotateIndex
 |daily
