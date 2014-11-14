@@ -148,8 +148,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 * _expression_ = current search expression if set, otherwise blank
 * _-expression_ = " - " + current search expression if set, otherwise blank, prior spaces removed
 * _view_ = current view if set, otherwise blank
-* _-view_ = " - " + current view if set, otherwise blank, prior spaces removed
- titleTemplate=_cluster_ - _page_ _-view_ _-expression_
+* _-view_ = " - " + current view if set, otherwise blank, prior spaces removed 
 |-
 |udpTimeout
 |60
