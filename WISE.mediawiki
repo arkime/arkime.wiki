@@ -136,6 +136,30 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 | -1
 |How often in minutes to refresh the file, or -1 to never refresh it
 |}
+==What does WISE know?==
+WISE is http query-able so you can verify what it knows.
+
+Type
+* ip 
+* email
+* md5
+* domain
+
+=== Query Source ===
+<code>/[sectionname]/[type]/[value]</code>
+
+Query a particular source
+
+=== Query all Sources ===
+<code>/[type]/[value]</code>
+
+Query all sources
+
+=== Display all values for Source ===
+<code>/dump/[sectionname]</code>
+
+Display all elements for a particular source
+
 
 ==Known Issues==
 * When configured, if wiseService is down moloch-capture will not start (current running are fine)
