@@ -133,7 +133,7 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 |For csv formatted files, which column is the data
 |-
 |refresh
-|-1
+| -1
 |How often in minutes to refresh the file, or -1 to never refresh it
 |}
 ==Creating your own source==
