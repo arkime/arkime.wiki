@@ -139,4 +139,5 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 
 ==Known Issues==
 * When configured, if wiseService is down moloch-capture will not start (current running are fine)
-* When using moloch-capture in offline mode UDP/ICMP traffic isn't always tagged fully
+* When using moloch-capture in offline mode UDP/ICMP traffic isn't always tagged fully (Issue #311)
+* Doesn't support CIDR for ips like tagger does (Issue #312)
