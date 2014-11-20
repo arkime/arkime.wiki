@@ -1,0 +1,14 @@
+=WISE - With Intelligence See Everything=
+
+WISE is a framework for integrating data feeds into Moloch.  The data feeds can be sourced from local files, remote urls, or professional services such as OpenDNS, Threatstream, and Emerging Threats Pro.  The data feeds can set any Moloch field or create new Moloch fields.  Think of it as the next and better version of the tagger plugin.
+
+WISE requires both a plugin be installed in each moloch-capture instance and that a wiseService process be running that all the moloch-capture processes can reach AND that can reach remote services if required.  All lookups are double cached, first in the wiseService so the remote service isn't queries too often and then in the moloch-capture process for load reduction.  Cache times and sizes are configurable.
+
+==Installation==
+==Settings==
+===OpenDNS===
+===Threatstream===
+===Emerging Threats Pro===
+===File===
+===URL===
+==Creating your own source==
