@@ -1,14 +1,139 @@
 =WISE - With Intelligence See Everything=
 
-WISE is a framework for integrating data feeds into Moloch.  The data feeds can be sourced from local files, remote urls, or professional services such as OpenDNS, Threatstream, and Emerging Threats Pro.  The data feeds can set any Moloch field or create new Moloch fields.  Think of it as the next and better version of the tagger plugin.
+WISE is a framework for integrating data feeds into Moloch.  The data feeds can be sourced from local files, remote urls, or commercial services such as OpenDNS, Threatstream, and Emerging Threats Pro.  The data feeds can set any Moloch field or create new Moloch fields.  Think of it as the next and better version of the tagger plugin.
 
 WISE requires both a plugin be installed in each moloch-capture instance and that a wiseService process be running that all the moloch-capture processes can reach AND that can reach remote services if required.  All lookups are double cached, first in the wiseService so the remote service isn't queries too often and then in the moloch-capture process for load reduction.  Cache times and sizes are configurable.
 
+WISE was first available with Moloch 0.11.3
+
 ==Installation==
-==Settings==
-===OpenDNS===
+=== wiseService===
+The wiseService is the proxy between moloch-capture and the various data sources.  All the moloch-capture processes need to be able to reach it.  If using external or commercial services then it also needs to be able to reach those services.  So pay attention to the networks available.
+* Pick a host on the correct networks and checkout moloch, wiseService lives in <code>moloch/capture/plugins/wiseService</code>
+* Make sure node is installed
+* run <code>npm install</code>
+* Copy the sample ini file and edit it <code>cp wiseService.ini.sample wiseService.ini</code>
+* Run wiseService <code>node wiseService.js -c wiseService.ini</code>
+=== wise.so plugin===
+* Do a normal moloch update and compile
+* In the config.ini file for moloch-capture add
+** default section <code>wiseHost=wisehost.com</code>
+** to the plugins line add <code>wise.so</code>
+=== viewer ===
+Some data sources require a FILE.detail.jade be installed on the viewer machines.
+==Sources==
+===OpenDNS Umbrella===
+The OpenDNS source currently uses the bulk query api and does live queries.  Requires that access be purchased and configured.
+
+Create a <code>[opendns]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|key
+|REQUIRED
+|The API key
+|-
+|cacheSize
+|200000
+|Maximum number of results to cache
+|-
+|cacheAgeMin
+|60
+|Number of minutes items in the cache are valid for
+|}
 ===Threatstream===
+The Threatstream data source currently uses the downloadable database that is only updated once a day.  Requires that access be purchased and configured.
+
+Create a <code>[threatstream]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|key
+|REQUIRED
+|The API key
+|-
+|user
+|REQUIRED
+|The API user
+|}
 ===Emerging Threats Pro===
+The Emerging Threats Pro data source currently uses the downloadable database that is updated often.  Requires that access be purchased and configured.
+
+Create a <code>[emergingthreats]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|key
+|REQUIRED
+|The API key
+|}
 ===File===
+The wiseService can monitor multiple files.  Each file needs to have its own section, with the section name starting with <code>file:</code>.  The wiseService automatically notices if the file changes and reloads it.
+
+Create a <code>[file:UNIQUENAME]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|file
+|REQUIRED
+|The file to load
+|-
+|tags
+|REQUIRED
+|Comma separated list of tags to set for matches
+|-
+|type
+|REQUIRED
+|ip,domain,md5,email - The type of data in the file
+|-
+|format
+|csv
+|csv,tagger - The format of data file
+|-
+|column
+|0
+|For csv formatted files, which column is the data
+|}
+
 ===URL===
+The wiseService can monitor and download URL.  Each url needs to have its own section, with the section name starting with <code>url:</code>.  The wiseService can automatically download and reload the files.
+
+Create a <code>[url:UNIQUENAME]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|url
+|REQUIRED
+|The URL to load
+|-
+|tags
+|REQUIRED
+|Comma separated list of tags to set for matches
+|-
+|type
+|REQUIRED
+|ip,domain,md5,email - The type of data in the file
+|-
+|format
+|csv
+|csv,tagger - The format of data file
+|-
+|column
+|0
+|For csv formatted files, which column is the data
+|-
+|refresh
+|-1
+|How often in minutes to refresh the file, or -1 to never refresh it
+|}
 ==Creating your own source==
