@@ -96,7 +96,7 @@ Create a <code>[file:UNIQUENAME]</code> section to configure.
 |-
 |format
 |csv
-|csv,tagger - The format of data file
+|csv,[[TaggerFormat|tagger]] - The format of data file
 |-
 |column
 |0
@@ -126,7 +126,7 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 |-
 |format
 |csv
-|csv,tagger - The format of data file
+|csv,[[TaggerFormat|tagger]] - The format of data file
 |-
 |column
 |0
