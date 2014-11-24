@@ -106,7 +106,7 @@ Create a <code>[emergingthreats]</code> section to configure.
 ===ThreatQ===
 The ThreatQ data source currently uses the downloadable database that is only updated once a day.  Requires that access be purchased and configured.
 
-Create a <code>[threatstream]</code> section to configure.
+Create a <code>[threatq]</code> section to configure.
 {|
 |'''Setting'''
 |'''Default'''
@@ -119,7 +119,7 @@ Create a <code>[threatstream]</code> section to configure.
 ===ReverseDNS===
 For IPs that are included by the ips setting, do a reverse lookup and place everything before the first dot in the field specified.
 
-Create a <code>[threatstream]</code> section to configure.
+Create a <code>[reversedns]</code> section to configure.
 {|
 |'''Setting'''
 |'''Default'''
