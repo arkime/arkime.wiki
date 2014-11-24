@@ -132,6 +132,14 @@ Create a <code>[reversedns]</code> section to configure.
 |ips
 |REQUIRED
 |Semicolon separated list of IPs or CIDRs to lookups
+|-
+|cacheSize
+|200000
+|Maximum number of results to cache
+|-
+|cacheAgeMin
+|60
+|Number of minutes items in the cache are valid for
 |}
 ===File===
 The wiseService can monitor multiple files.  Each file needs to have its own section, with the section name starting with <code>file:</code>.  The wiseService automatically notices if the file changes and reloads it.
