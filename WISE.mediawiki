@@ -36,11 +36,11 @@ All sources support excluding IPs, Domains and Email addresses from lookups.  It
 |-
 |excludeDomains
 |EMPTY
-|Semicolon separated list of modified glob patters to exclude in lookups
+|Semicolon separated list of modified glob patterns to exclude in lookups
 |-
 |excludeEmails
 |EMPTY
-|Semicolon separated list of modified glob patters to exclude in lookups
+|Semicolon separated list of modified glob patterns to exclude in lookups
 |}
 
 ====Glob Rules====
