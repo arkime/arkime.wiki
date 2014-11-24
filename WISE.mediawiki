@@ -22,6 +22,36 @@ The wiseService is the proxy between moloch-capture and the various data sources
 === viewer ===
 Some data sources require a FILE.detail.jade be installed on the viewer machines.
 ==Sources==
+===Common Settings===
+All sources support excluding IPs, Domains and Email addresses from lookups.  It is also possible to exclude across all sources by placing the exclude config in the <code>wiseService</code> section.
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|excludeIPs
+|EMPTY
+|Semicolon separated list of IPs or CIDRs to exclude in lookups
+|-
+|excludeDomains
+|EMPTY
+|Semicolon separated list of modified glob patters to exclude in lookups
+|-
+|excludeEmails
+|EMPTY
+|Semicolon separated list of modified glob patters to exclude in lookups
+|}
+
+====Glob Rules====
+* To match zero or more characters either <code>*</code> or <code>%</code> may be used
+* To match a single digit <code>#</code> may be used
+* To match a character with special meaning, you must precede it with "~". The "~" also serves as the escape character
+* To match one of a specific list of characters, you may surround the character with square brackets
+* Globs are anchorced on both end, use <code>*</code> to unanchor
+* String case doesn't matter
+
+
 ===OpenDNS Umbrella===
 The OpenDNS source currently uses the bulk query api and does live queries.  Requires that access be purchased and configured.
 
@@ -72,6 +102,36 @@ Create a <code>[emergingthreats]</code> section to configure.
 |key
 |REQUIRED
 |The API key
+|}
+===ThreatQ===
+The ThreatQ data source currently uses the downloadable database that is only updated once a day.  Requires that access be purchased and configured.
+
+Create a <code>[threatstream]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|key
+|REQUIRED
+|The API key
+|}
+===ReverseDNS===
+For IPs that are included by the ips setting, do a reverse lookup and place everything before the first dot in the field specified.
+
+Create a <code>[threatstream]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|field
+|REQUIRED
+|The field to set with the hostname
+|-
+|ips
+|REQUIRED
+|Semicolon separated list of IPs or CIDRs to lookups
 |}
 ===File===
 The wiseService can monitor multiple files.  Each file needs to have its own section, with the section name starting with <code>file:</code>.  The wiseService automatically notices if the file changes and reloads it.
@@ -164,4 +224,3 @@ Display all elements for a particular source
 ==Known Issues==
 * When configured, if wiseService is down moloch-capture will not start (current running are fine)
 * When using moloch-capture in offline mode UDP/ICMP traffic isn't always tagged fully (Issue #311)
-* Doesn't support CIDR for ips like tagger does (Issue #312)
