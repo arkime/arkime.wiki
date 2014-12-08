@@ -115,6 +115,10 @@ Create a <code>[threatq]</code> section to configure.
 |key
 |REQUIRED
 |The API key
+|-
+|hostname
+|REQUIRED
+|Server hostname location
 |}
 ===ReverseDNS===
 For IPs that are included by the ips setting, do a reverse lookup and place everything before the first dot in the field specified.
