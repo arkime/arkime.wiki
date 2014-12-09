@@ -23,7 +23,7 @@ Order of config variables:
 |-
 |dontSaveTags
 |EMPTY
-|Semicolon ';' seperated list of tags which once capture sets for a session causes the remaining pcap from being saved for the session.  It is likely that the initial packets '''WILL''' be saved for the session since tags usually aren't set until after several packets
+|Semicolon ';' separated list of tags which once capture sets for a session causes the remaining pcap from being saved for the session.  It is likely that the initial packets '''WILL''' be saved for the session since tags usually aren't set until after several packets
 |-
 |dropGroup
 |EMPTY
@@ -103,15 +103,15 @@ Order of config variables:
 |-
 |parsersDir
 |/data/moloch/parsers ; ./parsers
-|'''Semicolon''' seperated list of directories to load parsers from
+|'''Semicolon''' separated list of directories to load parsers from
 |-
 |pluginsDir
 |EMPTY
-|'''Semicolon''' seperated list of directories to load plugins from
+|'''Semicolon''' separated list of directories to load plugins from
 |-
 |plugins
 |EMPTY
-|'''Semicolon''' seperated list of plugins to load and the order to load them in.  Must include the trailing .so
+|'''Semicolon''' separated list of plugins to load and the order to load them in.  Must include the trailing .so
 |-
 |rirFile
 |EMPTY
@@ -125,7 +125,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
 |smtpIpHeaders
 |EMPTY
-|'''Semicolon''' seperated list of SMTP Headers that have ips, need to have the terminating colon ':'
+|'''Semicolon''' separated list of SMTP Headers that have ips, need to have the terminating colon ':'
 |-
 |spiDataMaxIndices
 |1
@@ -158,6 +158,11 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |Header to use for determining the username to check in the database for instead of using http digest.  Use this if you have apache or something else doing the auth.  The '''Web Auth Header''' checkbox must be set for user.
 |-
+|viewerPlugins
+|EMPTY
+|'''Semicolon''' separated list of viewer plugins to load and the order to load them in.  Must include the trailing .js
+|-
+
 |viewPort
 |8005
 |Port for viewer to listen on
