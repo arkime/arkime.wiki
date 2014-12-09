@@ -19,8 +19,9 @@ The wiseService is the proxy between moloch-capture and the various data sources
 * In the config.ini file for moloch-capture add
 ** default section <code>wiseHost=wisehost.com</code>
 ** to the plugins line add <code>wise.so</code>
+
 === viewer ===
-Some data sources require a FILE.detail.jade be installed on the viewer machines.
+Requires that <code>wise.js</code> be added to the <code>viewerPlugins=</code> line 
 ==Sources==
 ===Common Settings===
 All sources support excluding IPs, Domains and Email addresses from lookups.  It is also possible to exclude across all sources by placing the exclude config in the <code>wiseService</code> section.
@@ -119,6 +120,19 @@ Create a <code>[threatq]</code> section to configure.
 |hostname
 |REQUIRED
 |Server hostname location
+|}
+===Alien Vault===
+The Alien Vault data source currently uses the downloadable database that is updated often.  Requires that access be purchased and configured.
+
+Create a <code>[alienvault]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|key
+|REQUIRED
+|The API key
 |}
 ===ReverseDNS===
 For IPs that are included by the ips setting, do a reverse lookup and place everything before the first dot in the field specified.
