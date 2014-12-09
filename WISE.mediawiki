@@ -104,7 +104,7 @@ Create a <code>[emergingthreats]</code> section to configure.
 |The API key
 |}
 ===ThreatQ===
-The ThreatQ data source currently uses the downloadable database that is only updated once a day.  Requires that access be purchased and configured.
+The ThreatQ export interval time should be configured depending on process requirements and indicator volume. A minimum of version 1.16.4 is required for Moloch integration. 
 
 Create a <code>[threatq]</code> section to configure.
 {|
