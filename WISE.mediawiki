@@ -36,7 +36,7 @@ Usually just setting wiseHost is enough
 |-
 |wiseMaxCache
 |100000
-|Size of the wise cache local to each moloch-capture node
+|Max number of items to store in the wise cache that is local to each moloch-capture node
 |-
 |wiseMaxConns
 |10
