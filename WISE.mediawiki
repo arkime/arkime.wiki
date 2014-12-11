@@ -19,6 +19,37 @@ The wiseService is the proxy between moloch-capture and the various data sources
 * In the config.ini file for moloch-capture add
 ** default section <code>wiseHost=wisehost.com</code>
 ** to the plugins line add <code>wise.so</code>
+==== wise.so Settings====
+Usually just setting wiseHost is enough
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|wiseCacheSecs
+|600
+|Number of seconds to cache results before asking wiseService again
+|-
+|wiseHost
+|127.0.0.1
+|Host to connect to for wiseService
+|-
+|wiseMaxCache
+|100000
+|Size of the wise cache local to each moloch-capture node
+|-
+|wiseMaxConns
+|10
+|Number of connections to wiseService, this is also the number of concurrent wise queries.
+|-
+|wiseMaxRequests
+|100
+|Number of oustanding requests to the wiseService
+|-
+|wisePort
+|8081
+|Port the wiseService is listening on
+|}
 
 === viewer ===
 Requires that <code>wise.js</code> be added to the <code>viewerPlugins=</code> line 
