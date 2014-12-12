@@ -10,6 +10,14 @@ To delete all the SPI data stored in elasticsearch use the db.pl script with eit
 Now you need to delete the pcap files, which are just stored on the file system in raw format.  This you need to do on all the capture machines
     /bin/rm -f /data/moloch/raw/*
 
+== What OSes are supported? ==
+Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.9 using MacPorts, never tested in a production settings. :)
+
+The following should work, and easybutton-singlehost tries to support.  Feel free to update with other known configurations
+* Centos 5, 6, 7
+* Ubuntu 12.04, 14.04
+* FreebSD 9, 10 (wiseService doesn't work, but the wise plugin does)
+
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
 
