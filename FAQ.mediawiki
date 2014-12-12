@@ -185,6 +185,8 @@ and
  ${TDIR}/bin/moloch-capture -n moloch-m01b -c ${TDIR}/etc/config.ini > ${TDIR}/logs/captureb.log 2>&1
 * Add both scripts to inittab or upstart
 
+You only need to run <b>one</b> viewer on the machine.  Unless it is started with the -n option it will still use the hostname as the node name, so any special settings need to be set there, although default is usually good enough.
+
 ==Moloch capture crashes==
 Please file a ticket on github with the stack trace.
 
