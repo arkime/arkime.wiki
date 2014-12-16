@@ -207,6 +207,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | 500
 | Max number of Elasticsearch requests outstanding in queue
 |-
+|offlineFilenameRegex
+|(?i)\.(pcap&#124;cap)$
+| Regexp to control which filenames are processed when using the -R option to moloch-capture. Since 0.11.3
+|-
 | packetsPerPoll
 | 50000
 | Number of packets to ask libnids/libpcap to read per poll/spin. Increasing may hurt stats and Elasticsearch performance, decreasing may cause more dropped packets.
