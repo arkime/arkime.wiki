@@ -145,7 +145,7 @@ Create a <code>[threatq]</code> section to configure.
 |REQUIRED
 |The API key
 |-
-|hostname
+|host
 |REQUIRED
 |Server hostname location
 |}
