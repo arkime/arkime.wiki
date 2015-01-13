@@ -1,5 +1,6 @@
 Simple tagger files are just one like type element per line
 
+Example list of ips
 <pre>
 10.0.0.1
 10.0.0.2
@@ -8,6 +9,7 @@ Simple tagger files are just one like type element per line
 
 Tagger files can also set other moloch fields by append a semicolon, the field name and value.
 
+Example same list of ips, but now sometimes set an extra tag and the dns.host name.
 <pre>
 10.0.0.1;tags=extratag
 10.0.0.2;tags=extratag;dns.host=bad.example.com
@@ -16,9 +18,10 @@ Tagger files can also set other moloch fields by append a semicolon, the field n
 
 It is also possible to create NEW fields inside the tagger file.  These new fields are comments and must start with <code>#field:</code>.  Also to save typing and bytes it is possible to create shortcuts that are valid just for that file.
 
+Example same list of ips, but now create 2 new fields whatever.str and whatever.int plus create a shortcut for the tags field.
 <pre>
 #field:whatever.str;kind:lotermfield;count:true;friendly:A String;db:whatever.str-term;help:Help for String;shortcut:0
-#field:whatever.int;kind:integer;count:true;friendly:A Integer;db:whatever.ip;help:Help for integer;shortcut:1
+#field:whatever.int;kind:integer;count:true;friendly:A Integer;db:whatever.dbint;help:Help for integer;shortcut:1
 #field:tags;shortcut:2
 10.0.0.1;0=string;1=1;2=atag
 10.0.0.2;tags=canstillusefullname
@@ -57,7 +60,7 @@ Field definition
 |-
 |db
 |REQUIRED
-|The DB field name, must end with -term for term fields
+|The DB field name, must end with -term for term fields which is what you want for most strings.
 |-
 |group
 |Before first dot in field or general
@@ -71,3 +74,20 @@ Field definition
 |NONE
 |Used when loading file
 |}
+
+When the tagger format is used with the WISE plugin, then it is also possible to specify the view to use by using a leading #view:.  The view section is written in the jade templating language, and is very sensitive to spaces.
+
+Same example as above, but now have a view for the whatever fields.
+<pre>
+#field:whatever.str;kind:lotermfield;count:true;friendly:A String;db:whatever.str-term;help:Help for String;shortcut:0
+#field:whatever.int;kind:integer;count:true;friendly:A Integer;db:whatever.dbint;help:Help for integer;shortcut:1
+#field:tags;shortcut:2
+#view:if (session.whatever)
+#view:  div.sessionDetailMeta.bold Whatever
+#view:  div.sessionDetailMeta
+#view:    +arrayList(session.wise, 'str-term', 'Str', 'whatever.str')
+#view:    +arrayList(session.wise, 'dbint', 'Ints', 'whatever.int')
+10.0.0.1;0=string;1=1;2=atag
+10.0.0.2;tags=canstillusefullname
+10.0.0.3
+</pre>
