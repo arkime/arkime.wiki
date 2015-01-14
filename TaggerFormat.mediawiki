@@ -84,7 +84,7 @@ Same example as above, but now have a view for the whatever fields.
 #field:tags;shortcut:2
 #view:if (session.whatever)
 #view:  div.sessionDetailMeta.bold Whatever
-#view:  div.sessionDetailMeta
+#view:  dl.sessionDetailMeta
 #view:    +arrayList(session.wise, 'str-term', 'Str', 'whatever.str')
 #view:    +arrayList(session.wise, 'dbint', 'Ints', 'whatever.int')
 10.0.0.1;0=string;1=1;2=atag
