@@ -194,6 +194,7 @@ Please file a ticket on github with the stack trace.
 ```
 sysctl -w fs.suid_dumpable=2
 ```
+* The user that moloch switches to must be able to write to the directory that moloch-capture is running in
 * Run moloch-capture and get it to crash
 * Look for the most recent core file
 * Run gdb (You may need to install the gdb package first)
