@@ -21,9 +21,13 @@ Order of config variables:
 |EMPTY
 | Public certificate to use for https, if not set then http will be used.  '''keyFile''' must also be set.
 |-
+|dontSaveBPFs
+|EMPTY
+|Semicolon ';' separated list of bpf filters which when matched for a session causes the remaining pcap from being saved for the session.  It is possible to specify the number of packets to save per filter by ending with a :num.  For example '''dontSaveBPFs = port 22:5''' will only save 5 packets for port 22 sessions.  Currently only the initial packet is matched against the bpfs.
+|-
 |dontSaveTags
 |EMPTY
-|Semicolon ';' separated list of tags which once capture sets for a session causes the remaining pcap from being saved for the session.  It is likely that the initial packets '''WILL''' be saved for the session since tags usually aren't set until after several packets
+|Semicolon ';' separated list of tags which once capture sets for a session causes the remaining pcap from being saved for the session.  It is likely that the initial packets '''WILL''' be saved for the session since tags usually aren't set until after several packets.  It is possible to specify the number of packets to save per filter by ending with a :num.
 |-
 |dropGroup
 |EMPTY
