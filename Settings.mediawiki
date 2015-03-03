@@ -393,3 +393,46 @@ x-priority=type:integer
 
 ==plugin-fields==
 Should no longer be needed, but it allowed the definition of fields to be done in the config file instead of programmatically with the new fields API.
+
+==right-click-*==
+Starting with Moloch 0.11.4 it is possible to configure right click actions on a SPI data type.  Currently the only actions supported are url actions.
+
+Sample:
+```
+[right-click-ip]
+VirusTotal=url:https://www.virustotal.com/en/ip-address/%IP%/information/
+
+[right-click-host]
+VirusTotal=url:https://www.virustotal.com/en/domain/%HOST%/information/
+
+[right-click-uri]
+VirusTotal=url:https://www.virustotal.com/latest-scan/%URL%
+```
+
+{|
+|'''Section'''
+|'''URL Substitution'''
+|'''Notes'''
+|-
+|right-click-asn
+|%ASN%
+|-
+|right-click-geo
+|%GEO%
+|-
+|right-click-host
+|%HOST%
+|-
+|right-click-ip
+|%IP%
+|-
+|right-click-rir
+|%RIR%
+|-
+|right-click-url
+|%URL%
+|Will also display host menu items
+|-
+|}
+
+
