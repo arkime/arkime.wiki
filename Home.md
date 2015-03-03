@@ -9,6 +9,8 @@ Moloch [demo](https://moloch.wow.com/?date=-1)!   user: moloch  pass: moloch
 
 [[FAQ]]
 
+[[Settings]]
+
 [[Multiple Host HOWTO]]
 
 [[Architecture]]
