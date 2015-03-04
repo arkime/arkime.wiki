@@ -415,7 +415,8 @@ VirusTotal=url:https://www.virustotal.com/latest-scan/%URL%
 |'''Notes'''
 |-
 |right-click-asn
-|%ASN%
+|* %ASN% = Full String
+* %ASNUM% = Just number
 |-
 |right-click-geo
 |%GEO%
