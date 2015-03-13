@@ -394,50 +394,89 @@ x-priority=type:integer
 ==plugin-fields==
 Should no longer be needed, but it allowed the definition of fields to be done in the config file instead of programmatically with the new fields API.
 
-==right-click-*==
+==right-click==
 
-This is changing.
+Starting with Moloch 0.11.4 it is possible to configure right click actions on any SPI data fields.  Currently the only actions supported are url opening actions, but other action types will be added in the future.  Right click actions can be added based on either the field name or the category of the day.  They can be added either in the configuration file or by enabled WISE data sources.
 
-
-Starting with Moloch 0.11.4 it is possible to configure right click actions on a SPI data type.  Currently the only actions supported are url actions.
-
-Sample:
+Configure File Sample:
 ```
-[right-click-ip]
-VirusTotal=url:https://www.virustotal.com/en/ip-address/%IP%/information/
-
-[right-click-host]
-VirusTotal=url:https://www.virustotal.com/en/domain/%HOST%/information/
-
-[right-click-uri]
-VirusTotal=url:https://www.virustotal.com/latest-scan/%URL%
+[right-click]
+VTIP=url:https://www.virustotal.com/en/ip-address/%TEXT%/information/;name:Virus Total IP;category:ip
+VTHOST=url:https://www.virustotal.com/en/domain/%HOST%/information/;name:Virus Total Host;category:host
+VTURL=url:https://www.virustotal.com/latest-scan/%URL%;name:Virus Total URL;category:url
 ```
 
+Each line in the right-click section contains possible URLs
 {|
-|'''Section'''
-|'''URL Substitution'''
+|'''Piece'''
 |'''Notes'''
 |-
-|right-click-asn
-|* %ASN% = Full String
-* %ASNUM% = Just number
+|[key]=
+|The key must be unique and is also used as the right click menu action if the name field is missing
 |-
-|right-click-geo
-|%GEO%
+|url
+|The url to open if selected.  There are some basic URL substitutions defined below.
 |-
-|right-click-host
-|%HOST%
+|name
+|The menu name to display
 |-
-|right-click-ip
-|%IP%
+|category
+|If the field that is right clicked on has this category then display this menu item.  All items must have a category or fields piece.
 |-
-|right-click-rir
-|%RIR%
+|fields
+|A comma separated list of field expressions.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All items must have a category of fields piece.
+|regex
+|A regex to use on the right clicked text to extract a piece for the URL.  The first matching group is substituted for %REGEX% in the url.  If the regex doesn't match at all then the menu isn't displayed.
+|}
+
+The possible URL Substitutions are
+{|
+|'''URL Substitutions'''
+|'''Notes'''
 |-
-|right-click-url
+|%TEXT%
+|The text clicked on in raw form
+|-
 |%URL%
-|Will also display host menu items
+|An URL extracted from the text clicked on
 |-
+|%HOST%
+|A hostname extracted from the text clicked on.  Sometimes the same as %TEXT% sometimes a subset.
+|-
+|%REGEX%
+|The first regex group match
+|}
+
+The categories that Moloch uses are
+{|
+|'''Category'''
+|'''Notes'''
+|-
+|asn
+|An ASN field
+|-
+|country
+|A three letter country code
+|host
+|A domain or host name
+|-
+|ip
+|An ip address
+|-
+|md5
+|A md5 of a payload, such as for http body or smtp attachment
+|-
+|port
+|The TCP/UDP port
+|-
+|rir
+|The Regional Internet Registry
+|-
+|url
+|A URL
+|-
+|user
+|A user name or email address
 |}
 
 
