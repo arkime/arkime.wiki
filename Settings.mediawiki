@@ -421,10 +421,10 @@ Each line in the right-click section contains possible URLs
 |The menu name to display
 |-
 |category
-|If the field that is right clicked on has this category then display this menu item.  All items must have a category or fields piece.
+|If the field that is right clicked on has this category then display this menu item.  All right click entries must have either a category or fields variable defined.
 |-
 |fields
-|A comma separated list of field expressions.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All items must have a category of fields piece.
+|A comma separated list of field expressions.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All right click entries must have either a category or fields variable defined.
 |-
 |regex
 |A regex to use on the right clicked text to extract a piece for the URL.  The first matching group is substituted for %REGEX% in the url.  If the regex doesn't match at all then the menu isn't displayed.
