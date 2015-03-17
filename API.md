@@ -1,6 +1,3 @@
----
-title: Viewer API
----
 
 <!---
 https://raw.githubusercontent.com/github/developer.github.com/master/content/v3/markdown.md
@@ -22,11 +19,11 @@ Retrieve the connections data in json format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`dstField|`string`|The source database field name (Default: a2)
-`expression|`string`|The expression string
+`dstField`|`string`|The source database field name (Default: a2)
+`expression`|`string`|The expression string
 `iDisplayLength`|`integer`|Number of items to return (Default: 5000, Max: 2000000)
 `iDisplayStart`|`integer`|The entry to start at (Default: 0)
-`srcField|`string`|The source database field name (Default: a1)
+`srcField`|`string`|The source database field name (Default: a1)
 `startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
 `stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
 `strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
@@ -62,7 +59,7 @@ Retrieve the session data in json format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`expression|`string`|The expression string
+`expression`|`string`|The expression string
 `facets`|`boolean`|Also include the aggregation information for maps and time graphs
 `iDisplayLength`|`integer`|Number of items to return (Default: 100, Max: 2000000)
 `iDisplayStart`|`integer`|The entry to start at (Default: 0)
@@ -90,8 +87,8 @@ Retrieve the raw session data in pcap format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`expression|`string`|The expression string, used if ids not set
-`ids|`string`|List of ids to return
+`expression`|`string`|The expression string, used if ids not set
+`ids`|`string`|List of ids to return
 `iDisplayLength`|`integer`|Number of items to return (Default: 100, Max: 2000000)
 `iDisplayStart`|`integer`|The entry to start at (Default: 0)
 `segments`|`boolean`|When set return linked segments
@@ -113,7 +110,7 @@ Retrieve the spigraph data in json format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`expression|`string`|The expression string
+`expression`|`string`|The expression string
 `field`|`string`|The database field name to spigraph on
 `size`|`integer`|The number of unique values to return
 `startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
@@ -130,7 +127,7 @@ Retrieve the spiview data in json format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`expression|`string`|The expression string
+`expression`|`string`|The expression string
 `spi`|`boolean`|Comma separated list of fields to return data for
 `startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
 `stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
@@ -146,7 +143,7 @@ Retrieve the unique data for a field in json format
 Name | Type | Description 
 -----|------|---------------
 `date`|`integer`|Number of hours of data to return, -1 means all data
-`expression|`string`|The expression string
+`expression`|`string`|The expression string
 `field`|`string`|**Required**The database field name to unique on
 `startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
 `stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
