@@ -396,9 +396,9 @@ Should no longer be needed, but it allowed the definition of fields to be done i
 
 ==right-click==
 
-Starting with Moloch 0.11.4 it is possible to configure right click actions on any SPI data fields.  Currently the only actions supported are url opening actions, but other action types will be added in the future.  Right click actions can be added based on either the field name or the category of the day.  They can be added either in the configuration file or by enabled WISE data sources.
+Starting with Moloch 0.11.4 it is possible to configure right click actions on any SPI data fields.  Currently the only actions supported are url opening actions, but other action types will be added in the future.  Right click actions can be added based on either the field name or the category of the data.  They can be added either in the configuration file or by enabled WISE data sources.
 
-Configure File Sample:
+Configuration File Sample:
 ```
 [right-click]
 VTIP=url:https://www.virustotal.com/en/ip-address/%TEXT%/information/;name:Virus Total IP;category:ip
@@ -406,25 +406,25 @@ VTHOST=url:https://www.virustotal.com/en/domain/%HOST%/information/;name:Virus T
 VTURL=url:https://www.virustotal.com/latest-scan/%URL%;name:Virus Total URL;category:url
 ```
 
-Each line in the right-click section contains possible URLs
+Each line in the right-click section contains possible actions
 {|
 |'''Piece'''
 |'''Notes'''
 |-
 |[key]=
-|The key must be unique and is also used as the right click menu action if the name field is missing
+|The key must be unique and is also used as the right click menu name if the '''name''' field is missing
 |-
 |url
 |The url to open if selected.  There are some basic URL substitutions defined below.
 |-
 |name
-|The menu name to display
+|The menu test to display
 |-
 |category
-|If the field that is right clicked on has this category then display this menu item.  All right click entries must have either a category or fields variable defined.
+|If the field that is right clicked on has this category then display this menu item.  All right click entries must have either a '''category''' or '''fields''' variable defined.
 |-
 |fields
-|A comma separated list of field expressions.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All right click entries must have either a category or fields variable defined.
+|A comma separated list of field names.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All right click entries must have either a '''category''' or '''fields''' variable defined.
 |-
 |regex
 |A regex to use on the right clicked text to extract a piece for the URL.  The first matching group is substituted for %REGEX% in the url.  If the regex doesn't match at all then the menu isn't displayed.
