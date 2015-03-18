@@ -418,7 +418,7 @@ Each line in the right-click section contains possible actions
 |The url to open if selected.  There are some basic URL substitutions defined below.
 |-
 |name
-|The menu test to display
+|The menu text to display
 |-
 |category
 |If the field that is right clicked on has this category then display this menu item.  All right click entries must have either a '''category''' or '''fields''' variable defined.
