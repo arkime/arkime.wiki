@@ -428,7 +428,7 @@ Each line in the right-click section contains possible actions
 |-
 |regex
 |A regex to use on the right clicked text to extract a piece for the URL.  The first matching group is substituted for %REGEX% in the url.  If the regex doesn't match at all then the menu isn't displayed.
--
+|-
 |users
 |A comma separated list of user names that can see the right click item.  If not set then all users can see the right click item.
 |}
