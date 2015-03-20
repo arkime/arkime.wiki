@@ -254,6 +254,10 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 |refresh
 | -1
 |How often in minutes to refresh the file, or -1 to never refresh it
+|-
+|headers
+|
+|Semicolon separated list of headers to send in the URL request
 |}
 ==What does WISE know?==
 WISE is http query-able so you can verify what it knows.
