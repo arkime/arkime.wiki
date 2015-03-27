@@ -277,7 +277,7 @@ Create a <code>[hodi]</code> section to configure.
 ===right-click===
 This plugin monitors configured files for right-click actions to send to all the viewer instances.  Each file needs to have its own section, with the section name starting with <code>right-click:</code>.  The format of the monitored files is the same as https://github.com/aol/moloch/wiki/Settings#rightclick
 
-Create a <code>[right-click:]</code> section to configure.
+Create a <code>[right-click:UNIQUENAME]</code> section to configure.
 {|
 |'''Setting'''
 |'''Default'''
