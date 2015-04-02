@@ -216,7 +216,7 @@ Create a <code>[reversedns]</code> section to configure.
 |-
 |stripDomains
 |EMPTY
-|If EMPTY then all domains are stripped after the FIRST period.  When set ONLY domains that match the semicolon separated list of domain names are modified, and only the matching part is removed.  Those that don't match will be saved in full.  The list is checked in order.  A leading dot is recommended.  For example <code>stripDomains=.foo.example.com;.example.com</code> will convert <code>test1.foo.example.com</code> to <code>test1</code>, <code>test2.bar.example.com</code> to <code>test2.bar</code> and finally <code>test3.bar.com</code> to <code>test3.bar.com</code>
+|If EMPTY then all domains are stripped after the FIRST period.  When set ONLY domains that match the semicolon separated list of domain names are modified, and only the matching part is removed.  Those that don't match will be saved in full.  The list is checked in order.  A leading dot is recommended.  For example <code>stripDomains=.foo.example.com;.example.com</code> will convert <code>test1.foo.example.com</code> to <code>test1</code>, <code>test2.bar.example.com</code> to <code>test2.bar</code> and finally <code>test3.bar.com</code> to <code>test3.bar.com</code>  - Added in 0.11.4
 |-
 |cacheSize
 |200000
@@ -267,6 +267,8 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 This are WISE sources that aren't really data sources.
 ===HODI===
 Experimental History of Observed Data Indictors plugin.  This watches all queries to WISE and sends a feed to a configured elasticsearch cluster with firstSeen, lastSeen, and VERY rough count metric.  The elasticsearch cluster must version version 1.5 or above and requires the hobi.groovy script be installed in the elasticsearch-x.x.x/config/scripts directory on all nodes.  (This directory might need to be created.)
+
+Added in 0.11.4
 
 Create a <code>[hodi]</code> section to configure.
 {|
