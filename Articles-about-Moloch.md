@@ -4,7 +4,7 @@
 
 * [http://blog.alejandronolla.com/2013/04/06/moloch-capturing-and-indexing-network-traffic-in-realtime/](http://blog.alejandronolla.com/2013/04/06/moloch-capturing-and-indexing-network-traffic-in-realtime/)
 
-* [http://www.rsreese.com/running-moloch/](http://www.rsreese.com/running-moloch/)
+* [https://www.rsreese.com/running-moloch/](http://www.rsreese.com/running-moloch/)
 
 * [http://bigsnarf.wordpress.com/2013/04/26/aol-moloch-is-pcap-elasticsearch-full-packet-search/](http://bigsnarf.wordpress.com/2013/04/26/aol-moloch-is-pcap-elasticsearch-full-packet-search/)
 
