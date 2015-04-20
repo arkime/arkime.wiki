@@ -150,6 +150,9 @@ Other things to do/check
 * Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (cat /proc/interrupts)
 * Make sure other processes aren't using the same CPU as moloch-capture
 
+===WISE===
+* Cyclical packet drops may be cause by bad connectivity to the wise server.  Verify that the wiseService responds quickly <code>curl http://moloch-wise.hostname:8081/views</code> on the moloch-capture host that is dropping packets.
+
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
 
