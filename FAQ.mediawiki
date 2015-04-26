@@ -1,5 +1,5 @@
 = General =
-== How do I reset Moloch? ==
+== How do I reset Moloch? ===
 
 First shutdown any running viewer or capture processes so no new data is recorded, leave elasticsearch running.
 
