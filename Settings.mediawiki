@@ -89,9 +89,13 @@ Order of config variables:
 |EMPTY
 | Server-to-server and password hash secret - Must be in default section. Since elasticsearch is wide open by default, we encrypt the stored password hashes with this so a malicous person can't insert a working new account.  It is also used for secure server-to-server communication. Don't set for no user authentication.  Changing the value will make all previously stored passwords no longer work.
 |-
-|parseQAValue
+|parseCookieValue
 |false
-|Parse HTTP QA values
+|Parse HTTP request cookie values, cookie keys are always parsed.
+|-
+|parseQSValue
+|false
+|Parse HTTP query string values, query string keys are always parsed.
 |-
 |parseSMB
 |true
