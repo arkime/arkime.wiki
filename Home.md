@@ -14,7 +14,7 @@ Moloch [demo](https://moloch.wow.com/?date=-1)!   user: moloch  pass: moloch
 
 [[Multiple Host HOWTO]]
 
-[[Architecture]]
+[[Deployment Architectures and Samples|Architecture]]
 
 [[Presentations]]
 
