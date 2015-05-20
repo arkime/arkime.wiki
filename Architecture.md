@@ -33,3 +33,6 @@ Notes:
 # Multiple Clusters
 
 [[MultiClusterMoloch.gif]]
+
+Notes:
+* It is possible to use a single ES cluster using the prefix= ini configuration
