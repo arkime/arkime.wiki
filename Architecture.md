@@ -1,5 +1,5 @@
 
-Here are some sample deployments of Moloch for different network architectures.  Most of folks will probably run a hybrid of the following since no one solution fits all.  When planning please take into account that currently a single moloch-capture can only process around 2Gbps with no packet drops.  So to scale multiple capture machines and/or multiple-capture process per machine are needed.  
+Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  When planning please take into account that currently a single moloch-capture can only process around 2Gbps with no packet drops.  So to scale either multiple capture machines or multiple-capture process per machine are needed.
 
 Legend/Info:
 * a box represents a physical machine.  
@@ -23,6 +23,11 @@ Security
 # Multiple Hosts Monitoring High Traffic Networks
 
 [[HighTrafficMoloch.gif]]
+
+Notes:
+* Using a Network Packet Broker allows traffic to be load balanced and is especially useful in HA or asymmetric routing
+* By using a NPB other security devices can see the same traffic moloch sees
+* When running multiple moloch-captures on the same host make sure the IO does over whelm the disk and other subsystems.
 
 # Multiple Clusters
 
