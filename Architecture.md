@@ -25,9 +25,10 @@ Security
 [[HighTrafficMoloch.gif]]
 
 Notes:
-* Using a Network Packet Broker allows traffic to be load balanced and is especially useful in HA or asymmetric routing
+* Using a Network Packet Broker allows traffic to be load balanced, and is especially useful in HA or asymmetric routing
 * By using a NPB other security devices can see the same traffic moloch sees
 * When running multiple moloch-captures on the same host make sure the IO does over whelm the disk and other subsystems.
+* Use a TAP with High Traffic Networks since many mirror ports drop traffic under heavy load
 
 # Multiple Clusters
 
