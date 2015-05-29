@@ -220,7 +220,7 @@ ethtool -K eth0 rx off tx off gs off tso off gso off
 
 After that the errors should be gone.  If not you can use <code>ethtool -k eth0</code> to find other features of the network card and turn those off also.
 
-==PCAP Deletion
+==PCAP Deletion==
 
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.  
 The viewer process checks every minute to see how much space is available, and if below <code>freeSpaceG</code> then it will start deleting the oldest file.
