@@ -4,11 +4,11 @@ Here are some sample deployments of Moloch for different network architectures. 
 Legend/Info:
 * a box represents a physical machine.  
 * it is possible to run multiple capture processes per machine
-* it is possible, and with high memory machine, desirable to run multiple Elasticsearch processes per machine
+* run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G
 * except for single host, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and single choke point
 
 Security
-* All ES instances should have iptables for port 9200-920N and 9300-930N, where N is the number of ES instances per machine, and only allow the capture and viewer machines to connect
+* All ES instances should have iptables for port 9200-920N and 9300-930N, where N is the number of ES instances per machine, and only allow the other elasticsearch, capture and viewer machines to connect
 * All viewer hosts, except the apache/viewer box, should have iptables for port 8005 and only allow other viewer machines to connect.  The viewer must listen on OS interface if using multiple machines
 * The shared viewer instances can listen on localhost since only apache talks to it
 
