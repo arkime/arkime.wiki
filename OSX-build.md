@@ -5,7 +5,7 @@ cpan
 - install JSON
 
 ## Brew dependency fulfillment
-`    brew install yara`
+    `brew install yara`
     `brew install elasticsearch`
     `brew install libpcap`
     `brew install libnet`
