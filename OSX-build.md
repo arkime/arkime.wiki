@@ -16,5 +16,7 @@ cpan
 
 * Need to work up an easybutton modification to simplify the build, but the following worked for me.
 
-`./configure --with-libpcap=/usr/local/opt/libpcap/ --with-libnids=/usr/local --with-yara=/usr/local --with-GeoIP=/usr/local --with-glib2=no GLIB2_CFLAGS="-I/usr/local/opt/glib/include/glib-2.0 -I/usr/local/opt/glib/lib/glib-2.0/include/" GLIB2_LIBS="-L/usr/local/opt/glib/lib -lglib-2.0 -lgmodule-2.0 -lgobject-2.0 -lgio-2.0 -lgthread-2.0 -L/usr/local/lib" LDFLAGS="-L/usr/local/lib"`
+
+    `./configure --with-libpcap=/usr/local/opt/libpcap/ --with-libnids=/usr/local --with-yara=/usr/local --with-GeoIP=/usr/local --with-glib2=no GLIB2_CFLAGS="-I/usr/local/opt/glib/include/glib-2.0 -I/usr/local/opt/glib/lib/glib-2.0/include/" GLIB2_LIBS="-L/usr/local/opt/glib/lib -lglib-2.0 -lgmodule-2.0 -lgobject-2.0 -lgio-2.0 -lgthread-2.0 -L/usr/local/lib" LDFLAGS="-L/usr/local/lib"`
+
 
