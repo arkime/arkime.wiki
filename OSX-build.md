@@ -1,18 +1,18 @@
 # 
 
-# required to use db.pl script
+### required to use db.pl script
 cpan
 - install JSON
 
-# Brew dependency fulfillment
-`brew install yara`
-`brew install elasticsearch`
-`brew install libpcap`
-`brew install libnet`
-`brew install libnids`
-`brew install libffi`
-`brew install ossp-uuid`
-`brew install libgeoip`
+## Brew dependency fulfillment
+`brew install yara
+brew install elasticsearch
+brew install libpcap
+brew install libnet
+brew install libnids
+brew install libffi
+brew install ossp-uuid
+brew install libgeoip`
 
 * Need to work up an easybutton modification to simplify the build, but the following worked for me.
 
