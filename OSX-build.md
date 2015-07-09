@@ -5,7 +5,7 @@
     brew install yara
     brew install libmagic
     brew install elasticsearch
-    brew install libpcap
+    brew install homebrew/dupes/libpcap
     brew install libnet
     brew install libnids
     brew install libffi
