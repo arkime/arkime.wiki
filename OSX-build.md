@@ -1,8 +1,5 @@
 # 
 
-### required to use db.pl script
-cpan
-- install JSON
 
 ## Brew dependency fulfillment
     brew install yara
@@ -22,3 +19,10 @@ cpan
 
 ### If you need to uninstall nodejs, and have problems with the back version install, refer to:
 `https://gist.github.com/kugaevsky/68a7fa894551da9c310a`
+
+
+
+
+### required to use db.pl script
+cpan
+- install JSON
