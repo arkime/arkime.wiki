@@ -11,6 +11,7 @@
     brew install libffi
     brew install ossp-uuid
     brew install libgeoip
+    brew install libpng
     brew install homebrew/versions/node010
 
 ## Need to work up an easybutton modification to simplify the build, but the following worked for me.
