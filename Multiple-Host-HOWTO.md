@@ -1,4 +1,4 @@
-Going from a single host to a multiple host deployment isn't too difficult.  The biggest issues are around opening up elasticsearch to more then just localhost and getting the elasticsearch configuration right.  These instructions assume you've used the easybutton scripts to create a single machine moloch cluster and installed everything into /data/moloch.
+Going from a single host to a multiple host deployment isn't too difficult.  The biggest issues are around opening up elasticsearch to more than just localhost and getting the elasticsearch configuration right.  These instructions assume you've used the easybutton scripts to create a single machine moloch cluster and installed everything into /data/moloch.
 
 # Moving ElasticSearch
 
