@@ -332,7 +332,7 @@ viewHost = localhost
 * To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth, or you can always temporarily add one with the addUser.js script.
 
 ==How do I reset my password?==
-An admin can change anyone's password on the Users tab by click the Settings link in the Actions column next to the user.
+An admin can change anyone's password on the Users tab by clicking the Settings link in the Actions column next to the user.
 
 A password can also be changed by using the addUser script, this will replace the entire account.  All preferences and views will be cleared, so creating a secondary admin account my be a better option.  After creating a secondary admin account change the users password and then delete the secondary admin account.
 ```
