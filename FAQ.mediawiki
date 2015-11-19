@@ -101,6 +101,12 @@ If using a multi node elasticsearch cluster you must shutdown the entire cluster
     /data/moloch/bin/run_es.sh
 
 = Capture =
+== What kind of packet capture speeds can moloch-capture handle? ==
+
+Short answer is between 1 and 3 gigabits per moloch-capture process, usually we suggest assuming about 1.5, see [[Architecture]] and [[Multiple-Host-HOWTO]] for more information
+
+Long answer is it depends on traffic type, length of sessions, speed of CPUs, kind of NIC, and other factors.  Many times the speed of the disk and type of RAID will be the limiting factor of the box.  It is possible to use PFRING or multiple interfaces to increase the performance per box.  There are several threads on the moloch-fpc google group about increasing capture rate.
+
 
 == Why am I dropping packets? ==
 ===Network Card Config===
