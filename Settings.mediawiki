@@ -42,7 +42,7 @@ Order of config variables:
 |A '''comma''' separated list of host:port pairs to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.
 |-
 |freeSpaceG
-|100
+|5% (&gt;= v0.12)<br>100 (&lt; v0.12)
 |Delete pcap files when free space is lower then this.  This does NOT delete the session records in the database. It is recommended this value is between 5% and 10% of the disk.  Database deletes are done by the db.pl expire.  Can also be specified using a percentage.
 |-
 |geoipASNFile
