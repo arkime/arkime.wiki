@@ -27,8 +27,9 @@ Security
 Notes:
 * Using a Network Packet Broker allows traffic to be load balanced, and is especially useful in HA or asymmetric routing
 * By using a NPB other security devices can see the same traffic moloch sees
-* When running multiple moloch-captures on the same host make sure the IO does over whelm the disk and other subsystems.
+* When running multiple moloch-captures on the same host make sure the IO doesn't over whelm the disk and other subsystems.
 * Use a TAP with High Traffic Networks since many mirror ports drop traffic under heavy load
+* Operator uses an apache fronted viewer and don't hit the other viewers directly.  The apache provides authentication.
 
 # Multiple Clusters
 
@@ -36,3 +37,4 @@ Notes:
 
 Notes:
 * It is possible to use a single ES cluster using the prefix= ini configuration
+* Operator uses apache fronted viewers and doesn't hit the other viewers directly.  The apache provides authentication.  Can use virtual paths to route to different clusters.
