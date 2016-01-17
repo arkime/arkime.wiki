@@ -103,8 +103,8 @@ If using a multi node elasticsearch cluster you must shutdown the entire cluster
 == How do I upgrade to ES 2.x from ES 1.x? ==
 ES 2.x is only supported with Moloch 0.12.3 and later
 
-* Make sure the cluster is green and you are running at least ES 1.6
-* Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format
+* Make sure the cluster is GREEN and you are running at least ES 1.6
+* Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  Only really needed if ES 0.x was ever used, but doesn't hurt.
     curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
 * Make sure the cluster is GREEN
 * Upgrade the Moloch db scheme while still on the OLD version of ES
