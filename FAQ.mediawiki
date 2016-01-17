@@ -100,6 +100,24 @@ If using a multi node elasticsearch cluster you must shutdown the entire cluster
 * Start the new version back up
     /data/moloch/bin/run_es.sh
 
+== How do I upgrade to ES 2.x from ES 1.x? ==
+ES 2.x is only supported with Moloch 0.12.3 and later
+
+* Make sure the cluster is green and you are running at least ES 1.6
+* Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format
+    curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
+* Make sure the cluster is GREEN
+* Upgrade the Moloch db scheme while still on the OLD version of ES
+    db.pl 127.0.0.1:9200 upgrade
+* Make sure the cluster is GREEN
+* Completely shutdown everything (ES, viewer, cluster).  Do NOT do a rolling ES restart
+* Upgrade ES to 2.x (see the instructions above)
+* Recommend starting just 1 or 2 nodes and make sure new ES actually starts, if it doesn't you can usually go back to previous version of ES since you haven't fully started ES yet.
+* Start full ES cluster
+* Wait for cluster to go GREEN
+* Start viewers and captures
+
+
 = Capture =
 == What kind of packet capture speeds can moloch-capture handle? ==
 
