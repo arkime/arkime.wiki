@@ -235,6 +235,12 @@ gdb /data/moloch/bin/moloch-capture corefilename
 ```
 * Get the back trace using the "bt" command
 
+If it is easy to reproduce, sometimes its easier to just run gdb as root
+* Run <code>gdb moloch-capture</code> as root
+* start moloch in gdb with <code>run ALL_THE_ARGS_USED_FOR_MOLOCH-CAPTURE_GO_HERE</code>
+* wait for crash
+* Get the backtrace using <code>bt</code> command
+
 ==Capture log is full of libnids errors at start==
 
 When starting Capture, capture log is full of errors like
