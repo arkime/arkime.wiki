@@ -32,6 +32,7 @@ On the NEW machine(s) edit /data/moloch/bin/run_es.sh and change the ES_HEAP_SIZ
 
 For large memory machines it is possible to run multiple nodes per machine.  Usually you want to run a few large nodes instead of multiple small nodes because of ES overhead.  The only exception to this is in research instances (where you never delete data) and you aren't sure how big a cluster you need.  Running smaller instances allows you to move them later if you grow.  Our current recommendations - 32G of memory run 1 23G node, 48G of memory run 1 30G node, 64G of memory run 2 23G nodes, 96G of memory run 2 30G nodes, 128G of memory run 3 30G nodes.  Use Oracle [Java 7](http://java.com) for big clusters, and uncomment the ````export JAVA_OPTS="-XX:+UseCompressedOops"```` line in the run_es.sh file.  (Java 7 enables this by default now, so this option is probably no longer required.)
 
+For more information and why 30G is the max recommended setting read [the heap sizing guide](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html)
 
 
 # Open up ElasticSearch 
