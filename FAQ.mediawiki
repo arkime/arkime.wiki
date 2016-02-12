@@ -123,6 +123,19 @@ ES 2.x is only supported with Moloch 0.12.3 and later
 * Run _upgrade one more time
 * If the index it is complaining about is on a non master node, and there is a _state directory at the top level of the index (not in a shard directory) delete it.  See elastic/elasticsearch#16044
 
+== ES 2 - org.elasticsearch.common.breaker.CircuitBreakingException: [FIELDDATA] Data too large ==
+
+This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2 because old indices didn't use the doc_values settings.  Increasing the side of the fielddata cache will fix the problem.
+
+Either edit your elasticsearch.yml and add 
+    indices.breaker.fielddata.limit: 80%
+or run the command
+    curl -XPUT localhost:9200/_cluster/settings -d '{
+      "persistent" : {
+        "indices.breaker.fielddata.limit" : "80%" 
+      }
+    }'
+
 = Capture =
 == What kind of packet capture speeds can moloch-capture handle? ==
 
