@@ -136,7 +136,7 @@ or run the command
       }
     }'
 
-If that doesn't work you can try increasing the heap size per node, but don't go over 31G.  For more information why read [the heap sizing guide](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html) 
+If that doesn't work you can try increasing the heap size per node, but don't go over 31G.  For more information why read [[the heap sizing guide|https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html]]
 = Capture =
 == What kind of packet capture speeds can moloch-capture handle? ==
 
