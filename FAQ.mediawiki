@@ -125,7 +125,7 @@ ES 2.x is only supported with Moloch 0.12.3 and later
 
 == ES 2 - org.elasticsearch.common.breaker.CircuitBreakingException: [FIELDDATA] Data too large ==
 
-This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2 because old indices didn't use the doc_values settings.  Increasing the side of the fielddata cache will fix the problem.
+This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2 because old indices didn't use the doc_values settings.  Increasing the size of the fielddata cache will fix the problem.
 
 Either edit your elasticsearch.yml and add 
     indices.breaker.fielddata.limit: 80%
@@ -136,6 +136,7 @@ or run the command
       }
     }'
 
+If that doesn't work you can try increasing the heap size per node, but don't go over 31G.  For more information why read [the heap sizing guide](https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html) 
 = Capture =
 == What kind of packet capture speeds can moloch-capture handle? ==
 
