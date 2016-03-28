@@ -63,7 +63,7 @@ Order of config variables:
 |-
 |interface
 |EMPTY
-| The interface to listen on for live traffice
+| Semicolon ';' separated list of interfaces to listen on for live traffic.  (Prior to 0.14 only 1 interface is allowed)
 |-
 |keyFile
 |EMPTY
@@ -120,6 +120,10 @@ Order of config variables:
 |plugins
 |EMPTY
 |'''Semicolon''' separated list of plugins to load and the order to load them in.  Must include the trailing .so
+|-
+|rootPlugins
+|EMPTY
+|'''Semicolon''' separated list of plugins to load as root and the order to load them in.  Must include the trailing .so
 |-
 |rirFile
 |EMPTY
@@ -229,6 +233,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
 |pcapWriteMethod
 |normal
+|* simple = (Default since 0.14) just use this
 |* normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
 * direct = use O_DIRECT with open/write - writes directly to drives, no page cache, increase pcapWriteSize (>= 256k, must be multiple of 4096) and packetsPerPoll (>= 100k)
 * thread = like normal, but use a thread for all the writes
