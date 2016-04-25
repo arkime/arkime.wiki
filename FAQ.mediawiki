@@ -414,7 +414,7 @@ node addUser -c <configfilepath> <user id> <user friendly name> <password> [--ad
 
 First look at viewer.log on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are
 
-# The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix 
+# The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix do ONE of the following:
 ## Make it so the remote machines returns a FQDN (<code>hostname "fullname"</code> as root and edit /etc/sysconfig/network)
 ## Set a <code>viewHost</code> in each node section of the config.ini, if you don't have a node section for each host you'll need to create one.
 ## Edit /etc/resolv.conf and add <code>search foo.example.com</code>, where foo.example.com is the subdomain of the hosts.  Basically you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
