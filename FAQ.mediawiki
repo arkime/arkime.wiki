@@ -155,7 +155,7 @@ ethtool -G eth0 rx 4096 tx 4096
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 ===Moloch Config===
-Use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.
+Version BEFORE 0.14 use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.  For versions 0.14 and AFTER use <code>pcapWriteMethod=simple</code>.
 
 ===Kernel and TPACKET_V3 support===
 Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running
