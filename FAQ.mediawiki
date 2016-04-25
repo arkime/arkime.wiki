@@ -410,3 +410,10 @@ A password can also be changed by using the addUser script, which will replace t
 ```
 node addUser -c <configfilepath> <user id> <user friendly name> <password> [--admin]
 ```
+==Error: Couldn't connect to remote viewer, only displaying SPI data==
+
+First look at viewer.log on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are
+
+# The remote machine doesn't return a FQDN from the <code>hostname</code> command.  Before version 0.14.1 the <code>domainname</code> was ignore.  To fix either make it so the remove machines return FQDN or set a <code>viewHost</code> in each node section of the config.ini
+# The remote machine is using a self signed cert.  To fix either turn off https or see the certification answer above
+# The remote machine can't open the pcap.  Make sure the <code>dropUser</code> user can read the pcap files.
