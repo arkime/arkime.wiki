@@ -402,7 +402,9 @@ multiESHost = localhost
 multiESNodes = es-cluster1.example.com:9200;es-cluster2.example.com:9200
 ```
 
-Now you need to start up both the multies.js program and viewer.js with the config file.  All other viewer settings, including webBasePath can still be used
+Now you need to start up both the multies.js program and viewer.js with the config file.  All other viewer settings, including webBasePath can still be used.  
+
+By default the users table comes from the first cluster listed in multiESNodes. This can be overridden by setting ```usersElasticsearch``` and optionally ```usersPrefix``` in the multi viewer config file. 
 ==How do I reset my password?==
 An admin can change anyone's password on the Users tab by clicking the Settings link in the Actions column next to the user.
 
