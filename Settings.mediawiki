@@ -85,6 +85,10 @@ Order of config variables:
 |1500000
 |An aproximiate maximum number of active sessions Moloch/libnids will try and monitor
 |-
+|packetThreads
+|1
+|Number of threads to use to process packets.  Basically how much CPU to dedicate, increase this if you get errors about dropping packets.
+|-
 |passwordSecret
 |EMPTY
 | Server-to-server and password hash secret - Must be in default section. Since elasticsearch is wide open by default, we encrypt the stored password hashes with this so a malicous person can't insert a working new account.  It is also used for secure server-to-server communication. Don't set for no user authentication.  Changing the value will make all previously stored passwords no longer work.
@@ -234,7 +238,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |pcapWriteMethod
 |normal
 |* simple = (Default since 0.14) just use this
-|* normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
+* normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
 * direct = use O_DIRECT with open/write - writes directly to drives, no page cache, increase pcapWriteSize (>= 256k, must be multiple of 4096) and packetsPerPoll (>= 100k)
 * thread = like normal, but use a thread for all the writes
 * thread-direct = direct and thread together
