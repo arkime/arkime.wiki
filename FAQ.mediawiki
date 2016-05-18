@@ -256,6 +256,7 @@ If it is easy to reproduce, sometimes its easier to just run gdb as root
 * start moloch in gdb with <code>run ALL_THE_ARGS_USED_FOR_MOLOCH-CAPTURE_GO_HERE</code>
 * wait for crash
 * Get the backtrace using <code>bt</code> command
+* sometimes you need to put a break point in g_log <code>b g_log</code>
 
 ==Capture log is full of libnids errors at start==
 
