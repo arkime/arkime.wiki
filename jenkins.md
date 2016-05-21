@@ -1,17 +1,20 @@
 Here is the jenkins job we use to build locally.  Feedback welcome.  
 
 * We have github tell us to build.  
-* Currently it doesn't deal with branches, I would love to get the branch name into the rpm for non master builds
 * Currently just have one global jenkins build number, someday probably should do per branch per major.minor maybe
+* We build to /nids/moloch for historical reasons
 
 ```
-# We build to /nids/moloch for historical reasons.  
-
+if [ "$GIT_BRANCH" = "origin/master" ]; then
+    NAME="moloch"
+else
+    NAME="moloch-${GIT_BRANCH:7}"
+fi
 # For every build we wipe out the install
-rm -rf /nids/moloch
+rm -rf /nids/$NAME
 
 # we previously built all the libraries in placed in /home/jenkins/files
-./configure --prefix=/nids/moloch --with-libpcap=/home/jenkins/files/libpcap \
+./configure --prefix=/nids/$NAME --with-libpcap=/home/jenkins/files/libpcap \
 --with-yara=/home/jenkins/files/yara --with-GeoIP=/home/jenkins/files/GeoIP \
 --with-glib2=/home/jenkins/files/glib-2 --with-curl=/home/jenkins/files/curl \
 --with-lua=/home/jenkins/files/lua
@@ -27,9 +30,9 @@ make
 (cd tests; ./tests.pl)
 
 make install
-cp -r capture/plugins/lua/samples /nids/moloch/lua
+cp -r capture/plugins/lua/samples /nids/$NAME/lua
 
-VERSION=`sed 's/.*"\(.*\)\".*$/\1/' /nids/moloch/viewer/version.js | tr "-" "_"`
-fpm -s dir -t rpm -n moloch -v $VERSION --iteration $BUILD_NUMBER /nids/moloch
+VERSION=`sed 's/.*"\(.*\)\".*$/\1/' /nids/$NAME/viewer/version.js | tr "-" "_"`
+fpm -s dir -t rpm -n $NAME -v $VERSION --iteration $BUILD_NUMBER /nids/$NAME
 # publish the rpm here
 ```
