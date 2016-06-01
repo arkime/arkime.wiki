@@ -8,10 +8,14 @@ The first time you do this conversion, you might want to try on a test cluster s
  * Simple way: Pay for a REAL single cert and submit SANs for all the nodes (and possible future nodes!)  Now you just have 1 cert to deal with.  FTW!!!
  * Harder way but free: https://github.com/floragunncom/search-guard-ssl/wiki/Generate-Keystores
 * Create a p12 file (you can do jks files, but keytool is insane)
+
 ```openssl pkcs12 -export -out es.p12 -inkey key.pem -in cert.pem -passout "pass:changeit"```
+
 * Copy the p12 (or jks) file into the same directory as elasticsearch.yml on ALL the elasticsearch boxes
 * Install the seaerch-guard-ssl plugin
+
 ```bin/plugin install com.floragunn/search-guard-ssl/<version>```
+
 * Add the following to your elasticsearch.yml (See https://github.com/floragunncom/search-guard-ssl/blob/master/searchguard-ssl-config-template.yml for more info)
 ```
 # NODE2NODE
@@ -38,7 +42,8 @@ searchguard.ssl.http.truststore_password: changeit
 ```
 * Bounce elasticsearch
 * Change your moloch config.ini files for everything to use https
-```elasticsearch=https://HOST:PORT```
+
+```elasticsearch = https://HOST:PORT```
 * Bounce moloch viewer and moloch capture everywhere
 * Profit
 
