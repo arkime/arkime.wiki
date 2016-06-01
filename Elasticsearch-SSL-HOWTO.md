@@ -1,4 +1,4 @@
-Moloch 0.14.1 and later now supports connecting to Elasticsearch using SSL.  So far we've only used [search-guard-ssl](https://github.com/floragunncom/search-guard-ssl) but these instructions should apply to other solutions.
+Moloch 0.14.1 and later now supports connecting to Elasticsearch using SSL.  So far we've only used [search-guard-ssl](https://github.com/floragunncom/search-guard-ssl) but these instructions should apply to other solutions.  You should still use iptables, there is someone on your network, you just don't know it.
 
 The first time you do this conversion, you might want to try on a test cluster since it is kind of complicated.
 
@@ -50,3 +50,5 @@ searchguard.ssl.http.truststore_password: changeit
 Notes:
 * When using curl you may need to add the ```--tlsv1.1``` option
 * On any host where db.pl runs you'll need to install the ```perl-Crypt-SSLeay``` package
+* Currently moloch doesn't support client auth
+* You should still use iptables!
