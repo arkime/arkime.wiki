@@ -28,13 +28,13 @@ A rough guideline for NODES is 1/4 * Average_Total_Gigabit_Sec * Number_of_Days_
 The good news is it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest sessions-* index.
 
 == Data never gets deleted==
-Make sure you set up the db/daily.sh script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
+Make sure you set up something like the db/daily.sh script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
 == When do I add additional nodes?  Why are queries slow?==
-If queries are too slow then the easiest fix is to add additional elasticsearch nodes.  
+If queries are too slow then the easiest fix is to add additional elasticsearch nodes.
 You should also use the bigdesk http://moloches-machine:9200/_plugin/bigdesk/ and watch the
 heap memory graph, if it is approaching the max it is time to add more nodes or reduce the number
-of days being stored. 
+of days being stored.
 
 Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever have one you should immediate delete the oldest sessions-* index, update the daily.sh script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
@@ -42,7 +42,7 @@ Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever
 See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
 == Removing nodes ==
-* First configure elasticsearch to exclude the nodes being removed.  In this example nodes moloches-05a, moloches-05b, moloches-06a, moloches-06b are all being removed. Either _name or _ip can be used to match.  
+* First configure elasticsearch to exclude the nodes being removed.  In this example nodes moloches-05a, moloches-05b, moloches-06a, moloches-06b are all being removed. Either _name or _ip can be used to match.
     curl -XPUT http://localhost:9200/_cluster/settings -d '{
         "transient" : {
             "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
@@ -57,53 +57,44 @@ See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
     curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-05*,moloches-m06*/_shutdown'
 * If there are many shards that need to be redistributed the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously adjust for speed of the new nodes' disks and network.
     curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
-       "indices.recovery.concurrent_streams":6, 
+       "indices.recovery.concurrent_streams":6,
        "indices.recovery.max_bytes_per_sec":"50mb"}
     }'
 
 == How to enable elasticsearch replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually need replication.
 
-To fix future days
-* Edit the db/db.pl file and change the number_of_replicas from 0 to 1
-* Run the "db/db.pl <ESHOST:ESPORT> upgrade" script
+To change future days (since 0.14.1)
+    db/db.pl <ESHOST:ESPORT> upgrade --replicas 1
 
-Session index replication
+To change past days, but not the current day (since 0.14.1)
+    db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
+
+
+Session index replication (prior to 0.14.1)
 * Inorder to enable session replication you must also change routing.allocation.total_shards_per_node from 1 to 2
-
-== Elasticsearch crashed and now won't return green ==
-Make sure all the nodes are actually running by checking bigdesk.
-Before starting to scream, make sure to wait at least 5-10 minutes after restarting before giving up.
-The most likely cause is the _state directory is missing for various shards.
-If you can live without the ENTIRE day that isn't going green the easiest solution is to use elasticsearch head to just delete the day, the sessions-* index. http://moloches-machine:9200/_plugin/head/
-
-If you want to try and recover the rest of the day then you need
-* Find the machines with the missing index
-* Check to see if the shard even exists (For example shard 4 on 120715 would live in /disk1/data/Moloch/nodes/0/indices/sessions-120715/4)
-* If that directory is missing you need to create it by copying a empty version of the same directory from a temporary elastic search instance.
-
-Upgrade to 0.20.6 or later which seems to fix this issue
 
 == How do I upgrade elasticsearch? ==
 
 If using a multi node elasticsearch cluster you must shutdown the entire cluster and restart the entire cluster with the new version.  Current versions of elasticsearch do not handle mismatch versions.
 
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
-* Un compress archive and move into /data/moloch (if using single host config)
+* Uncompress archive and move into /data/moloch (if using single host config)
 * Install recommended plugins
     cd elasticsearch-NEWVERSION
     bin/plugin -install mobz/elasticsearch-head
     bin/plugin -install lukas-vlcek/bigdesk
 * edit the ES start script so it has the correct version, /data/moloch/bin/run_es.sh (if using single hostconfig)
 * Shutdown current elasticsearch node
-    curl -XPOST http://localhost:9200/_shutdown
+    curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
+    kill <pid> # since ES 2
 * Start the new version back up
     /data/moloch/bin/run_es.sh
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
 ES 2.x is only supported with Moloch 0.12.3 and later
 
-* Make sure the cluster is GREEN and you are running at least ES 1.6, the upgrade has only been tested with 1.7.3
+* Make sure the cluster is GREEN and you are running at least ES 1.7.3, the upgrade has only been tested with 1.7.3.  If not using 1.7.3 upgrade to that first.
 * Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  This is only really needed if ES 0.x was ever used, but doesn't hurt.
     curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
 * Make sure the cluster is GREEN
@@ -111,8 +102,11 @@ ES 2.x is only supported with Moloch 0.12.3 and later
     db.pl 127.0.0.1:9200 upgrade
 * Make sure the cluster is GREEN
 * Completely shutdown everything (ES, viewer, cluster).  Do NOT do a rolling ES restart
+* YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you MUST
 * Upgrade ES to 2.x (see the instructions above)
-* Recommend starting just 1 or 2 nodes and make sure new ES actually starts, if it doesn't you can usually go back to previous version of ES since you haven't fully started ES yet.
+* Make sure that in elasticsearch.yml you've set "gateway.recover_after_nodes:" to number of ALL nodes in the cluster (data + master only)
+* Start just 1 or 2 nodes and make sure new ES actually starts, if it doesn't you can usually go back to previous version of ES since you haven't fully started ES yet.
+* DO NOT start the full ES cluster until all capture/viewer process are shutdown AND you tried 1 ES node by itself
 * Start full ES cluster
 * Wait for cluster to go GREEN
 * Start viewers and captures
@@ -127,12 +121,12 @@ ES 2.x is only supported with Moloch 0.12.3 and later
 
 This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2 because old indices didn't use the doc_values settings.  Increasing the size of the fielddata cache will fix the problem.
 
-Either edit your elasticsearch.yml and add 
+Either edit your elasticsearch.yml and add
     indices.breaker.fielddata.limit: 80%
 or run the command
     curl -XPUT localhost:9200/_cluster/settings -d '{
       "persistent" : {
-        "indices.breaker.fielddata.limit" : "80%" 
+        "indices.breaker.fielddata.limit" : "80%"
       }
     }'
 
@@ -140,9 +134,13 @@ If that doesn't work you can try increasing the heap size per node, but don't go
 = Capture =
 == What kind of packet capture speeds can moloch-capture handle? ==
 
-Short answer is between 1 and 3 gigabits per moloch-capture process, usually we suggest assuming about 1.5, see [[Architecture]] and [[Multiple-Host-HOWTO]] for more information
+Short answer is between 1 and 3 gigabits per moloch-capture process, usually we suggest assuming about 1.5, see [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.  Since Moloch 0.14 it is possible to use multiple threads and higher traffic rates are possible.
 
 Long answer is it depends on traffic type, length of sessions, speed of CPUs, kind of NIC, and other factors.  Many times the speed of the disk and type of RAID will be the limiting factor of the box.  It is possible to use PFRING or multiple interfaces to increase the performance per box.  There are several threads on the moloch-fpc google group about increasing capture rate.
+
+To test the raid device use
+    dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
+This is the MAX disk performance, if you don't want to drop any packets you shouldn't average more then ~80% of the value returned. If using a RAID and want to not drop packets during a future rebuild you probably don't want to count on more then 60% of the value returned.
 
 
 == Why am I dropping packets? ==
@@ -155,7 +153,7 @@ ethtool -G eth0 rx 4096 tx 4096
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 ===Moloch Config===
-Version BEFORE 0.14 use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.  For versions 0.14 and AFTER use <code>pcapWriteMethod=simple</code>.
+Version prior to 0.14 use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.  For versions since 0.14 use <code>pcapWriteMethod=simple</code>.
 
 ===Kernel and TPACKET_V3 support===
 Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running
@@ -164,7 +162,9 @@ Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 1
 For those stuck on Centos 6 use elrepo and install kernel-ml-headers <b>AND</b> kernel-ml.  Both are needed, and a force install of the headers.  Download from <code>http://elrepo.org/linux/kernel/el6/x86_64/RPMS/</code>
 
 ===Disk===
-Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions 0.14.0 and AFTER use <code>pcapWriteMethod=simple</code>, for versions BEFORE 0.14 try <code>pcapWriteMethod=thread-direct</code>.
+Make sure the RAID isn't in the middle of a rebuild or something worse.  Most RAID cards will have a status of OPTIMAL when things are all good and DEGRADED or SUBOPTIMAL when things are bad.
+
+Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions since 0.14.0 use <code>pcapWriteMethod=simple</code>, for versions prior to 0.14 try <code>pcapWriteMethod=thread-direct</code>.
 
 If you are using xfs make sure you use mount options <code>defaults,inode64,noatime</code>
 
@@ -208,10 +208,12 @@ For an entire directory, use -R [pcap directory]
 See <code>${moloch_dir}/bin/moloch-capture --help</code> for more info
 
 
-==How do I monitor multiple interfaces?==
-A capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes. 
+==How do I monitor multiple interfaces (prior 0.14)?==
+Versions since 0.14 support a semicolon ';' separated list of interfaces to listen on for live traffic.
+
+Versions prior 0.14 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
 * Since by default moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
-* edit the /data/moloch/etc/config.ini and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section the only thing thing that MUST be set is the interface item.  It is also common if running a cluster of elasticsearch nodes to have each moloch node talk to a different elasticsearch node. 
+* edit the /data/moloch/etc/config.ini and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section the only thing thing that MUST be set is the interface item.  It is also common if running a cluster of elasticsearch nodes to have each moloch node talk to a different elasticsearch node.
  [moloch-m01a]
  interface=eth2
  [moloch-m01b]
@@ -259,6 +261,8 @@ If it is easy to reproduce, sometimes its easier to just run gdb as root
 * sometimes you need to put a break point in g_log <code>b g_log</code>
 
 ==Capture log is full of libnids errors at start==
+libnids isn't used since 0.14, upgrade.
+
 
 When starting Capture, capture log is full of errors like
 ```
@@ -274,10 +278,10 @@ After that the errors should be gone.  If not you can use <code>ethtool -k eth0<
 
 ==PCAP Deletion==
 
-PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.  
+PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
 The viewer process checks every minute to see how much space is available, and if below <code>freeSpaceG</code> then it will start deleting the oldest file.
 Note, <code>freeSpaceG</code> can also be a percentage, newer versions of moloch use <code>freeSpaceG=5%</code> for the default.
-The viewer process will always leave at least 10 pcap files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.  
+The viewer process will always leave at least 10 pcap files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
 
 WARNING - Moloch versions before and including 0.11.2 would always keep 20 files, version 0.11.3 and 0.11.4 would always keep 100 files, and version 0.11.5 and later always keeps 10 files.  So for example with 0.11.3 a minimum of <code>maxFileSizeG * 100</code> storage would be required, or by default 1200G.  Bad developer!
 
@@ -289,10 +293,6 @@ Click on the owl
 
 == Exported pcap files are corrupt, sometimes session detail fails ==
 * Most common problem is that the timestamps between the moloch machines are different.  Make sure ntp is running everywhere, or that the time stamps are in sync.
-
-== SPI View tab missing ==
-
-The SPI View tab requires that elasticsearch version 0.90 RC2 or later be installed.
 
 == Map counts are wrong ==
 * The source and destination ips are each counted, so the map should total twice the number of sessions
@@ -306,7 +306,7 @@ When using self signed or internal root signed certs both viewer and browsers wi
 By default the easybutton-singlehost.sh script creates a self signed cert.  This will cause good browsers to throw a security exception.
 
 ==== Quick Fix ====
-Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with this google query https://www.google.com/search?q=adding+a+self+signed+certificate for suggestions on your browser 
+Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with this google query https://www.google.com/search?q=adding+a+self+signed+certificate for suggestions on your browser
 
 ==== Correct Fix ====
 * Contact your PKI folks and ask for a new cert, or purchase one
@@ -403,9 +403,9 @@ multiESHost = localhost
 multiESNodes = es-cluster1.example.com:9200;es-cluster2.example.com:9200
 ```
 
-Now you need to start up both the multies.js program and viewer.js with the config file.  All other viewer settings, including webBasePath can still be used.  
+Now you need to start up both the multies.js program and viewer.js with the config file.  All other viewer settings, including webBasePath can still be used.
 
-By default the users table comes from the first cluster listed in multiESNodes. This can be overridden by setting ```usersElasticsearch``` and optionally ```usersPrefix``` in the multi viewer config file. 
+By default the users table comes from the first cluster listed in multiESNodes. This can be overridden by setting ```usersElasticsearch``` and optionally ```usersPrefix``` in the multi viewer config file.
 ==How do I reset my password?==
 An admin can change anyone's password on the Users tab by clicking the Settings link in the Actions column next to the user.
 
