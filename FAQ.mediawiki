@@ -208,10 +208,10 @@ For an entire directory, use -R [pcap directory]
 See <code>${moloch_dir}/bin/moloch-capture --help</code> for more info
 
 
-==How do I monitor multiple interfaces (prior 0.14)?==
-Versions since 0.14 support a semicolon ';' separated list of interfaces to listen on for live traffic.
+==How do I monitor multiple interfaces?==
+Versions since 0.14.2 support a semicolon ';' separated list of interfaces to listen on for live traffic.
 
-Versions prior 0.14 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
+Versions prior 0.14.2 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
 * Since by default moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
 * edit the /data/moloch/etc/config.ini and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section the only thing thing that MUST be set is the interface item.  It is also common if running a cluster of elasticsearch nodes to have each moloch node talk to a different elasticsearch node.
  [moloch-m01a]
