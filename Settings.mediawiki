@@ -85,6 +85,10 @@ Order of config variables:
 |1500000
 |An aproximiate maximum number of active sessions Moloch/libnids will try and monitor
 |-
+|minPacketsSaveBPFs
+|
+| (since 0.14.2) Semicolon ';' separated list of bpf filters which when matched for a session have their SPI data NOT saved to Elasticsearch.  PCAP data is still saved however.  It is possible to specify the number of min packets required for SPI to be saved by ending with a :num.  A use case is a scanning host inside the network that you only want to capture if their is a conversation "tcp and host 10.10.10.10:1".
+|-
 |packetThreads
 |1
 |Number of threads to use to process packets.  Basically how much CPU to dedicate, increase this if you get errors about dropping packets.
