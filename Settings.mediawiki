@@ -117,6 +117,10 @@ Order of config variables:
 |EMPTY
 |'''Semicolon''' separated list of directories to save pcap files to.  The directory to save to is currently picked using round robin, need to add a smarter algorithm eventually.
 |-
+|pcapDirTemplate
+|EMPTY
+|(Since 0.14.2) When set, this strftime template is appended to pcapDir and allows multiple directories to be created based on time. 
+|-
 |parsersDir
 |/data/moloch/parsers ; ./parsers
 |'''Semicolon''' separated list of directories to load parsers from
