@@ -162,6 +162,8 @@ Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 1
 For those stuck on Centos 6 use elrepo and install kernel-ml-headers <b>AND</b> kernel-ml.  Both are needed, and a force install of the headers.  Download from <code>http://elrepo.org/linux/kernel/el6/x86_64/RPMS/</code>
 
 ===Disk===
+Make sure swap has been disabled, or at very least isn't writing to the disk being used for pcap
+
 Make sure the RAID isn't in the middle of a rebuild or something worse.  Most RAID cards will have a status of OPTIMAL when things are all good and DEGRADED or SUBOPTIMAL when things are bad.
 
 Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions since 0.14.0 use <code>pcapWriteMethod=simple</code>, for versions prior to 0.14 try <code>pcapWriteMethod=thread-direct</code>.
