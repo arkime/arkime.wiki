@@ -132,6 +132,27 @@ or run the command
 
 If that doesn't work you can try increasing the heap size per node, but don't go over 31G.  For more information why read [[the heap sizing guide|https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html]]
 = Capture =
+== What kind of machines should we buy? ==
+
+Some things to remember when selecting machines
+* 1Gbps = 11TB a day.  So if you want to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk
+* Bandwidth number must include both RX and TX.  For example a 10G link can really produce 20G of traffic to capture, 10G in each direction.  Make sure you count both directions.
+* Capturing a busy link might require multiple connections to the moloch-capture machine(s).  For example a 10G link that is doing an average of 4 Gbps each direction, should be sent over 2 10G links otherwise you might drop packets during bursts.  While 4+4 is only 8 on average, that is an average.  Plus a 10G link really handles less then 10G.
+* Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
+
+When selecting Moloch capture boxes, usually you can find standard "Big Data" boxes that will work. ($10k-$15k each)
+* CASE: If rack space isn't an issue, there are many 4RU boxes out there. There are more expensive 2RU that still hold over 20 drives (HPE Apollo 4200, ...)
+* MEMORY: 64GB to 96GB
+* DISK: 20 x 4TB or 6TB SATA drives
+* RAID: A hardware raid card with at least 1G cache
+* NIC: We currently like newer Intel base NICs, but most should work fine.  Might want to get one compatible with PFRING.
+* CPU: At least 2 x 6 cores.
+
+We are big fans of using Network Packet Brokers ($10k - $50k).  They allow multiple taps to be aggregated and load balanced across multiple moloch-capture machines.  Allows for easy horizontal scaling as you increase bandwidth, retention policy, or required tools.  As an added bonus any filtering can be moved to the NPB.
+
+The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, think about if it would just be cheaper to buy 1 more box.  This usually gains you more retention!
+
+
 == What kind of packet capture speeds can moloch-capture handle? ==
 
 Short answer is between 1 and 3 gigabits per moloch-capture process, usually we suggest assuming about 1.5, see [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.  Since Moloch 0.14 it is possible to use multiple threads and higher traffic rates are possible.
