@@ -137,17 +137,17 @@ If that doesn't work you can try increasing the heap size per node, but don't go
 Some things to remember when selecting a machine:
 * 1Gbps of network traffic requires 11TB of disk a day.  For example to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
 * The total bandwidth number must include both RX and TX bandwidth.  For example a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in calculations.
-* Capturing a busy link will require multiple connections to the moloch-capture machine(s), since both the TX/RX links are being monitored.  For example a 10G link that is doing an average of 4 Gbps each direction should use two 10G moloch-capture links otherwise packets may drop during bursts. While the 8 Gbps could use a single 10G in theory, bursts of traffic may overflow the 10G link.
+* Related to the above, capturing a busy link will require multiple connections to the moloch-capture machine(s), since both the TX/RX links are being monitored.  For example a 10G link that is doing an average of 4 Gbps each direction should use two 10G moloch-capture links otherwise packets may drop during bursts since the total of 8Gbps is near the max 10Gbps already.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
 When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$15k each)  Look for:
-* CASE: If rack space isn't an issue, there are many 4RU boxes out there. There are more expensive 2RU that still hold over 20 drives (HPE Apollo 4200, ...)
+* CASE: There are many 4RU boxes out there, if space is an issue there are more expensive 2RU that still hold over 20 drives (example HPE Apollo 4200)
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives, SSDs are nice but not required
-* CAPTURE DISKS: 20+ x 4TB or 6TB SATA drives
+* CAPTURE DISKS: 20+ x 4TB or 6TB SATA drives, we like RAID 5 with 1 hot spare
 * RAID: A hardware raid card with at least 1G cache
-* NIC: We like newer Intel base NICs, but most should work fine.  Might want to get one compatible with PFRING.
-* CPU: At least 2 x 6 cores, the higher the average Gbps the more speed/cores required.
+* NIC: We like newer Intel base NICs, but most should work fine  (Might want to get one compatible with PFRING)
+* CPU: At least 2 x 6 cores, the higher the average Gbps the more speed/cores required
 
 We are big fans of using Network Packet Brokers ($10k - $50k).  They allow multiple taps/mirrors to be aggregated and load balanced across multiple moloch-capture machines.  This allows for easy horizontal scaling as there are increases in bandwidth, retention policy, or required tools.  As an added bonus any traffic filtering/shaping can be moved to the NPB.
 
