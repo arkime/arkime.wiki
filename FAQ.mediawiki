@@ -11,11 +11,11 @@ Now, you need to delete the pcap files, which are just stored on the file system
     /bin/rm -f /data/moloch/raw/*
 
 == What OSes are supported? ==
-Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.9 using MacPorts, never tested in a production setting. :)
+Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, never tested in a production setting. :)
 
 The following OSes should work (easybutton-singlehost tries to support):
 * Centos 5, 6, 7
-* Ubuntu 12.04, 14.04
+* Ubuntu 12.04, 14.04, 16.04
 * FreebSD 9, 10 (wiseService doesn't work, but the wise plugin does)
 ''Feel free to update with other known configurations.''
 
@@ -24,7 +24,7 @@ The following OSes should work (easybutton-singlehost tries to support):
 
 The answer of course is "it depends".  Factors include:
 * How much memory each box has
-* How many days you want to store meta data for
+* How many days you want to store meta data (SPI data) for
 * How fast the disks are
 * What percentage of the traffic is HTTP
 * The average transfer rate of all the interfaces
@@ -76,12 +76,8 @@ To change future days (since 0.14.1):
 To change past days, but not the current day (since 0.14.1):
     db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
 
-
-Session index replication (prior to 0.14.1):
-* In order to enable session replication, you must also change <code>routing.allocation.total_shards_per_node</code> from 1 to 2
-
 == How do I upgrade elasticsearch? ==
-If using a multi node elasticsearch cluster, you must shutdown the entire cluster and restart it with the new version.  Current versions of elasticsearch do not handle mismatch versions.
+[[Rolling upgrades|https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.html]] are supported for elasticesearch 2.x when doing a minor upgrade.  In all other cases you must shutdown the entire cluster and restart it with the new version.
 
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
 * Uncompress archive and move into <code>/data/moloch</code> (if using single host config)
@@ -97,7 +93,7 @@ If using a multi node elasticsearch cluster, you must shutdown the entire cluste
     /data/moloch/bin/run_es.sh
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
-'''ES 2.x is only supported with Moloch 0.12.3 and later.'''
+'''ES 2.x is only supported by Moloch 0.12.3 and later.'''
 
 * Make sure the cluster is GREEN and you are running at least ES 1.7.3, the upgrade has only been tested with 1.7.3.  If not using 1.7.3 upgrade to that first.
 * Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  This is only really needed if ES 0.x was ever used, but doesn't hurt.
@@ -288,7 +284,7 @@ If it is easy to reproduce, sometimes it's easier to just run <code>gdb</code> a
 * Sometimes, you need to put a break point in g_log <code>b g_log</code>
 
 == Capture log is full of libnids errors at start ==
-libnids isn't used since 0.14, upgrade.
+libnids isn't used since 0.14, upgrade to avoid the errors.
 
 When starting Capture, capture log is full of errors like
 ```
