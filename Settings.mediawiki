@@ -121,6 +121,11 @@ Order of config variables:
 |EMPTY
 |(Since 0.14.2) When set, this strftime template is appended to pcapDir and allows multiple directories to be created based on time. 
 |-
+|pcapDirAlgorithm
+|round-robin
+|When pcapDir is a list of directories, this determines how Moloch chooses which directory to use for each new pcap file. 
+<br>Possible values: '''round-robin''' (rotate sequentially), '''max-free-percent''' (choose the directory on the filesystem with the highest percentage of available space), '''max-free-bytes''' (choose the directory on the filesystem with the highest number of available bytes).
+|-
 |parsersDir
 |/data/moloch/parsers ; ./parsers
 |'''Semicolon''' separated list of directories to load parsers from
