@@ -20,8 +20,8 @@ Most settings will be in the individual sources for wise, however there are a fe
 ===== Caching =====
 WISE uses multiple caches to speed up queries.  
 
-The wise.so plugin caches all results returned by the the wiseService, documented [[WISE#wiseso_Settings|here]].
-This cache will have all recent results, no matter the wise data source, so that the capture process doesn't need to communicate with the wiseService for reaccuring traffic.
+The wise.so plugin caches all results returned by wiseService, documented [[WISE#wiseso_Settings|here]].
+This cache will have all recent results, no matter the wise data source, so that the capture process doesn't need to communicate with wiseService for reoccurring traffic.
 
 The wiseService also caches all results returned by external sources.
 All caching is done in memory, however since 0.15 Redis can be used for a larger external cache.
