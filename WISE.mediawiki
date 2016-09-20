@@ -18,11 +18,11 @@ The wiseService is the proxy and aggregator between moloch-capture and the vario
 Most settings will be in the individual sources for wise, however there are a few global settings
 
 ===== Caching =====
-WISE uses multiple caches to speed queries.  
-The wise.so plugin caches all results returned by the the wiseService.  
-This can also be configured, documented below.
+WISE uses multiple caches to speed up queries.  
+The wise.so plugin caches all results returned by the the wiseService, documented [[#wiseso_Settings|here]].  
+
 The wiseService also caches all results returned by external services.
-All caching is done in memory, however since 0.15 redis can be used for a larger external cache.
+All caching is done in memory, however since 0.15 Redis can be used for a larger external cache.
 
 Create a <code>[cache]</code> section
 {|
@@ -32,7 +32,7 @@ Create a <code>[cache]</code> section
 |-
 |type
 |memory
-|memory or redis are supported
+|<code>memory</code> or <code>redis</code> are supported
 |-
 |url
 |empty
@@ -101,7 +101,7 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |-
 |cacheAgeMin
 |60
-|Number of minutes items in the cache are valid for
+|Number of minutes items in the cache for this source are valid for.  Ignored for sources that use internal data, such as file sources.
 |}
 
 ===Glob Rules===
