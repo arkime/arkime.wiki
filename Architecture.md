@@ -1,11 +1,11 @@
 
-Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  When planning please take into account that currently a single moloch-capture can only process around 2Gbps with no packet drops.  So to scale either multiple capture machines or multiple-capture process per machine are needed.
+Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  When planning please take into account that currently a single moloch-capture can only process around 2Gbps with no packet drops.  The ability to scale either multiple capture machines or multiple-capture process per machine is needed.
 
 Legend/Info:
-* a box represents a physical machine.  
-* it is possible to run multiple capture processes per machine
-* run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G
-* except for single host, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and single choke point
+* A box represents a physical machine.  
+* It is possible to run multiple capture processes per machine
+* Run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G
+* Except for single host, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and a single choke point
 
 Security
 * All ES instances should have iptables for port 9200-920N and 9300-930N, where N is the number of ES instances per machine, and only allow the other elasticsearch, capture and viewer machines to connect
@@ -25,7 +25,7 @@ Security
 [[HighTrafficMoloch.gif]]
 
 Notes:
-* Using a Network Packet Broker allows traffic to be load balanced, and is especially useful in HA or asymmetric routing
+* Using a Network Packet Broker allows traffic to be load balanced. This is especially useful in HA or asymmetric routing
 * By using a NPB other security devices can see the same traffic moloch sees
 * When running multiple moloch-captures on the same host make sure the IO doesn't over whelm the disk and other subsystems.
 * Use a TAP with High Traffic Networks since many mirror ports drop traffic under heavy load

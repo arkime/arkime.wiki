@@ -1,7 +1,7 @@
-Here is the jenkins job we use to build locally.  Feedback welcome.  
+The Jenkins job that we use to build locally is below; Feedback is welcome.  
 
-* We have github tell us to build.  
-* Currently just have one global jenkins build number, someday probably should do per branch per major.minor maybe
+* We have github tell us to build  
+* Currently we only have one global jenkins build number, someday we may do per branch per major.minor ... maybe
 * We build to /nids/moloch for historical reasons
 
 ```
