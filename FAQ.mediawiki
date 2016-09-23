@@ -1,28 +1,28 @@
 = General =
 == How do I reset Moloch? ==
 
-Leaving elasticsearch running, shutdown any running viewer or capture processes so no new data is recorded.
+Leave elasticsearch running: shutdown all running viewer or capture processes so no new data is recorded.
 
-To delete all the SPI data stored in elasticsearch, use the <code>db.pl</code> script with either the <code>init</code> or <code>wipe</code> command.  The only different between the two commands is that <code>wipe</code> leaves the added users so they don't need to be re-added.
+To delete all the SPI data stored in elasticsearch, use the <code>db.pl</code> script with either the <code>init</code> or <code>wipe</code> commands.  The only difference between the two commands is that <code>wipe</code> leaves the added users so they don't need to be re-added.
 
     /data/moloch/db/db.pl ESHOST:ESPORT wipe
 
-Now, you need to delete the pcap files, which are just stored on the file system in raw format.  You need to do this on '''all''' the capture machines
+Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on '''all''' of the capture machines
     /bin/rm -f /data/moloch/raw/*
 
 == What OSes are supported? ==
-Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, never tested in a production setting. :)
+Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
 
 The following OSes should work (easybutton-singlehost tries to support):
 * Centos 5, 6, 7
 * Ubuntu 12.04, 14.04, 16.04
 * FreebSD 9, 10 (wiseService doesn't work, but the wise plugin does)
-''Feel free to update with other known configurations.''
+''Feel free to update with other known configurations!''
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
 
-The answer of course is "it depends".  Factors include:
+The answer, of course, is "it depends".  Factors include:
 * How much memory each box has
 * How many days you want to store meta data (SPI data) for
 * How fast the disks are
@@ -32,12 +32,12 @@ The answer of course is "it depends".  Factors include:
 * How fast response times should be for operators
 * How many operators are querying at the same time
 
-Some things to remember when designing your cluster
+Some important things to remember when designing your cluster:
 * 1Gbps of network traffic requires ~200GB of disk a day.  For example, to store 14 days of 2.5Gbps average traffic you need 14*2.5*200 or ~7TB of disk space.
 * SPI data is usually kept longer then PCAP data.  For example, you may store pcap for a week but SPI data for a month.
 * Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note, the more days store the memory ratio can actually decrease.
 * Assign half the memory to elasticsearch (but no more then 30G per node) and half the memory to disk cache.
-* Use 2.x of elasticsearch.
+* Use version 2.x of elasticsearch.
 
 
 A rough guideline for NODES is <code>1/4 * Average_Total_Gigabit_Sec * Number_of_Days_of_History</code>.  If you have large machines, then you can run multiple nodes per MACHINE.  
@@ -48,9 +48,9 @@ The good news is that it is easy to add new nodes in the future, so feel free to
 Make sure you set up something like the <code>db/daily.sh</code> script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
 == When do I add additional nodes?  Why are queries slow? ==
-If queries are too slow, then the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk <code>http://moloches-machine:9200/_plugin/bigdesk/</code> and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
+If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk <code>http://moloches-machine:9200/_plugin/bigdesk/</code> and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
 
-Elasticsearch doesn't do well if Java hits a OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the <code>daily.sh</code> script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
+Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the <code>daily.sh</code> script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
 == Adding additional nodes ==
 See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
@@ -310,7 +310,7 @@ After that, the errors should be gone.  If not, you can use <code>ethtool -k eth
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
 The viewer process checks every minute to see how much space is available, and if it is below <code>freeSpaceG</code>, then it will start deleting the oldest file.
 Note, <code>freeSpaceG</code> can also be a percentage, newer versions of moloch use <code>freeSpaceG=5%</code> for the default.
-The viewer process will always leave at least 10 pcap files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
+The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
 
 '''WARNING''' - Moloch versions before and including 0.11.2 would always keep 20 files, version 0.11.3 and 0.11.4 would always keep 100 files, and version 0.11.5 and later always keeps 10 files.  So for example with 0.11.3 a minimum of <code>maxFileSizeG * 100</code> storage would be required, or by default 1200G.  Bad developer!
 
