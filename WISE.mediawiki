@@ -220,11 +220,46 @@ Create a <code>[file:UNIQUENAME]</code> section to configure.
 |-
 |format
 |csv
-|csv,[[TaggerFormat|tagger]] - The format of data file
+|csv,[[TaggerFormat|tagger]],json - The format of data file
 |-
 |column
 |0
 |For csv formatted files, which column is the data
+|}
+===Redis===
+Since 0.15.1 Redis can be used as a wise data source.  
+If using redis as a wise cache you'll probably want to use a different redis "database" by specifying the database number in the url.  Example: <code>url=redis://localhost/1</code>
+Each redis source can only handle one type of data, although multiple redis sources can be configured and they can use the same redis database.
+
+Create a <code>[redis:UNIQUENAME]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|url
+|REQUIRED
+|The format is <code>[redis:]//[[user][:password@]]host:port[/db-number]</code>
+|-
+|tags
+|REQUIRED
+|Comma separated list of tags to set for matches
+|-
+|type
+|REQUIRED
+|ip,domain,md5,email - The type of data in the file
+|-
+|format
+|csv
+|csv,[[TaggerFormat|tagger]],json - The format of data file
+|-
+|column
+|0
+|For csv formatted files, which column is the data
+|-
+|template
+|%key%
+|The template when forming the key name.  %key% = the key being looked up, %type% = the type being looked up.
 |}
 ===ReverseDNS===
 For IPs that are included by the ips setting, do a reverse lookup and place everything before the first dot in the field specified.
@@ -274,7 +309,7 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 |-
 |format
 |csv
-|csv,[[TaggerFormat|tagger]] - The format of data file
+|csv,[[TaggerFormat|tagger]],json - The format of data file
 |-
 |column
 |0
