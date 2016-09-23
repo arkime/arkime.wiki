@@ -23,83 +23,82 @@ API data sources just need to have routines to fetch the data from the API when 
 # Creating Views
 
 # Template
-<code>
-var wiseSource     = require('./wiseSource.js')
-  , util           = require('util')
-  , HashTable      = require('hashtable')
-  ;
 
-//////////////////////////////////////////////////////////////////////////////////
-function SourceName (api, section) {
-  SourceName.super_.call(this, api, section);
+    var wiseSource     = require('./wiseSource.js')
+      , util           = require('util')
+      , HashTable      = require('hashtable')
+      ;
 
-  // Get variables needed
-  this.key          = api.getConfig(section, "key");
+    //////////////////////////////////////////////////////////////////////////////////
+    function SourceName (api, section) {
+      SourceName.super_.call(this, api, section);
 
-  // Check if variables needed are set, if not return
-  if (this.key === undefined) {
-    return console.log(this.section, "- No export key defined");
-  }
+      // Get variables needed
+      this.key          = api.getConfig(section, "key");
 
-  // Setup any other things
-  this.host = "www.example.com";
+      // Check if variables needed are set, if not return
+      if (this.key === undefined) {
+        return console.log(this.section, "- No export key defined");
+      }
 
-  // Create fields that will be set in Moloch
-  this.typeField = this.api.addField("field:thesource.type;db:thesource.type-term;kind:lotermfield;friendly:Type;help:Indicator Type;count:true");
+      // Setup any other things
+      this.host = "www.example.com";
 
-  // Create view that will be used in Moloch
-  this.api.addView("thesource",
-    "if (session.thesource)\n" +
-    "  div.sessionDetailMeta.bold thesource\n" +
-    "  dl.sessionDetailMeta\n" +
-    "    +arrayList(session.thesource, 'type-term', 'Type', 'thesource.type')\n";
+      // Create fields that will be set in Moloch
+      this.typeField = this.api.addField("field:thesource.type;db:thesource.type-term;kind:lotermfield;friendly:Type;help:Indicator Type;count:true");
 
-  // Optionally create any special right click actions
-  this.api.addRightClick("thesourcetype", {name:"TheSource", url:"https://" + this.host + "/search.php?search=%TEXT%", field:"thesource.type"});
+      // Create view that will be used in Moloch
+      this.api.addView("thesource",
+        "if (session.thesource)\n" +
+        "  div.sessionDetailMeta.bold thesource\n" +
+        "  dl.sessionDetailMeta\n" +
+        "    +arrayList(session.thesource, 'type-term', 'Type', 'thesource.type')\n";
 
-  // Memory data sources will have this section to load their data
-  // this.cacheTimeout = -1;
-  // setImmediate(this.load.bind(this));
-  // setInterval(this.load.bind(this), X*60*60*1000); // Reload every X hours
-  // this.data = new HashTable();
+      // Optionally create any special right click actions
+      this.api.addRightClick("thesourcetype", {name:"TheSource", url:"https://" + this.host + "/search.php?search=%TEXT%", field:"thesource.type"});
 
-  // Add the source as available
-  this.api.addSource("thesource", this);
-}
-util.inherits(SourceName, wiseSource);
-//////////////////////////////////////////////////////////////////////////////////
-// Used for memory data sources
-SourceName.prototype.load = function() {
-  var self = this;
+      // Memory data sources will have this section to load their data
+      // this.cacheTimeout = -1;
+      // setImmediate(this.load.bind(this));
+      // setInterval(this.load.bind(this), X*60*60*1000); // Reload every X hours
+      // this.data = new HashTable();
 
-  this.data.clear();
+      // Add the source as available
+      this.api.addSource("thesource", this);
+    }
+    util.inherits(SourceName, wiseSource);
+    //////////////////////////////////////////////////////////////////////////////////
+    // Used for memory data sources
+    SourceName.prototype.load = function() {
+      var self = this;
 
-  Code to get all the data
+      this.data.clear();
 
-  For each row that needs to be added to memory
-    var encoded = wiseSource.encode(self.typeField, row.type
-                                    self.someOtherField, row.someOtherField);
-    self.data.put(row.key, {num: 2, buffer: encoded});
-}
-//////////////////////////////////////////////////////////////////////////////////
-// Implement if domain lookups are supported
-SourceName.prototype.getDomain = function(domain, cb) {
-};
-//////////////////////////////////////////////////////////////////////////////////
-// Implement if ip lookups are supported
-SourceName.prototype.getIp = function(ip, cb) {
-};
-//////////////////////////////////////////////////////////////////////////////////
-// Implement if md5 lookups are supported
-SourceName.prototype.getMd5 = function(md5, cb) {
-};
-//////////////////////////////////////////////////////////////////////////////////
-// Implement if email lookups are supported
-SourceName.prototype.getEmail = function(email, cb) {
-};
-//////////////////////////////////////////////////////////////////////////////////
-// Function called by WISE when file loaded
-exports.initSource = function(api) {
-  var source = new SourceName(api, "thesource");
-};
-</code>
+      Code to get all the data
+
+      For each row that needs to be added to memory
+        var encoded = wiseSource.encode(self.typeField, row.type
+                                        self.someOtherField, row.someOtherField);
+        self.data.put(row.key, {num: 2, buffer: encoded});
+    }
+    //////////////////////////////////////////////////////////////////////////////////
+    // Implement if domain lookups are supported
+    SourceName.prototype.getDomain = function(domain, cb) {
+    };
+    //////////////////////////////////////////////////////////////////////////////////
+    // Implement if ip lookups are supported
+    SourceName.prototype.getIp = function(ip, cb) {
+    };
+    //////////////////////////////////////////////////////////////////////////////////
+    // Implement if md5 lookups are supported
+    SourceName.prototype.getMd5 = function(md5, cb) {
+    };
+    //////////////////////////////////////////////////////////////////////////////////
+    // Implement if email lookups are supported
+    SourceName.prototype.getEmail = function(email, cb) {
+    };
+    //////////////////////////////////////////////////////////////////////////////////
+    // Function called by WISE when file loaded
+    exports.initSource = function(api) {
+      var source = new SourceName(api, "thesource");
+    };
