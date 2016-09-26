@@ -6,11 +6,11 @@ wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
 ```
 * Extract your archive
 ```
-#tar -xzf master.tar.gz```
+#tar -xzf master.tar.gz
 
 * Open config.js in an editor. 
 ```
-#vi kibana-master/src/config.js``` 
+#vi kibana-master/src/config.js 
 
 * Set the elasticsearch parameter to the **fully qualified hostname** of your Elasticsearch server
 ```
@@ -19,8 +19,8 @@ wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
 * Move the contents of the extracted directory to your webserver directory
 ```
 #mv kibana-master kibana3
-#mv kibana3 /var/www/```
-
+#mv kibana3 /var/www/
+```
 ### MAP
 
 * Kibana by default knows 2 letter country codes, Moloch uses 3.
@@ -29,23 +29,23 @@ To _fix _ that we add new map for Kibana ...
 
 * Change to webserver directory for map panel
 ```
-#cd /var/www/kibana3/src/app/panels/map/lib/```
+#cd /var/www/kibana3/src/app/panels/map/lib/
 
 * Download map from moloch source tree
 ```
-#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js```
+#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js
 
 * Rename file
 ```
-#mv jquery-jvectormap-world-en.js map.world_en.js``` 
+#mv jquery-jvectormap-world-en.js map.world_en.js 
 
 * Go back 
 ```
-#cd ..```
+#cd ..
 
 * Open editor.html in an editor.
 ```
-# vi editor.html```
+# vi editor.html
 
 * Add world_en to the list 
 ```
