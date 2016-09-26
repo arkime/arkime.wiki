@@ -361,6 +361,7 @@ Type
 * email
 * md5
 * domain
+* url
 
 === Query Source ===
 <code>/[sectionname]/[type]/[value]</code>
@@ -378,5 +379,5 @@ Query all sources
 Display all elements for a particular source
 
 ==Known Issues==
-* When configured, if wiseService is down moloch-capture will not start (current running are fine)
+* When configured, if wiseService is down, moloch-capture will not start (current running are fine)
 * When using moloch-capture in offline mode UDP/ICMP traffic isn't always tagged fully (Issue #311)
