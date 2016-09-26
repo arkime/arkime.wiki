@@ -5,17 +5,17 @@
 wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
 ```
 * Extract your archive
-```
-#tar -xzf master.tar.gz
-```
+
+`#tar -xzf master.tar.gz`
+
 * Open config.js in an editor. 
 
-`#vi kibana-master/src/config.js `
+`#vi kibana-master/src/config.js`
 
 * Set the elasticsearch parameter to the **fully qualified hostname** of your Elasticsearch server
-```
-~~"+window.location.hostname+"~~ 192.168.1.2
-```
+
+`~~"+window.location.hostname+"~~ 192.168.1.2`
+
 * Move the contents of the extracted directory to your webserver directory
 ```
 #mv kibana-master kibana3
@@ -33,7 +33,7 @@ To _fix _ that we add new map for Kibana ...
 
 * Download map from moloch source tree
 
-`#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js
+`#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js`
 
 * Rename file
 
@@ -53,18 +53,18 @@ To _fix _ that we add new map for Kibana ...
 ###Open your browser
 
 * Point your browser at your shiny new installation
-```
-http://192.168.1.2/kibana3/```
+
+`http://192.168.1.2/kibana3/`
 
 * You should see big "Oops. Looks like you've upgraded from an old version"
 
 * Click _src/_ link 
-```
-http://192.168.1.2/kibana3/src/index.html```
+
+`http://192.168.1.2/kibana3/src/index.html`
 
 * Scroll down and click on "Blank Dashboard"
-```
-http://192.168.1.2/kibana3/src/index.html#/dashboard/file/blank.json```
+
+`http://192.168.1.2/kibana3/src/index.html#/dashboard/file/blank.json`
 
 * Click on top right  cog icon to open 'dashboard settings'
 * Click tab header 'index'
