@@ -1,29 +1,31 @@
-Adding a new source to WISE is a fairly easy task.  The framework handles most caching and configuration needs, so the developer needs to just focusing on retrieving the data and converting it to a format that Moloch understands.  The best way to learn is to look at other sources.
+Adding a new source to WISE is a fairly easy task.  The framework handles most caching and configuration needs leaving the developer to focus on retrieving the data and converting it to a format that Moloch understands.  The best way to learn is to look at other sources.
 
-All sources need to be named source.something.js and must contain a class that inherits from WISESource
+All sources need to be named `source.something.js` and must contain a class that inherits from WISESource.
 
 # Creating Fields
 
-Each source needs to specify which fields it will be setting.  This is done by calling api.addField with information about the field.  Don't worry about calling addField multiple times for the same field, it only actually adds it once.  More information about specifying the field definition can be found [[here | https://github.com/aol/moloch/wiki/TaggerFormat]]
+Each source needs to specify which fields it will be setting.  This is done by calling `api.addField` with information about the field.  Don't worry about calling `api.addField` multiple times for the same field as it will only be added once.  More information about specifying the field definition can be found [[here | https://github.com/aol/moloch/wiki/TaggerFormat]].
 
 # Retrieving Data
 
-There are usually two general types of sources.  Sources that load data into memory, refreshing when needed, and sources that make an API call to retrieve data.  
+There are usually only two general types of sources:  
+1. Sources that load data into memory - refreshing when needed  
+2. Sources that make an API call to retrieve data.
 
-In both cases the results need to be converted from whatever form they are in into a special encoded form that WISE understands.
+In both cases the results will need to be converted from whatever form they are in into a special encoded form that WISE understands.
 
 ## Memory data
 
-For memory data sources should use the HashTable package to store the data loaded into memory.  An interval should be setup to reload the data occasionally.  The cacheTimeout variable should be set to -1 so that the wiseService doesn't actually cache the data since it is loaded into memory.
+For memory data, sources should use the `HashTable` package to store the data which is loaded into memory.  An interval should be setup to occasionally reload the data.  The `cacheTimeout` variable should be set to -1 so the wiseService doesn't actually cache the data as it is already loaded into memory.
 
 ## API Data
 
-API data sources just need to have routines to fetch the data from the API when requests come in
+API data sources only need to have routines to fetch the data from the API when requests come in.
 
 # Creating Views
 
 # Template
-
+```
     var wiseSource     = require('./wiseSource.js')
       , util           = require('util')
       , HashTable      = require('hashtable')
@@ -102,3 +104,4 @@ API data sources just need to have routines to fetch the data from the API when 
     exports.initSource = function(api) {
       var source = new SourceName(api, "thesource");
     };
+```
