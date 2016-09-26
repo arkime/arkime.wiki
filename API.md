@@ -5,7 +5,7 @@ https://raw.githubusercontent.com/github/developer.github.com/master/content/v3/
 
 # Viewer API
 
-This API is not final and is subject to change.  Many of the parameters are poorly named because of DataTables requirements, however a newer version of DataTables allows better names so they will be updated.
+This API is not final and is subject to change.  Many of the parameters are poorly named because of DataTables requirements, however, a newer version of DataTables allows better names so they will be updated.
 
 * TOC
 {:toc}
