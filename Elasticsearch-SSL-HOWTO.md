@@ -1,9 +1,9 @@
-Moloch 0.14.1 and later now supports connecting to Elasticsearch using SSL.  So far we've only used [search-guard-ssl](https://github.com/floragunncom/search-guard-ssl) but these instructions should apply to other solutions.  You should still use iptables, there is someone on your network, you just don't know it.
+Moloch 0.14.1, and later, now supports connecting to Elasticsearch using SSL.  So far we've only used [search-guard-ssl](https://github.com/floragunncom/search-guard-ssl) but these instructions should apply to other solutions.  You should still use iptables, there is someone on your network, you just don't know it :-).
 
 The first time you do this conversion, you might want to try on a test cluster since it is kind of complicated.
 
 * First visit https://github.com/floragunncom/search-guard-ssl/wiki and find which versions of ES are supported.
-* Install the required version of ES everywhere and get moloch working with normal http
+* Install the required version of ES everywhere and get Moloch working with normal http
 * Create the certs required
  * Simple way: Pay for a REAL single cert and submit SANs for all the nodes (and possible future nodes!)  Now you just have 1 cert to deal with.  FTW!!!
  * Harder way but free: https://github.com/floragunncom/search-guard-ssl/wiki/Generate-Keystores
@@ -17,6 +17,7 @@ The first time you do this conversion, you might want to try on a test cluster s
 ```bin/plugin install com.floragunn/search-guard-ssl/<version>```
 
 * Add the following to your elasticsearch.yml (See https://github.com/floragunncom/search-guard-ssl/blob/master/searchguard-ssl-config-template.yml for more info)
+
 ```
 # NODE2NODE
 searchguard.ssl.transport.enabled: true
@@ -40,15 +41,15 @@ searchguard.ssl.http.truststore_type: PKCS12
 searchguard.ssl.http.truststore_filepath: es.p12
 searchguard.ssl.http.truststore_password: changeit
 ```
-* Bounce elasticsearch
+* Restart elasticsearch
 * Change your moloch config.ini files for everything to use https
 
 ```elasticsearch = https://HOST:PORT```
-* Bounce moloch viewer and moloch capture everywhere
-* Profit
+* Restart the moloch viewer and the moloch capture everywhere
+* $$$ Profit $$$
 
 Notes:
 * When using curl you may need to add the ```--tlsv1.1``` option
 * On any host where db.pl runs you'll need to install the ```perl-Crypt-SSLeay``` package
-* Currently moloch doesn't support client auth
-* You should still use iptables!
+* Currently Moloch doesn't support client auth
+************ You should still use iptables!

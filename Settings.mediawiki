@@ -1,5 +1,5 @@
 =INI Settings=
-Moloch uses a tiered system for configuration variables.  This allows Moloch to share one config file for many machines.  The ordering of sections in the config file doesn't matter.
+Moloch uses a tiered system for configuration variables.  A tiered system allows Moloch to share one config file for many machines.  The ordering of sections within the config file doesn't matter.
 
 Order of config variables:
 # [optional] The section titled with the node name is used first. Moloch will always tag sessions with node: &lt;node name&gt;

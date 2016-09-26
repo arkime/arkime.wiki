@@ -12,23 +12,23 @@ This API is not final and is subject to change.  Many of the parameters are poor
 
 ## /connections.json
 
-Retrieve the connections data in json format
+Retrieve the connections data in json format:
 
 ### Parameters
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `dstField`|`string`|The source database field name (Default: a2)
 `expression`|`string`|The expression string
-`iDisplayLength`|`integer`| < 0.12 - Number of items to return (Default: 5000, Max: 2000000)
+`iDisplayLength`|`integer`| < 0.12 - The number of items to return (Default: 5000, Max: 2000000)
 `iDisplayStart`|`integer`| < 0.12 - The entry to start at (Default: 0)
-`length`|`integer`| >= 0.12 - Number of items to return (Default: 5000, Max: 2000000)
+`length`|`integer`| >= 0.12 - The number of items to return (Default: 5000, Max: 2000000)
 `srcField`|`string`|The source database field name (Default: a1)
 `start`|`integer`| >= 0.12 - The entry to start at (Default: 0)
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`startTime`|`string`|If the date parameter is not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the stop time of data to return. If and integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
 
 ## /connections.csv
@@ -49,9 +49,9 @@ Return a list of files that moloch knows about.
 
 Name | Type | Description 
 -----|------|---------------
-`iDisplayLength`|`integer`| < 0.12 - Number of items to return (Default: 500, Max: 10000)
+`iDisplayLength`|`integer`| < 0.12 - The number of items to return (Default: 500, Max: 10000)
 `iDisplayStart`|`integer`| < 0.12 - The entry to start at (Default: 0)
-`length`|`integer`| >= 0.12 - Number of items to return (Default: 500, Max: 10000)
+`length`|`integer`| >= 0.12 - The number of items to return (Default: 500, Max: 10000)
 `start`|`integer`| >= 0.12 - The entry to start at (Default: 0)
 
 ## /sessions.json
@@ -62,16 +62,16 @@ Retrieve the session data in json format
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string
 `facets`|`boolean`|Also include the aggregation information for maps and time graphs
-`iDisplayLength`|`integer`| < 0.11 - Number of items to return (Default: 100, Max: 2000000)
+`iDisplayLength`|`integer`| < 0.11 - The number of items to return (Default: 100, Max: 2000000)
 `iDisplayStart`|`integer`| < 0.11 - The entry to start at (Default: 0)
-`length`|`integer`| >= 0.12 - Number of items to return (Default: 100, Max: 2000000)
+`length`|`integer`| >= 0.12 - the number of items to return (Default: 100, Max: 2000000)
 `start`|`integer`| >= 0.12 - The entry to start at (Default: 0)
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`startTime`|`string`|If the date parameter is not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the stop time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
 
 
@@ -92,17 +92,17 @@ Retrieve the raw session data in pcap format
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string, used if ids not set
-`ids`|`string`|List of ids to return
-`iDisplayLength`|`integer`| < 0.12 - Number of items to return (Default: 100, Max: 2000000)
+`ids`|`string`|The list of ids to return
+`iDisplayLength`|`integer`| < 0.12 - The number of items to return (Default: 100, Max: 2000000)
 `iDisplayStart`|`integer`| < 0.12 - The entry to start at (Default: 0)
-`length`|`integer`| >= 0.12 - Number of items to return (Default: 100, Max: 2000000)
+`length`|`integer`| >= 0.12 - The number of items to return (Default: 100, Max: 2000000)
 `segments`|`boolean`|When set return linked segments
 `start`|`integer`| >= 0.12 - The entry to start at (Default: 0)
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`startTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
 
 ### Parameters
@@ -117,13 +117,13 @@ Retrieve the spigraph data in json format
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string
 `field`|`string`|The database field name to spigraph on
 `size`|`integer`|The number of unique values to return
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`startTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
 
 ## /spiview.json
@@ -134,12 +134,12 @@ Retrieve the spiview data in json format
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string
-`spi`|`boolean`|Comma separated list of fields to return data for
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`spi`|`boolean`|A comma separated list of fields to return data for
+`startTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
 
 ## /unique.txt
@@ -150,10 +150,10 @@ Retrieve the unique data for a field in json format
 
 Name | Type | Description 
 -----|------|---------------
-`date`|`integer`|Number of hours of data to return, -1 means all data
+`date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string
 `field`|`string`|**Required**The database field name to unique on
-`startTime`|`string`|If date parameter not set, this is the start time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`stopTime`|`string`|If date parameter not set, this is` he stop time of data to return. If integer number of seconds since Unix EPOC, otherwise parsed with javascript Date parser.
-`strictly`|`boolean`|When set the entire session must be inside the date range, otherwise if it overlaps it is displayed.
+`startTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
+`strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression

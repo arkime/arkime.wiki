@@ -1,72 +1,71 @@
 ###Setup
 * Download the latest version of Kibana
-
-`#cd /tmp`
-
-`wget https://github.com/elasticsearch/kibana/archive/master.tar.gz`
-
+```
+#cd /tmp
+wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
+```
 * Extract your archive
-
-`#tar -xzf master.tar.gz`
+```
+#tar -xzf master.tar.gz```
 
 * Open config.js in an editor. 
-
-`#vi kibana-master/src/config.js` 
+```
+#vi kibana-master/src/config.js``` 
 
 * Set the elasticsearch parameter to the **fully qualified hostname** of your Elasticsearch server
-
+```
 ~~"+window.location.hostname+"~~ 192.168.1.2
-
+```
 * Move the contents of the extracted directory to your webserver directory
-
-`#mv kibana-master kibana3`  
-`#mv kibana3 /var/www/`
+```
+#mv kibana-master kibana3
+#mv kibana3 /var/www/```
 
 ### MAP
 
 * Kibana by default knows 2 letter country codes, Moloch uses 3.
 
-To _fix _ that we add new map for cabana ...
+To _fix _ that we add new map for Kibana ...
 
 * Change to webserver directory for map panel
-
-`#cd /var/www/kibana3/src/app/panels/map/lib/`
+```
+#cd /var/www/kibana3/src/app/panels/map/lib/```
 
 * Download map from moloch source tree
-
-`#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js`
+```
+#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js```
 
 * Rename file
-
-`#mv jquery-jvectormap-world-en.js map.world_en.js`  
+```
+#mv jquery-jvectormap-world-en.js map.world_en.js``` 
 
 * Go back 
-
-`#cd ..`
+```
+#cd ..```
 
 * Open editor.html in an editor.
-
-`# vi editor.html`
+```
+# vi editor.html```
 
 * Add world_en to the list 
-
+```
 ['world',**'world_en',**'europe','usa']
-
+```
 ###Open your browser
 
 * Point your browser at your shiny new installation
-
-`http://192.168.1.2/kibana3/`
+```
+http://192.168.1.2/kibana3/```
 
 * You should see big "Oops. Looks like you've upgraded from an old version"
 
 * Click _src/_ link 
-
-`http://192.168.1.2/kibana3/src/index.html`
+```
+http://192.168.1.2/kibana3/src/index.html```
 
 * Scroll down and click on "Blank Dashboard"
-
-`http://192.168.1.2/kibana3/src/index.html#/dashboard/file/blank.json`
+```
+http://192.168.1.2/kibana3/src/index.html#/dashboard/file/blank.json```
 
 * Click on top right  cog icon to open 'dashboard settings'
 * Click tab header 'index'
@@ -105,13 +104,13 @@ To _fix _ that we add new map for cabana ...
  
 # Troubleshoot
 
-* cant get clone working
+* can't get clone working
 
 > try http://www.elasticsearch.org/overview/kibana/installation/
 
 ### Map
 
-* cant see **world_en** in map selection list
+* can't see **world_en** in map selection list
 
 > did you refresh page - angular does heavy inside browser caching - close all 'kibana tabs' and open new window
 
