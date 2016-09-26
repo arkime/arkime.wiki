@@ -7,10 +7,10 @@ wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
 * Extract your archive
 ```
 #tar -xzf master.tar.gz
-
-* Open config.js in an editor. 
 ```
-#vi kibana-master/src/config.js 
+* Open config.js in an editor. 
+
+`#vi kibana-master/src/config.js `
 
 * Set the elasticsearch parameter to the **fully qualified hostname** of your Elasticsearch server
 ```
