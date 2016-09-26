@@ -82,7 +82,7 @@ Usually just setting wiseHost is enough.  These can be set globally, per class o
 |}
 
 === viewer ===
-Requires that <code>wise.js</code> be added to the <code>viewerPlugins=</code> line globally, per class or per node
+Requires that <code>wise.js</code> be added to the <code>viewerPlugins=</code> line globally, per class or per node.
 ==Common Source Settings==
 All sources support some common settings such excluding IPs, Domains and Email addresses from lookups.  It is also possible to exclude across all sources by placing the exclude config in the <code>wiseService</code> section.
 
@@ -326,7 +326,7 @@ Create a <code>[url:UNIQUENAME]</code> section to configure.
 ==Other Sources==
 This are WISE sources that aren't really data sources.
 ===HODI===
-Experimental History of Observed Data Indictors plugin.  This watches all queries to WISE and sends a feed to a configured elasticsearch cluster with firstSeen, lastSeen, and VERY rough count metric.  The elasticsearch cluster must version version 1.5 or above and requires the hobi.groovy script be installed in the elasticsearch-x.x.x/config/scripts directory on all nodes.  (This directory might need to be created.)
+Experimental "History of Observed Data Indictors" plugin.  This watches all queries to WISE and sends a feed to a configured elasticsearch cluster with firstSeen, lastSeen, and VERY rough count metric.  The elasticsearch cluster must version version 1.5 or above and requires the hobi.groovy script be installed in the elasticsearch-x.x.x/config/scripts directory on all nodes.  (This directory might need to be created.)
 
 Added in 0.11.4
 
