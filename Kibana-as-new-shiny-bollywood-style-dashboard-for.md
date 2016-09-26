@@ -28,29 +28,28 @@ wget https://github.com/elasticsearch/kibana/archive/master.tar.gz
 To _fix _ that we add new map for Kibana ...
 
 * Change to webserver directory for map panel
-```
-#cd /var/www/kibana3/src/app/panels/map/lib/
+
+`#cd /var/www/kibana3/src/app/panels/map/lib/`
 
 * Download map from moloch source tree
-```
-#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js
+
+`#wget https://raw.github.com/aol/moloch/master/viewer/public/jquery-jvectormap-world-en.js
 
 * Rename file
-```
-#mv jquery-jvectormap-world-en.js map.world_en.js 
+
+`#mv jquery-jvectormap-world-en.js map.world_en.js`
 
 * Go back 
-```
-#cd ..
+
+`#cd ..`
 
 * Open editor.html in an editor.
-```
-# vi editor.html
+
+`# vi editor.html`
 
 * Add world_en to the list 
-```
-['world',**'world_en',**'europe','usa']
-```
+
+`['world',**'world_en',**'europe','usa']`
 ###Open your browser
 
 * Point your browser at your shiny new installation
