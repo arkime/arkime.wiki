@@ -3,9 +3,10 @@ Here are some sample deployments of Moloch for different network architectures. 
 
 Legend/Info:
 * A box represents a physical machine.  
-* It is possible to run multiple capture processes per machine
-* Run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G
-* Except for single host deployments, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and a single choke point
+* It is possible to run multiple capture processes per machine, or have a single capture process listen to multiple interfaces - [[(FAQ Answer)|FAQ#What_kind_of_packet_capture_speeds_can_molochcapture_handle]]
+* Recommend "Big Data" style boxes for capture - [[(FAQ Answer)|FAQ#what-kind-of-capture-machines-should-we-buy]]
+* Run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G - [[(FAQ Answer)|FAQ#How_many_elasticsearch_nodes_or_machines_do_I_need]]
+* Except for single host deployments, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and a single choke point - [[(FAQ Answer)|FAQ#How_do_I_proxy_Moloch_using_Apache]]
 
 Security
 * All ES instances should have iptables for port 9200-920N and 9300-930N, where N is the number of ES instances per machine, and only allow the other elasticsearch, capture and viewer machines to connect
