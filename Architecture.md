@@ -5,7 +5,7 @@ Legend/Info:
 * A box represents a physical machine.  
 * It is possible to run multiple capture processes per machine
 * Run multiple Elasticsearch processes per machine since each ES node should be configured at most to 30G
-* Except for single host, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and a single choke point
+* Except for single host deployments, it is recommended/useful that all operator access flows through a single apache/viewer combination that can provide better authentication, logging, and a single choke point
 
 Security
 * All ES instances should have iptables for port 9200-920N and 9300-930N, where N is the number of ES instances per machine, and only allow the other elasticsearch, capture and viewer machines to connect
