@@ -1,5 +1,5 @@
 
-Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  When planning please take into account that currently a single moloch-capture can only process around 2Gbps with no packet drops.  The ability to scale either multiple capture machines or multiple-capture process per machine is needed.
+Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  The ability to scale either multiple capture machines or multiple-capture process per machine is needed.
 
 Legend/Info:
 * A box represents a physical machine.  
