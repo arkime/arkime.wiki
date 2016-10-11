@@ -1,5 +1,5 @@
 
-Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  The ability to scale either multiple capture machines or multiple-capture process per machine is needed.
+Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  The ability to scale capturing can be done either with multiple capture machines or multiple-capture process per machine.  Since 0.14 the recommended approach is a single moloch-capture per machine listening on multiple interfaces if required.
 
 Legend/Info:
 * A box represents a physical machine.  
