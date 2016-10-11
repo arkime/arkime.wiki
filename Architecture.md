@@ -1,5 +1,5 @@
 
-Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  The ability to scale capturing can be done either with multiple capture machines or multiple-capture process per machine.  Since 0.14 the recommended approach is a single moloch-capture per machine listening on multiple interfaces if required.
+Here are some sample deployments of Moloch for different network architectures.  Most folks will probably run a hybrid of the following since no one solution fits all.  The ability to scale capturing can be done horizontally by adding more capture machines, vertically by adding more cpus/disk, or both.  We usually recommend scaling horizontally unless physically space constrained, and using a network packet broker in front of multiple machines.  However it is possible to use big machines, with lots of cpu/disk, and run moloch-capture with more threads.
 
 Legend/Info:
 * A box represents a physical machine.  
