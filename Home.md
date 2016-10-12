@@ -1,6 +1,6 @@
 # Welcome to the Moloch wiki!
 
-#### Join the mailing list [Moloch-fpc](https://groups.google.com/forum/?fromgroups#!forum/moloch-fpc), or find help on [Slack](http://slackinvite.molo.ch)
+#### Join the mailing list [Moloch-fpc](https://groups.google.com/forum/?fromgroups#!forum/moloch-fpc), or find help on [Slack](https://slackinvite.molo.ch)
 
 ####Follow @Moloch_fpc for the latest in Owl news.
 
