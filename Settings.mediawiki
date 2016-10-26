@@ -248,13 +248,25 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |100000
 | pcap library buffer size, see man pcap_set_buffer_size
 |-
+|pcapReadMethod
+|libpcap
+|Specify how packets are read from network cards. Since 0.14.0
+* libpcap = Use libpcap
+* pfring = Use pfring directly, requires rootPlugins=reader-pfring.so
+* daq = Use daq, requires rootPlugins=reader-daq.so
+* snf = Use Myricom snf, requires rootPlugins=reader-snf.so, Since 0.15.1
+* tpacketv3 = Use linux tpacketv3 interface, Since 0.16.1
+|-
 |pcapWriteMethod
 |normal
-|* simple = (Default since 0.14) just use this
+| Specify how packets are written to disk
+* simple = (Default since 0.14) just use this
 * normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
 * direct = use O_DIRECT with open/write - writes directly to drives, no page cache, increase pcapWriteSize (>= 256k, must be multiple of 4096) and packetsPerPoll (>= 100k)
 * thread = like normal, but use a thread for all the writes
 * thread-direct = direct and thread together
+* null = don't write to disk at all
+* s3 = write packets into s3
 |-
 | pcapWriteSize
 | 262144
@@ -272,6 +284,99 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |[PREFIX] if set otherwise EMPTY
 |Like prefix but only for the users table.
 |}
+
+===Reader tpacketv3 Settings===
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| tpacketv3BlockSize
+| 2097152
+| The block size in bytes used for reads from each interface.  There are 120 blocks per interface.
+|- 
+| tpacketv3NumThreads
+| 2
+| The number of threads used to read packets from each interface.
+|}
+
+===Reader daq Settings===
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| daqModuleDirs
+| /usr/local/lib/daq
+| Directories where the daq modules live
+|- 
+| daqModule
+| pcap
+| The daq module to use
+|}
+
+===Reader pfring Settings===
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| pfringClusterId
+| 0
+| The pfring cluster id
+|}
+
+===Reader snf Settings===
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| snfNumRings
+| 1
+| Number of rings per interface
+|- 
+| snfDataRingSize
+| 0
+| The data ring size to use, 0 means use the SNF default
+|}
+
+===Writer S3 Settings===
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| s3Region
+| us-east-1
+| S3 Region to send data to
+|}
+|-
+| s3Bucket
+| none
+| S3 Bucket to store pcap info
+|-
+| s3AccessKeyId
+| none
+|
+|-
+| s3SecretAccessKey
+| none
+|
+|-
+| s3Compress
+| FALSE
+| Should traffic be compressed before sending
+|-
+| s3MaxConns
+| 20
+| Max connections to S3
+|-
+| s3MaxRequests
+| 500
+| Max number of outstanding S3 requests
+|}
+
 
 ==Debug Settings==
 {|
