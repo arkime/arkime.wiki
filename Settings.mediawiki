@@ -69,6 +69,15 @@ Order of config variables:
 |EMPTY
 | Private certificate to use for https, if not set then http will be used.  '''certFile''' must also be set.
 |-
+|magicMode
+|libmagic
+|(since 0.16.1) libfile can be VERY slow. Less accurate "magicing" is available for http/smtp bodies:
+* libmagic - normal libmagic
+* libmagicnotext - libmagic, but turns off text checks
+* molochmagic - molochmagic implementation (subset of libmagic input files, and less accurate)
+* basic - 20 of most common headers
+* none - no libmagic or molochmagic calls
+|-
 |maxFileSizeG
 |4
 | The max raw pcap file size in gigabytes.  The disk should have room for at least 10*maxFileSizeG files.
