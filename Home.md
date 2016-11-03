@@ -4,8 +4,8 @@
 
 ####Follow @Moloch_fpc for the latest in Owl news.
 
-* Moloch [demo](https://molo.ch/?date=-1)!   
-** user: moloch  pass: moloch
+* Try the Moloch [demo](https://molo.ch/?date=-1) instance!   
+ * user: moloch  pass: moloch
 
 [[API]]
 
