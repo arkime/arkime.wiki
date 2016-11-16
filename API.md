@@ -10,6 +10,12 @@ This API is not final and is subject to change.  Many of the parameters are poor
 * TOC
 {:toc}
 
+## Retrieve available field names
+
+Currently there is no good api to get all the field names, need to fetch from elasticsearch directly
+
+        curl 'http://localhost:9200/fields/_search?pretty&size=1000'
+
 ## /connections.json
 
 Retrieve the connections data in json format:
