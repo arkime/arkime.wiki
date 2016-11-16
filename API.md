@@ -73,6 +73,7 @@ Name | Type | Description
 `stopTime`|`string`|If the date parameter not set, this is the stop time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
 `strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
+`fields`|`string`|Comma separated list of db field names to return.  If not specified the default is pr,ro,db,db1,db2,fp,lp,a1,p1,a2,p2,pa,pa1,pa2,by,by1,by2,no,us,g1,g2,esub,esrc,edst,efn,dnsho,tls,ircch,tipv61-term,tipv62-term
 
 
 ## /sessions.csv
