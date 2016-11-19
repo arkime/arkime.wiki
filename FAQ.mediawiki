@@ -219,6 +219,7 @@ To check your disk IO run <code>iostat -xm 5</code> and look at the following:
 Other things to do/check:
 * If using RAID 5 make sure you have write cache enabled on the RAID card.
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
+** HP Example: hpssacli ctrl slot=0 modify dwc=enable
 * Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod thread or thread-direct setting, this isn't needed, and may hurt.
 
 === Other ===
