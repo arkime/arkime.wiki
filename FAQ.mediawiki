@@ -16,7 +16,8 @@ Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6
 The following OSes should work (easybutton-singlehost tries to support):
 * Centos 5, 6, 7
 * Ubuntu 12.04, 14.04, 16.04
-* FreebSD 9, 10 (wiseService doesn't work, but the wise plugin does)
+* FreeBSD 9
+* FreeBSD 10.0 (wiseService doesn't work, but the wise plugin does), 10.3 is known NOT to compile currently
 ''Feel free to update with other known configurations!''
 
 = Elasticsearch =
