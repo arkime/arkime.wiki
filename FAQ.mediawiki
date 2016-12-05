@@ -11,14 +11,19 @@ Next, you need to delete the pcap files. The PCAP files are stored on the file s
     /bin/rm -f /data/moloch/raw/*
 
 == What OSes are supported? ==
-Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 3.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
+Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
+
+Moloch since 0.16 requires gcc/g++ 4.8.4 or later.  This is because nodejs requires it.
 
 The following OSes should work (easybutton-singlehost tries to support):
-* Centos 5, 6, 7
-* Ubuntu 12.04, 14.04, 16.04
+* CentOS 6 (with scl devtools installed), 7
+* Ubuntu 14.04, 16.04
 * FreeBSD 9
 * FreeBSD 10.0 (wiseService doesn't work, but the wise plugin does), 10.3 is known NOT to compile currently
 ''Feel free to update with other known configurations!''
+
+CentOS 5 and Ubuntu 12.04 may work after upgrading gcc/g++.
+
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
