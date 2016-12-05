@@ -15,14 +15,30 @@ Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6
 
 Moloch since 0.16 requires gcc/g++ 4.8.4 or later.  This is because nodejs requires it.
 
-The following OSes should work (easybutton-singlehost tries to support):
-* CentOS 6 (with scl devtools installed), 7
+The following OSes should work out of the box:
+* CentOS 7
 * Ubuntu 14.04, 16.04
 * FreeBSD 9
 * FreeBSD 10.0 (wiseService doesn't work, but the wise plugin does), 10.3 is known NOT to compile currently
-''Feel free to update with other known configurations!''
 
-CentOS 5 and Ubuntu 12.04 may work after upgrading gcc/g++.
+
+
+The following OSes should work after installing gcc/g++ 4.8 yourself
+* CentOS 6 - https://wiki.centos.org/AdditionalResources/Repositories/SCL
+```
+yum install centos-release-scl
+yum install devtoolset-3-toolchain
+```
+* Ubuntu 12.04 - https://wiki.ubuntu.com/ToolChain
+```
+add-apt-repository ppa:ubuntu-toolchain-r/test
+apt-get update
+apt-get install gcc-4.8
+```
+
+
+
+''Feel free to update with other known configurations!''
 
 
 = Elasticsearch =
