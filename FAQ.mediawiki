@@ -13,7 +13,7 @@ Next, you need to delete the pcap files. The PCAP files are stored on the file s
 == What OSes are supported? ==
 Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
 
-Moloch since 0.16 requires gcc/g++ 4.8.4 or later.  This is because nodejs requires it.
+Moloch since 0.16 requires gcc/g++ 4.8.4 or later to compile.  This is because nodejs requires it.
 
 The following OSes should work out of the box:
 * CentOS 7
@@ -40,6 +40,8 @@ apt-get install gcc-4.8
 
 ''Feel free to update with other known configurations!''
 
+We have RPMs/DEBs available at http://molo.ch/#downloads
+
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
@@ -57,9 +59,9 @@ The answer, of course, is "it depends".  Factors include:
 Some important things to remember when designing your cluster:
 * 1Gbps of network traffic requires ~200GB of disk a day.  For example, to store 14 days of 2.5Gbps average traffic you need 14*2.5*200 or ~7TB of disk space.
 * SPI data is usually kept longer then PCAP data.  For example, you may store pcap for a week but SPI data for a month.
-* Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note, the more days store the memory ratio can actually decrease.
+* Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note: the more days store the memory ratio can actually decrease, to 2% or 1%.
 * Assign half the memory to elasticsearch (but no more then 30G per node) and half the memory to disk cache.
-* Use version 2.x of elasticsearch.
+* Use version 2.4 of elasticsearch.
 
 
 A rough guideline for NODES is <code>1/4 * Average_Total_Gigabit_Sec * Number_of_Days_of_History</code>.  If you have large machines, then you can run multiple nodes per MACHINE.  
@@ -106,6 +108,8 @@ To change future days (since 0.14.1):
 To change past days, but not the current day (since 0.14.1):
     db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
 
+We recommend the second solution since it allows current traffic to be written to ES once, and during off peak the previous days traffic will be replicated.
+
 == How do I upgrade elasticsearch? ==
 [[Rolling upgrades|https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.html]] are supported for elasticesearch 2.x when doing a minor upgrade.  In all other cases you must shutdown the entire cluster and restart it with the new version.
 
@@ -118,9 +122,20 @@ To change past days, but not the current day (since 0.14.1):
 * Edit the ES start script so it has the correct version, <code>/data/moloch/bin/run_es.sh</code> (if using single hostconfig)
 * Shutdown current elasticsearch node:
     curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
-    kill <pid> # since ES 2
+    kill <pid(s)> # since ES 2
 * Start the new version back up:
     /data/moloch/bin/run_es.sh
+
+== How do I upgrade to ES 5.x ==
+ES 5.x is still being tested.  Do not use in production.  This may change.
+
+'''ES 5.x is only supported by Moloch 0.17 and later.'''
+
+* You MUST already be on ES 2.4 and have never used anything being 2.x with this cluster.
+* You MUST stop everything 
+* Upgrade ES to 2.x
+* Wait for cluster to go GREEN.
+* Start viewers and captures.
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
 '''ES 2.x is only supported by Moloch 0.12.3 and later.'''
@@ -166,7 +181,7 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 = Capture =
 == What kind of capture machines should we buy? ==
 Some things to remember when selecting a machine:
-* 1Gbps of network traffic requires 11TB of disk a day.  For example, to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
+* An average of 1Gbps of network traffic requires 11TB of disk a day.  So to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
 * The total bandwidth number must include both RX and TX bandwidth.  For example, a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
 * Related to the above, capturing a busy link will require multiple connections to the moloch-capture machine(s), since both the TX/RX links are being monitored.  For example, a 10G link that is doing an average of 4 Gbps each direction should use two 10G moloch-capture links.  Otherwise, packets may drop during bursts since the total of 8Gbps is near the max 10Gbps already.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
@@ -186,7 +201,7 @@ The goal of Moloch is to use commodity hardware.  If you start thinking about us
 
 
 == What kind of packet capture speeds can moloch-capture handle? ==
-Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor is the speed of the disks and RAID system.  See [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.
+Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  See [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.
 
 To test the RAID device use:
     dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
@@ -207,10 +222,11 @@ ethtool -K eth0 rx off tx off gs off tso off gso off
 Version prior to 0.14 use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.  For versions since 0.14 use <code>pcapWriteMethod=simple</code>.
 
 === Kernel and TPACKET_V3 support ===
-Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running
-<code>nm moloch-capture | grep pcap_read_linux_mmap_v3</code>
+Since Moloch 0.16.1 there is a tpacketv3 reader plugin, which can be used with Kernels 3.2 and later.  [[Settings#Reader_tpacketv3_Settings]]
 
-For those stuck on Centos 6 use <code>elrepo</code> and install <code>kernel-ml-headers</code> <b>AND</b> <code>kernel-ml</code>.  Both are needed as well as a force install of the headers.  Download from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/
+Prior to version 0.14 the recommendation is to compile libpcap with tpacket_v3 support.  Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running <code>nm moloch-capture | grep pcap_read_linux_mmap_v3</code>
+
+For those stuck on Centos 6 use <code>elrepo</code> and install <code>kernel-ml</code> on the machines that will RUN moloch-capture.  Install <code>kernel-ml-headers</code> on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
 
 === Disk ===
 Make sure swap has been disabled, or at the very least, isn't writing to the disk being used for pcap.
