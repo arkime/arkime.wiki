@@ -131,9 +131,10 @@ ES 5.x is still being tested.  Do not use in production.  This may change.
 
 '''ES 5.x is only supported by Moloch 0.17 and later.'''
 
-* You MUST already be on ES 2.4 and have never used anything being 2.x with this cluster.
+* You MUST already be on ES 2.4 and have never used anything before 2.x with this cluster.
 * You MUST stop everything 
-* Upgrade ES to 2.x
+* Upgrade ES to 5.x
+* Start cluster
 * Wait for cluster to go GREEN.
 * Start viewers and captures.
 
