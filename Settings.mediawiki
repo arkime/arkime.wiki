@@ -643,8 +643,7 @@ Please note that xor-2048 does not provide the same level of protection aes-256-
 The current implementation is based around openssl.  
 The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. simpleEncoding may be set either globally or per node.
 Each file is encoded by a unique data encryption key.
-The data encryption key used is stored in Elasticsearch which itself is also encrypted by the currently selected key encryption key (kek).
-The id of the kek used is also stored in Elasticsearch and contains the file information.
+The data encryption key used per file is stored in Elasticsearch which itself is also encrypted by the currently selected key encryption key (kek).  The kid id used is also stored in Elasticsearch per file.
 The currently selected kek is set in the config file with the "simpleKEKId" variable. simpleKEKId can be set either globally or per node.
 The actual kek id to kek passwords is placed within a [keks] section of the config file.
 
@@ -667,7 +666,7 @@ kekid1=foobarpassword1
 kekid2=anotherrandompassword
 </pre>
 
-Note: This will protect from a disk being stolen by a non Moloch-aware threat actor.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticearch, AND is Moloch aware, that they CAN decode the stored pcap files.
+Note: This will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
 
 =High Performance Settings=
 
