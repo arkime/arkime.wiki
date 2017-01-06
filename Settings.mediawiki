@@ -636,25 +636,25 @@ The categories that Moloch uses are
 ```
 
 ==PCAP at Rest Encryption==
-(Since 0.17.0) Moloch has support for PCAP at rest encodings.  
-Currently two forms of encodings are supported, "aes-256-ctr" and "xor-2048".  
-Obviously the xor-2048 does not provide the same level of protection.
+(Since version 0.17.0) Moloch has provided support for PCAP at rest encodings.  
+Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".  
+Please note that xor-2048 does not provide the same level of protection aes-256-ctr.
 
-The implementation is based around openssl.  
-Which encoding is used is selected in the config file by setting simpleEncoding, which can be set globally or per node.
+The current implementation is based around openssl.  
+The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. simpleEncoding may be set either globally or per node.
 Each file is encoded by a unique data encryption key.
-The data encryption key is stored in Elasticsearch, itself encrypted by the currently selected key encryption key (kek).
-The id of the kek used is also stored in elasticsearch with the file information.
-The currently selected kek is set in the config file with the simpleKEKId, which can be set globally or per node.
-The actual kek id to kek passwords is placed in a [keks] section of the config file.
+The data encryption key used is stored in Elasticsearch which itself is also encrypted by the currently selected key encryption key (kek).
+The id of the kek used is also stored in Elasticsearch and contains the file information.
+The currently selected kek is set in the config file with the "simpleKEKId" variable. simpleKEKId can be set either globally or per node.
+The actual kek id to kek passwords is placed within a [keks] section of the config file.
 
 '''You MUST secure your config file.'''
 
-You are not required to use the same keks on all nodes, but you can.  
-It is recommened that you create new keks occasionally and switch to those.
-Do NOT delete old keks until all pcaps encoded with those have been expired.
+You are not required to use the same keks on all nodes, however, you can if you wish.  
+It is recommended that you rotate your keks occasionally (timing dependent on your risk tolerance) and create new keks to be used.
+'''Do NOT delete the old keks until all pcaps which have been encoded with those keks have been expired.'''
 
-Currently it is not possible to reencrypt a data encryption key, but that should be possible in the future with a db.pl command.
+Currently it is not possible to re-encrypt a data encryption key, however, this should be possible in the future with a db.pl command.
 
 Example:
 <pre>
@@ -667,7 +667,7 @@ kekid1=foobarpassword1
 kekid2=anotherrandompassword
 </pre>
 
-Note: This will protect from a disk being stolen or non moloch aware attacker.  But if an attacker has access to the pcap files on disk AND access to elasticearch AND is moloch aware, they can decode the pcap files.
+Note: This will protect from a disk being stolen by a non Moloch-aware threat actor.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticearch, AND is Moloch aware, that they CAN decode the stored pcap files.
 
 =High Performance Settings=
 
