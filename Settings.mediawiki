@@ -648,7 +648,7 @@ The id of the kek used is also stored in elasticsearch with the file information
 The currently selected kek is set in the config file with the simpleKEKId, which can be set globally or per node.
 The actual kek id to kek passwords is placed in a [keks] section of the config file.
 
-**You MUST secure your config file.**
+'''You MUST secure your config file.'''
 
 You are not required to use the same keks on all nodes, but you can.  
 It is recommened that you create new keks occasionally and switch to those.
