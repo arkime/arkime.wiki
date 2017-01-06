@@ -635,6 +635,38 @@ The categories that Moloch uses are
 10.10.10.10=allow
 ```
 
+==PCAP at Rest Encryption==
+(Since 0.17.0) Moloch has support for PCAP at rest encodings.  
+Currently two forms of encodings are supported, "aes-256-ctr" and "xor-2048".  
+Obviously the xor-2048 does not provide the same level of protection.
+
+The implementation is based around openssl.  
+Which encoding is used is selected in the config file by setting simpleEncoding, which can be set globally or per node.
+Each file is encoded by a unique data encryption key.
+The data encryption key is stored in Elasticsearch, itself encrypted by the currently selected key encryption key (kek).
+The id of the kek used is also stored in elasticsearch with the file information.
+The currently selected kek is set in the config file with the simpleKEKId, which can be set globally or per node.
+The actual kek id to kek passwords is placed in a [keks] section of the config file.
+
+**You MUST secure your config file.**
+
+You are not required to use the same keks on all nodes, but you can.  
+It is recommened that you create new keks occasionally and switch to those.
+Do NOT delete old keks until all pcaps encoded with those have been expired.
+
+Currently it is not possible to reencrypt a data encryption key, but that should be possible in the future with a db.pl command.
+
+Example:
+<pre>
+pcapWriteMethod=simple
+simpleEncoding=aes-256-ctr
+simpleKEKId=kekid1
+
+[keks]
+kekid1=foobarpassword1
+kekid2=anotherrandompassword
+</pre>
+
 =High Performance Settings=
 
 Sample config items for max performance with 0.16.1 or higher.  Most of the defaults are fine.
