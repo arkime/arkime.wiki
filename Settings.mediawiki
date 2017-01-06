@@ -667,6 +667,8 @@ kekid1=foobarpassword1
 kekid2=anotherrandompassword
 </pre>
 
+Note: This will protect from a disk being stolen or non moloch aware attacker.  But if an attacker has access to the pcap files on disk AND access to elasticearch AND is moloch aware, they can decode the pcap files.
+
 =High Performance Settings=
 
 Sample config items for max performance with 0.16.1 or higher.  Most of the defaults are fine.
