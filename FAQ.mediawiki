@@ -127,14 +127,23 @@ We recommend the second solution since it allows current traffic to be written t
     /data/moloch/bin/run_es.sh
 
 == How do I upgrade to ES 5.x ==
-ES 5.x is still being tested.  Do not use in production.  This may change.
+'''ES 5.x is only supported by Moloch 0.17.1 and later, 0.18.0 is required for upgrades.'''
 
-'''ES 5.x is only supported by Moloch 0.17 and later.'''
+ES 5.0.x and 5.1.1 are NOT supported.
 
-* You MUST already be on ES 2.4 and have never used anything before 2.x with this cluster.
-* You MUST stop everything 
-* Upgrade ES to 5.x
-* Start cluster
+It is safe to create a NEW Moloch cluster with ES 5.1.2 (or later) and Moloch 0.17.1 (or later).
+
+If you have sessions-* indices created with ES 1.x, you can't NOT upgrade yet, it is coming.  
+Other indices created with ES 1.x is fine and the currently upgrade process will support.
+
+* First upgrade to ES 2.4.x if not already on it
+* Next install Moloch 0.18.0  (still a nightly build as of now, try at your own risk)
+* Shut down all capture and viewer nodes
+* Run "./db.pl http://ESHOST:9200 upgrade"
+* Start up capture/viewer and make sure everything works
+* Shutdown EVERYTHING
+* Upgrade ES to 5.1.2
+* Start ES cluster
 * Wait for cluster to go GREEN.
 * Start viewers and captures.
 
