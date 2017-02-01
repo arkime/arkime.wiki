@@ -106,6 +106,10 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |cacheAgeMin
 |60
 |Number of minutes items in the cache for this source are valid for.  Ignored for sources that use internal data, such as file sources.
+|-
+|onlyIPs
+|EMPTY
+|If set, only ips that match the semicolon separated list of IPs or CIDRs will be looked up
 |}
 
 ===Glob Rules===
@@ -197,6 +201,56 @@ Create a <code>[threatstream]</code> section to configure.
 |}
 
 ==Free Sources==
+===Elasticsearch===
+The elasticsearch wise service can query elasticsearch for fields to set
+
+Create a <code>[elasticsearch:UNIQUENAME]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|type
+|REQUIRED
+|ip,domain,md5,email - The type of data in the file
+|-
+|elasticsearch
+|REQUIRED
+|Elasticsearch base url
+|-
+|esIndex
+|REQUIRED
+|The index pattern to look at
+|-
+|esTimestampField
+|REQUIRED
+|The field to use in queries that has the timestamp in ms.
+|-
+|esMaxTimeMS
+|1 hour
+|Timestamp field must be less then this
+|-
+|esResultField
+|REQUIRED
+|Field that is required to be in the result
+|}
+
+Example config that will query elasticsearch for an ip that is in the 10.172/16 space, in the index TheIndex-*, only looking at records that have a @timestamp field newer tehn 86400000ms.  It looks at the cef_ext.src field and only looks at records that has a cef_ext.suser field set.  Once it has a result it sets the user field in moloch to whatever the cef_ext.suser field is in the document.
+
+<code>
+type=ip
+onlyIPs=10.172.0.0/16
+elasticsearch=http://ELKCLUSTERHOST1:9200,http://ELKCLUSTERHOST2:9200
+esIndex=TheIndex-*
+esTimestampField=@timestamp
+esQueryField=cef_ext.src
+esMaxTimeMS=86400000
+esResultField=cef_ext.suser
+fields=field:user;shortcut:cef_ext.suser
+</code>
+
+
+
 ===File===
 The wiseService can monitor multiple files.  Each file needs to have its own section, with the section name starting with <code>file:</code>.  The wiseService automatically notices if the file changes and reloads it.
 
