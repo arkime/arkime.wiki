@@ -237,7 +237,7 @@ Create a <code>[elasticsearch:UNIQUENAME]</code> section to configure.
 
 Example config that will query elasticsearch for an ip that is in the 10.172/16 space, in the index TheIndex-*, only looking at records that have a @timestamp field newer tehn 86400000ms.  It looks at the cef_ext.src field and only looks at records that has a cef_ext.suser field set.  Once it has a result it sets the user field in moloch to whatever the cef_ext.suser field is in the document.
 
-<code>
+<pre>
 type=ip
 onlyIPs=10.172.0.0/16
 elasticsearch=http://ELKCLUSTERHOST1:9200,http://ELKCLUSTERHOST2:9200
@@ -247,7 +247,7 @@ esQueryField=cef_ext.src
 esMaxTimeMS=86400000
 esResultField=cef_ext.suser
 fields=field:user;shortcut:cef_ext.suser
-</code>
+</pre>
 
 
 
