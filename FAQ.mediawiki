@@ -278,6 +278,12 @@ Other things to do/check:
 === WISE ===
 * Cyclical packet drops may be caused by bad connectivity to the wise server.  Verify that the wiseService responds quickly <code>curl http://moloch-wise.hostname:8081/views</code> on the moloch-capture host that is dropping packets.
 
+
+=== High Performance Settings ===
+
+See [[Settings#high-performance-settings|Settings]]
+
+
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
 
