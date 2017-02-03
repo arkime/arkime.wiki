@@ -110,6 +110,14 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |onlyIPs
 |EMPTY
 |If set, only ips that match the semicolon separated list of IPs or CIDRs will be looked up
+|-
+|fields
+|EMPTY
+|A "\n" separated list of fields that this source will add.  Some wise sources automatically set for you.  See [[TaggerFormat]] for more information on the parts of a field entry.
+|-
+|view
+|EMPTY
+|The view to show in session detail when openning up a session with unique fields.  It is in jade format and spaces matter.  See [[TaggerFormat]] for more information on views.
 |}
 
 ===Glob Rules===
