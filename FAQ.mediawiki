@@ -136,7 +136,7 @@ It is safe to create a NEW Moloch cluster with ES 5.1.2 (or later) and Moloch 0.
 If you have sessions-* indices created with ES 1.x, you can't NOT upgrade yet, it is coming.  
 Other indices created with ES 1.x is fine and the currently upgrade process will support.
 
-'''Upgrading to ES 5 REQUIRES 2 downtime periods'''
+'''Upgrading to ES 5 REQUIRES 2 downtime periods of about 10 minutes each, assuming automation.'''
 
 First, if not already using db version 32:
 * Upgrade to ES 2.4.x if not already on it
