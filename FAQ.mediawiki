@@ -133,24 +133,25 @@ ES 5.0.x and 5.1.1 are NOT supported.
 
 It is safe to create a NEW Moloch cluster with ES 5.1.2 (or later) and Moloch 0.17.1 (or later).
 
-If you have sessions-* indices created with ES 1.x, you can't NOT upgrade yet, it is coming.  
-Other indices created with ES 1.x is fine and the currently upgrade process will support.
+If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.  
+Other indices created with ES 1.x are fine and the currently upgrade process will support.
 
-'''Upgrading to ES 5 REQUIRES 2 downtime periods of about 10 minutes each, assuming automation.'''
+'''Upgrading to ES 5 REQUIRES 2 downtime periods of about 5-15 minutes each.'''
 
-First, if not already using db version 32:
-* Upgrade to ES 2.4.x if not already on it
-* Next install Moloch 0.18.0  (still a nightly build as of now, try at your own risk)
-* Shut down all capture and viewer nodes
+First outage, if not already using db version 34, <code>db.pl ESHOST:9200 info</code> shows version:
+* Upgrade to ES 2.4.x
+* Install Moloch 0.18.0  (still a nightly build as of now, try at your own risk)
+* Shut down all capture nodes
 * Run "./db.pl http://ESHOST:9200 upgrade"
-* Start up capture/viewer and make sure everything works
+* Start up captures and make sure everything works
+* You can remain on ES 2.4.x until you want to try ES 5
 
-Second, once on db version 32: 
+Second outage, once on db version 34: 
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
-* Upgrade ES to 5.1.2
+* Upgrade ES to 5.1.2 (or later)
 * Start ES cluster
-* Wait for cluster to go GREEN, this will take LONGER then usual as ES upgrades things from 2.x to 5.x format.
-* Start viewers and captures.
+* Wait for cluster to go GREEN, this will take LONGER then usual as ES upgrades things from 2.x to 5.x format
+* Start viewers and captures
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
 '''ES 2.x is only supported by Moloch 0.12.3 and later.'''
