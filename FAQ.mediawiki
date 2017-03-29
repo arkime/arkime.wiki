@@ -545,3 +545,4 @@ First, look at <code>viewer.log</code> on both the viewer machine and the remote
 ## Edit <code>/etc/resolv.conf</code> and add <code>search foo.example.com</code>, where <code>foo.example.com</code> is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
 # The remote machine is using a self signed cert.  To fix this, either turn off https or see the certificate answer above.
 # The remote machine can't open the pcap.  Make sure the <code>dropUser</code> user can read the pcap files.  Check the directories in the path too.
+# When trouble shooting this issue we recommend you disable https everywhere
