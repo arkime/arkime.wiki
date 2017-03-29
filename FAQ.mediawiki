@@ -539,7 +539,7 @@ node addUser -c <configfilepath> <user id> <user friendly name> <password> [--ad
 == Error: Couldn't connect to remote viewer, only displaying SPI data ==
 
 First, look at <code>viewer.log</code> on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
-# Using the same config.ini on all nodes will make things easier to debug and is sometimes requires.  You can have different sections for each node name [nodename]
+# Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
 # The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix this, do ONE of the following:
 ## Make it so the remote machines returns a FQDN (<code>hostname "fullname"</code> as root and edit <code>/etc/sysconfig/network</code>)
 ## Set a <code>viewHost</code> in each node section of the <code>config.ini</code>.  If you don't have a node section for each host, you'll need to create one.
