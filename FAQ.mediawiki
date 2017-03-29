@@ -539,10 +539,12 @@ node addUser -c <configfilepath> <user id> <user friendly name> <password> [--ad
 == Error: Couldn't connect to remote viewer, only displaying SPI data ==
 
 First, look at <code>viewer.log</code> on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
+# Using the same config.ini on all nodes will make things easier to debug and is sometimes requires.  You can have different sections for each node name [nodename]
 # The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix this, do ONE of the following:
 ## Make it so the remote machines returns a FQDN (<code>hostname "fullname"</code> as root and edit <code>/etc/sysconfig/network</code>)
 ## Set a <code>viewHost</code> in each node section of the <code>config.ini</code>.  If you don't have a node section for each host, you'll need to create one.
 ## Edit <code>/etc/resolv.conf</code> and add <code>search foo.example.com</code>, where <code>foo.example.com</code> is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
 # The remote machine is using a self signed cert.  To fix this, either turn off https or see the certificate answer above.
 # The remote machine can't open the pcap.  Make sure the <code>dropUser</code> user can read the pcap files.  Check the directories in the path too.
-# When trouble shooting this issue we recommend you disable https everywhere
+# Make sure all viewers are either using https or not using https, if only some are using https then you need to set viewUrl for each node.
+## When trouble shooting this issue, it is sometimes easier to disable https everywhere
