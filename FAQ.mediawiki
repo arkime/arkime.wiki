@@ -221,6 +221,7 @@ The goal of Moloch is to use commodity hardware.  If you start thinking about us
 We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give to larger Moloch deployments is to use a NPB.
 
 Main Advantages:
+* Easy horizontal scaling of moloch
 * Load balancing of traffic
 * Consistent hashing, which is important in HA or async routing deployments.  You don't want different directions of a single flow hitting different moloch capture processes.
 * Filtering of traffic before they hit the moloch boxes
@@ -232,8 +233,10 @@ Features to look for
 * MPLS/VLAN/VPN stripped (optional - some tools don't like all the headers)
 * Tool link detection and fail over
 * Automation capability (can you use ansible/apis or are you stuck using a web ui)
+* Enough ports to support future tap and tool growth
+* If the features desired require an extra (expensive?) component and/or license
 
-Just like with Moloch and commodity hardware you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use. 
+Just like with Moloch with commodity hardware, you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use. 
 
 Sample vendors
 * Arista - https://www.arista.com/en/solutions/tap-aggregation
