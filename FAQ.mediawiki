@@ -217,6 +217,29 @@ We are big fans of using Network Packet Brokers ($10k - $50k).  They allow multi
 
 The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, think about if it would just be cheaper to buy one more box.  This usually gains more retention, and can bring the cost of each box down.
 
+== What kind of Network Packet Broker should we buy? ==
+We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give to larger Moloch deployments is to use a NPB.
+
+Main Advantages:
+* Load balancing of traffic
+* Consistent hashing, which is important in HA or async routing deployments.  You don't want different directions of a single flow hitting different moloch capture processes.
+* Filtering of traffic before they hit the moloch boxes
+* Easier to add more moloch capacity or other security tools
+
+Features to look for
+* Load balancing
+* Consistent symmetric hashing (this means each direction of the flow goes out the same tool port)
+* MPLS/VLAN/VPN stripped (optional - some tools don't like all the headers)
+* Tool link detection and fail over
+* Automation capability (can you use ansible/apis or are you stuck using a web ui)
+
+Just like with Moloch and commodity hardware you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use. 
+
+Sample vendors
+* Arista - https://www.arista.com/en/solutions/tap-aggregation
+* Ixia - https://www.ixiacom.com/products/network-packet-brokers
+* Gigamon - https://www.gigamon.com/
+
 
 == What kind of packet capture speeds can moloch-capture handle? ==
 Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  See [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.
