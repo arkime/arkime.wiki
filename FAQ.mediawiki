@@ -140,6 +140,7 @@ We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get
 
 First outage: Upgrade to Moloch DB Version 34 while using ES 2.4 (Use <code>db.pl ESHOST:9200 info</code> or mouse over the (I) in Moloch to see db version)
 * Upgrade to ES 2.4.x
+* Check for GREEN ES cluster <code>curl http://localhost:9200/_cat/health</code>
 * Install Moloch 0.18.1 (or 0.18.2)
 * Shut down all capture nodes
 * Run "./db.pl http://ESHOST:9200 upgrade"
@@ -148,7 +149,7 @@ First outage: Upgrade to Moloch DB Version 34 while using ES 2.4 (Use <code>db.p
 
 Second outage: Upgrade to ES 5 
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
-* Upgrade ES to 5.1.2 (or later)
+* Upgrade ES to 5.1.2 (or later, except 5.3.0)
 * Start ES cluster
 * Wait for cluster to go GREEN, this will take LONGER then usual as ES upgrades things from 2.x to 5.x format.  <code>curl http://localhost:9200/_cat/health</code>
 * Start viewers and captures
