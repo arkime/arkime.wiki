@@ -132,7 +132,7 @@ We recommend the second solution since it allows current traffic to be written t
 ES 5.0.x, 5.1.0, 5.1.1, and 5.3.0 are NOT supported.  We currently use 5.2.2.
 
 WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.  
-Other indices created with ES 1.x are fine and the currently upgrade process will support.
+Other indices created with ES 1.x are fine and the current upgrade process will support.
 
 We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
 
@@ -148,6 +148,7 @@ First outage: Upgrade to Moloch DB Version 34 while using ES 2.4 (Use <code>db.p
 * You can remain on ES 2.4.x until you want to try ES 5
 
 Second outage: Upgrade to ES 5 
+* You MUST be on Moloch DB version 34 before using ES 5
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.1.2 (or later, except 5.3.0)
 * Start ES cluster
