@@ -565,7 +565,26 @@ node addUser -c <configfilepath> <user id> <user friendly name> <password> [--ad
 ```
 
 == Error: Couldn't connect to remote viewer, only displaying SPI data ==
+Viewers have the ability to proxy traffic for each other.  The ability relies on moloch node names that are mapped to hostnames.  Common problems are when systems don't use FQDNs or certs don't match.
 
+===How do viewers find each other===
+First the SPI records are created on the moloch-capture side.
+# Each moloch-capture gets a nodename, either by the <code>-n</code> command line option or everything in front of the first period of the hostname
+# Each moloch-capture writes a stats record every few seconds that has the mapping from the nodename to the FDQN
+# Each SPI record has a nodename in it.
+
+When pcap is retrieved from the viewer it looks up the nodename associated with the record.
+# Each moloch-viewer process gets a nodename, either by the <code>-n</code> command line option or evertying in front of the first period of the hostname.
+# If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common cause with one capture process per capture node.
+# If the stats[nodename].hostname is the same as the moloch-viewer's hostname (exact match) then it can be processed locally, STOP HERE.  Remember this is written by capture above.  This is the common case with multiple capture processes per capture node.
+# If we make it here, the pcap data isn't local and it must be proxied
+# If there is a viewUrl set in the [nodename] section use that
+# If there is a viewUrl set in the [default] section use that
+# Use stats[nodename].hostname:[nodename section - viewPort setting]
+# Use stats[nodename].hostname:[default section - viewPort setting]
+# Use stats[nodename].hostname:8005
+
+===Possible fixes===
 First, look at <code>viewer.log</code> on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
 # Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
 # The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix this, do ONE of the following:
@@ -577,3 +596,7 @@ First, look at <code>viewer.log</code> on both the viewer machine and the remote
 # The remote machine can't open the pcap.  Make sure the <code>dropUser</code> user can read the pcap files.  Check the directories in the path too.
 # Make sure all viewers are either using https or not using https, if only some are using https then you need to set viewUrl for each node.
 ## When trouble shooting this issue, it is sometimes easier to disable https everywhere
+# If you want to change the hostname of a capture node
+## Change your mind :)
+## Reuse the same node name as previously with a <code>-n</code> option
+## Use the viewUrl for that old nodename that points to the new host.
