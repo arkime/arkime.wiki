@@ -208,8 +208,8 @@ When selecting Moloch capture boxes, standard "Big Data" boxes might be the best
 * CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (example HPE Apollo 4200)
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
-* CAPTURE DISKS: 20+ x 4TB or larger SATA drives.  Don't waste money on enterprise/SAS/15k drives. We like RAID 5 with 1 hot spare OR RAID 6 (with better cards)
-* RAID: A hardware RAID card with at least 1G cache.
+* CAPTURE DISKS: 20+ x 4TB or larger SATA drives.  Don't waste money on enterprise/SAS/15k drives.
+* RAID: A hardware RAID card with at least 1G cache (2G is better).  We like RAID 5 with 1 hot spare or RAID 6 (with better cards) 
 * NIC: We like newer Intel base NICs, but most should work fine (might want to get one compatible with PFRING).
 * CPU: At least 2 x 6 cores.  The higher the average Gbps, the more speed/cores required.
 
