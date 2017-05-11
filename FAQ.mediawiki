@@ -61,7 +61,7 @@ Some important things to remember when designing your cluster:
 * SPI data is usually kept longer then PCAP data.  For example, you may store pcap for a week but SPI data for a month.
 * Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note: the more days store the memory ratio can actually decrease, to 2% or 1%.
 * Assign half the memory to elasticsearch (but no more then 30G per node) and half the memory to disk cache.
-* Use version 2.4 of elasticsearch.
+* Use version 2.4 of elasticsearch or later.
 
 
 A rough guideline for NODES is <code>1/4 * Average_Total_Gigabit_Sec * Number_of_Days_of_History</code>.  If you have large machines, then you can run multiple nodes per MACHINE.  
