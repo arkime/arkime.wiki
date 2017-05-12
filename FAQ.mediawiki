@@ -380,20 +380,10 @@ If it is easy to reproduce, sometimes it's easier to just run <code>gdb</code> a
 * Get the backtrace using <code>bt</code> command.
 * Sometimes, you need to put a break point in g_log <code>b g_log</code>
 
-== Capture log is full of libnids errors at start ==
-libnids isn't used since 0.14, upgrade to avoid the errors.
+== ERROR - pcap open failed ==
 
-When starting Capture, capture log is full of errors like
-```
-Feb  * 1:24:45 nids.c:917 moloch_nids_syslog(): NIDSIP: Invalid IP header - Length issue, was packet truncated?
-```
+Usually moloch-capture is started as root so that it can open the interfaces and then it immediately drops privileges to <code>dropUser</code> and <code>dropGroup</code>, which are by default <code>nobody:daemon</code>.  This means that all parent directories need to be either owned or at least executable by <code>nobody:daemon</code> and that the pcapDir itself must be writeable.
 
-Many ethernet cards have advanced features for offloading operations.  Moloch doesn't like this, plus it can hide what packets are actually on the network.  The most common problems are the <code>rx-checksumming</code> and the <code>generic-segmentation-offload</code>.  You can disable both with <code>ethtool</code>.
-```
-ethtool -K eth0 rx off tx off gs off tso off gso off
-```
-
-After that, the errors should be gone.  If not, you can use <code>ethtool -k eth0</code> to find other features of the network card and turn those off also.
 
 == Life of a packet ==
 Moloch capture supports many options for controlling which packets are captured, processed, and saved to disk.
