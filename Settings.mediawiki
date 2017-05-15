@@ -287,7 +287,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
 | snapLen
 | 16384
-| The maximum size of a packet Moloch will read off the interface.  This can be changed to fix the "Moloch requires full packet captures" error.  It is recommend that instead of changing this value that all the card "offline" features are turned off so that moloch gets a picture of whats on the network instead of what the capture card has reassembled.  For VMs, those features must be turned off on the physical interface and not the virtual interface.  This setting can be used when changing the settings isn't possible or desired.
+| (Since 0.18.2) The maximum size of a packet Moloch will read off the interface.  This can be changed to fix the "Moloch requires full packet captures" error.  It is recommend that instead of changing this value that all the card "offline" features are turned off so that moloch gets a picture of whats on the network instead of what the capture card has reassembled.  For VMs, those features must be turned off on the physical interface and not the virtual interface.  This setting can be used when changing the settings isn't possible or desired.
 |-
 |usersElasticsearch
 |EMPTY
