@@ -670,7 +670,7 @@ Note: This will protect pcap from a disk being stolen OR if a non Moloch-aware t
 
 =High Performance Settings=
 
-Sample config items for max performance with 0.16.1 or higher.  Most of the defaults are fine.
+Sample config items for max performance with 0.16.1 or higher.  Most of the defaults are fine.  Reading https://github.com/pevma/SEPTun may be helpful.
 
 <pre>
 # MOST IMPORTANT, use basic magicMode, libfile kills performance
