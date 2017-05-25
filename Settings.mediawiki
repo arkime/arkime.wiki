@@ -296,6 +296,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |usersPrefix
 |[PREFIX] if set otherwise EMPTY
 |Like prefix but only for the users table.
+|-
+|valueAutoComplete
+|![multiES] otherwise true
+|Autocomplete field values in the search expression.
 |}
 
 ===Reader tpacketv3 Settings===
