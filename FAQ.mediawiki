@@ -421,6 +421,9 @@ The viewer process will always leave at least 10 PCAP files on the disk, so make
 == dontSaveBPFs doesn't work ==
 Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple <code>dontSaveBPFs=tcp port 443:10</code> use something like <code>dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10</code>.  Basically <code>FILTER or (vlan and FILTER)</code>.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
 
+== Zero byte pcap files ==
+Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with <code>pcapWriteSize</code>, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set <code>packetThreads</code> to 1 on low bandwidth networks.
+
 ==Can I virtualize Moloch with KVM using OpenVswitch?==
 In small environments with low amounts of traffic this is possible.  With Openvswitch you can create mirror port from a physical or virtual adapter and send the data to another virtual NIC as the listening interface.  In KVM, one issue is that it isn't possible to increase the buffer size past 256 on the adapter using the Virtio network adapter (mentioned in another part of the FAQ).  Without Moloch capture will continuously crash.  To solve this in KVM, use the E1000 adapter, and configure the buffer size accordingly.  Set up the SPAN port on Openvswitch to send traffic to it: https://www.rivy.org/2013/03/configure-a-mirror-port-on-open-vswitch/.
 
