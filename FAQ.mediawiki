@@ -64,7 +64,7 @@ Some important things to remember when designing your cluster:
 * Use version 2.4 of elasticsearch or later.
 
 
-A rough guideline for NODES is <code>1/4 * Average_Total_Gigabit_Sec * Number_of_Days_of_History</code>.  If you have large machines, then you can run multiple nodes per MACHINE.  
+If you have large machines, they you can run multiple nodes per MACHINE.  We have some [[estimators|https://molo.ch/#estimators]] that may help.
 
 The good news is that it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems, you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest <code>sessions-*</code> index.
 
