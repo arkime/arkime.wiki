@@ -45,11 +45,11 @@ Retrieve the connections data in csv format
 
 Same as /connections.json
 
-## /files.json 
+## /file/list
 
 Return a list of files that moloch knows about.
 
-        GET /files.json
+        GET /file/list
 
 ### Parameters
 
