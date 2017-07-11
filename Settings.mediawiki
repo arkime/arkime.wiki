@@ -367,7 +367,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | s3Region
 | us-east-1
 | S3 Region to send data to
-|}
+|
 |-
 | s3Bucket
 | none
