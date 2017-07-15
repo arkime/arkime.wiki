@@ -499,7 +499,7 @@ viewUrl=http://node2.fqdn
 ```
 
 == How do I proxy Moloch using Apache ==
-Apache, and other web servers, can be used to provide authentication or other services for Moloch when setup as a reverse proxy. While operators will use the proxy to reach the moloch viewer, the viewer processes still need direct access to each other.  When the reverse proxy is used for authentication it must be inline, and authentication in moloch will be turned off, moloch will just use a username that reverse proxy passes to moloch for settings and authorization.
+Apache, and other web servers, can be used to provide authentication or other services for Moloch when setup as a reverse proxy.  When a reverse proxy is used for authentication it must be inline, and authentication in moloch will be turned off, instead moloch will just use a username that the reverse proxy passes to moloch as a http header for settings and authorization.  See the [[architecture | https://github.com/aol/moloch/wiki/Architecture]] page for diagrams.  While operators will use the proxy to reach the moloch viewer, the viewer processes still need direct access to each other.
 
 * Install apache, turn on the auth method of your choice, and make sure mod_ssl is loaded
 * Set up a SSL proxy:
