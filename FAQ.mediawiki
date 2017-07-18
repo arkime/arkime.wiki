@@ -253,6 +253,17 @@ This is the MAX disk performance.  If you don't want to drop any packets, you sh
 
 Prior to version 0.14 the recommended assumption was 1.5Gbps.
 
+== Moloch requires full packet captures error ==
+When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs are doing and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.  
+
+The sample config files turn off many common features by there are still some common problems
+# If using a VM for moloch, you actually need to turn off the features on the host interface
+# If using a fancy card there may be other features that need to be turned off.  You can find them usually with <code>ethtool -k INTERFACE | grep on</code>  -- Anything that is still on, turn off and see if that fixes the problem
+
+There are two work arounds
+# If you are reading from a file you can set <code>readTruncatedPackets=true</code> in the config file, this is the only solution for saved .pcap files
+# Otherwise you can increase the max packet length with <code>snapLen=65536</code> in the config file, this is not recommended
+
 == Why am I dropping packets? ==
 === Network Card Config ===
 Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway, since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
