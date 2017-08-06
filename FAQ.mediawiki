@@ -430,11 +430,12 @@ Note, <code>freeSpaceG</code> can also be a percentage, newer versions of moloch
 The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
 
 If still having pcap delete issues
-# Try restarting viewer
+# Make sure <code>freeSpaceG</code> is set correctly for the environent
 # Make sure there is free space where viewer is writing its logs
 # Make sure viewer can reach elasticsearch
-# Make sure that <code>dropUser</code> <code>dropGroup</code> can actually delete files in the pcap directory and has read/execute permissions in all parent directories
+# Make sure that <code>dropUser</code> or <code>dropGroup</code> can actually delete files in the pcap directory and has read/execute permissions in all parent directories
 # Make sure the pcap directory is on a filesystem with at least <code>maxFileSizeG * 10</code> space available
+# Try restarting viewer
 
 == dontSaveBPFs doesn't work ==
 Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple <code>dontSaveBPFs=tcp port 443:10</code> use something like <code>dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10</code>.  Basically <code>FILTER or (vlan and FILTER)</code>.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
