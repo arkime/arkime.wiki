@@ -425,11 +425,16 @@ Moloch capture supports many options for controlling which packets are captured,
 
 == PCAP Deletion ==
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
-The viewer process checks every minute to see how much space is available, and if it is below <code>freeSpaceG</code>, then it will start deleting the oldest file.
+The viewer process checks on startup and then every minute to see how much space is available, and if it is below <code>freeSpaceG</code>, then it will start deleting the oldest file.
 Note, <code>freeSpaceG</code> can also be a percentage, newer versions of moloch use <code>freeSpaceG=5%</code> for the default.
 The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
 
-'''WARNING''' - Moloch versions before and including 0.11.2 would always keep 20 files, version 0.11.3 and 0.11.4 would always keep 100 files, and version 0.11.5 and later always keeps 10 files.  So for example with 0.11.3 a minimum of <code>maxFileSizeG * 100</code> storage would be required, or by default 1200G.  Bad developer!
+If still having pcap delete issues
+# Try restarting viewer
+# Make sure there is free space where viewer is writing its logs
+# Make sure viewer can reach elasticsearch
+# Make sure that <code>dropUser</code> <code>dropGroup</code> can actually delete files in the pcap directory and has read/execute permissions in all parent directories
+# Make sure the pcap directory is on a filesystem with at least <code>maxFileSizeG * 10</code> space available
 
 == dontSaveBPFs doesn't work ==
 Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple <code>dontSaveBPFs=tcp port 443:10</code> use something like <code>dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10</code>.  Basically <code>FILTER or (vlan and FILTER)</code>.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
