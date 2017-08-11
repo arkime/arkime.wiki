@@ -161,6 +161,10 @@ Order of config variables:
 <br>
 Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
+|rulesFiles
+|EMPTY
+|(Since 0.19) A semicolon separated list of files that contain rules.  These rules match against fields set and can set other fields or meta data about the sessions.  See [[RulesFormat]] for the format of the files.
+|-
 |smtpIpHeaders
 |EMPTY
 |'''Semicolon''' separated list of SMTP Headers that have ips, need to have the terminating colon ':'
