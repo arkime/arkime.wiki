@@ -1,18 +1,62 @@
-Rules files are new to 0.19 and are still an experimental feature.  They allow you to specify actions to perform when criteria is met with certain fields.  The files are in yaml format and are specified in the config.ini using `rulesFiles=` setting.  
+Rules files are new to 0.19 and are still an experimental feature.  They allow you to specify actions to perform when criteria is met with certain fields.  The files are in yaml format and are specified in the config.ini using `rulesFiles=` setting.  There can be multiple files using a semicolon separated listed.  Each file can have multiple rules.
 
-There can be multiple rules per file.  Each rule must have a
+Each rule must have a
 * name - friendly name
 * when - when is the rule checked
-* fields - what fields to check
-* ops - 
+* ops - A set of operations to perform
 
-    ---
-    version: 1
-    rules:
-    - name: "Drop tls"
-      when: "fieldSet"
-      fields:
-        protocols:
+A rule then must also have one of the following
+* fields - what fields to check
+* bpf - A bpf expression
+
+Sample rule that will drop all tls packets after the first 10
+```
+---
+version: 1
+rules:
+  - name: "Drop tls"
+    when: "fieldSet"
+    fields:
+      protocols:
+      - tls
+     ops:
+       _maxPacketsToSave: 10
+```
+## When
+
+Possible values for the when field, only available when using a field check:
+* sessionSetup     - Check just during the first few packets of a session
+* afterClassify    - Check after the session has run thru the classifiers
+* fieldSet         - Check when ever a field has been set
+* beforeMiddleSave - Check before doing a mid save
+* beforeFinalSave  - Check before doing a final save
+* beforeBothSave   - Check before either a mid or final save
+
+Possible values for the when field, only available when using a bpf check:
+* everyPacket      - Check after every packet
+
+## Fields
+A map of field expressions and values for each field, one value from each field expression must be set.  Currently not all field expressions are supported, but will be added over time.
+
+The following example would require that the protocols field is set to tls and that host.http was set to one of the 3 values.  If those two fields are set, then it will add tlsrulestest to the protocols field.
+```
+  - name: "Don't save fields example2"
+    when: "fieldSet"
+    fields:
+      protocols:
         - tls
-       ops:
-         _maxPacketsToSave: 10</code>
+      host.http:
+        - www.aol.com
+        - mail.google.com
+        - foo.bar.com
+    ops:
+      "protocols": "tlsrulestest"
+```
+
+## Ops
+The operations are a map of the fields to set in the session.  There are some special field names that set meta data about the session.
+
+Special field names
+* _dontSaveSPI=1                - Don't save SPI data for session
+* _maxPacketsToSave=X           - Don't save more then X packets
+* _minPacketsBeforeSavingSPI=X  - Don't save SPI data unless X many packets have been sent/received
