@@ -257,7 +257,7 @@ Prior to version 0.14 the recommended assumption was 1.5Gbps.
 When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.  
 
 The sample config files turn off many common features but there are still some common problems
-# If using a VM for moloch, you actually need to turn off the features on the host interface
+# If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
 # If using a fancy card there may be other features that need to be turned off.  
 ## You can find them usually with <code>ethtool -k INTERFACE | grep on</code>  -- Anything that is still on, turn off and see if that fixes the problem
 ## For example <code>ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off</code>
