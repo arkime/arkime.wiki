@@ -241,6 +241,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | 5
 | Number of seconds before we force a flush to Elasticsearch
 |-
+|includes
+|
+|Semicolon ';' separated list of files to load for config values.  Files are loaded in order and can replace values set in this file or previous files.  Setting includes is only supported in the top level config file.
+|-
 |maxESConns
 | 20 
 | Max number of connections to Elasticsearch from capture process
