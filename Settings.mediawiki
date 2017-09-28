@@ -102,9 +102,13 @@ Order of config variables:
 |1
 |Number of threads to use to process packets.  Basically how much CPU to dedicate, increase this if you get errors about dropping packets.
 |-
+|serverSecret
+|Value of password secret
+|The server-to-server shared key.  It must be set in the [default] section of the config file, and all viewers in the moloch cluster must have the same value.  It can be, and should be changed periodically.  Since 0.18.3.
+|-
 |passwordSecret
 |EMPTY
-| Server-to-server and password hash secret - Must be in default section. Since elasticsearch is wide open by default, we encrypt the stored password hashes with this so a malicous person can't insert a working new account.  It is also used for secure server-to-server communication. Don't set for no user authentication.  Changing the value will make all previously stored passwords no longer work.
+| Server-to-server and password hash secret - Must be in [default] section of the config file, and all viewers in the moloch cluster must have the same value. Since elasticsearch is wide open by default, we encrypt the stored password hashes with this so a malicious person can't insert a working new account.  It is also used for secure server-to-server communication if serverSecret is not set, if using 0.18.3 or later please set serverSecret also to a different value. Don't set if you do not want user authentication.  Changing the value will make all previously stored passwords no longer work.
 |-
 |parseCookieValue
 |false
