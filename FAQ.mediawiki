@@ -131,7 +131,7 @@ We recommend the second solution since it allows current traffic to be written t
 
 ES 5.0.x, 5.1.x and 5.3.0 are NOT supported.  We currently use 5.4.0.
 
-WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.  
+WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.
 Other indices created with ES 1.x are fine and the current upgrade process will support.
 
 We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
@@ -147,7 +147,7 @@ First outage: Upgrade to Moloch DB Version 34 while using ES 2.4 (Use <code>db.p
 * Start up captures and make sure everything works
 * You can remain on ES 2.4.x until you want to try ES 5
 
-Second outage: Upgrade to ES 5 
+Second outage: Upgrade to ES 5
 * You MUST be on Moloch DB version 34 before using ES 5
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.2.x (or later, except 5.3.0)
@@ -209,7 +209,7 @@ When selecting Moloch capture boxes, standard "Big Data" boxes might be the best
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
 * CAPTURE DISKS: 20+ x 4TB or larger SATA drives.  Don't waste money on enterprise/SAS/15k drives.
-* RAID: A hardware RAID card with at least 1G cache (2G is better).  We like RAID 5 with 1 hot spare or RAID 6 (with better cards) 
+* RAID: A hardware RAID card with at least 1G cache (2G is better).  We like RAID 5 with 1 hot spare or RAID 6 (with better cards)
 * NIC: We like newer Intel base NICs, but most should work fine (might want to get one compatible with PFRING).
 * CPU: At least 2 x 6 cores.  The higher the average Gbps, the more speed/cores required.
 
@@ -236,7 +236,7 @@ Features to look for
 * Enough ports to support future tap and tool growth
 * If the features desired require an extra (expensive?) component and/or license
 
-Just like with Moloch with commodity hardware, you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use. 
+Just like with Moloch with commodity hardware, you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use.
 
 Sample vendors
 * Arista - https://www.arista.com/en/solutions/tap-aggregation
@@ -254,11 +254,11 @@ This is the MAX disk performance.  If you don't want to drop any packets, you sh
 Prior to version 0.14 the recommended assumption was 1.5Gbps.
 
 == Moloch requires full packet captures error ==
-When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.  
+When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.
 
 The sample config files turn off many common features but there are still some common problems
 # If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
-# If using a fancy card there may be other features that need to be turned off.  
+# If using a fancy card there may be other features that need to be turned off.
 ## You can find them usually with <code>ethtool -k INTERFACE | grep on</code>  -- Anything that is still on, turn off and see if that fixes the problem
 ## For example <code>ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off</code>
 
@@ -411,17 +411,19 @@ Moloch capture supports many options for controlling which packets are captured,
 
 * A packet queue will start processing a packet and update all the stats and basic information for the session the packet is associated with
 
+* Since 0.19 it will execute sessionSetup rules for first packets in a session.
+
 * If this is the first packet of the session the packet queue will then check all the <code>dontSaveBPFs</code>, and if one matches it will save off the max number of packets to save for the session.
 
 * If this is the first packet of the session AND no dontSaveBPFs matched, the packet queue will then check all the <code>minPacketsSaveBPFs</code> and save off a min number of packets that must be received.
 
 * Finally moloch goes to save the packet, if it has already saved the max number of packets for the session OR if there was another method (plugin) that said stop saving packets for the session the packet won't be saved.
 
-* If the number of packets for the session is greater then <code>maxPackets</code> the session will be saved.
+* If the number of packets for the session is greater then <code>maxPackets</code> the session will be saved.  Since 0.19 the beforeMiddleSave and beforeBothSave rules will be executed.
 
-* The packet queue sends the packet off to the various classifiers and parsers to gather more meta data.
+* The packet queue sends the packet off to the various classifiers and parsers to gather more meta data. Since 0.19 the after afterClassify rules will be executed, and if any fields are set during this processing the fieldSet rules will be executed.
 
-* At some point in the future the session will hit one of the timeouts and the session will be saved if there have been enough packets saved to meet the min number of packets received setting per session.  (Defaults to 0)
+* At some point in the future the session will hit one of the timeouts and the session will be saved if there have been enough packets saved to meet the min number of packets received setting per session.  (Defaults to 0)  Since 0.19 the beforeFinalSave and beforeBothSave rules will be executed.
 
 == PCAP Deletion ==
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
