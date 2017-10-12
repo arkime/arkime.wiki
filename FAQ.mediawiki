@@ -129,7 +129,7 @@ We recommend the second solution since it allows current traffic to be written t
 == How do I upgrade to ES 5.x ==
 '''ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADED clusters.'''
 
-ES 5.0.x, 5.1.x and 5.3.0 are NOT supported.  We currently use 5.4.0.
+ES 5.0.x, 5.1.x and 5.3.0 are NOT supported.  We currently use 5.6.2.
 
 WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.
 Other indices created with ES 1.x are fine and the current upgrade process will support.
@@ -138,13 +138,13 @@ We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get
 
 '''Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.'''
 
-First outage: Upgrade to Moloch DB Version 34 while using ES 2.4 (Use <code>db.pl ESHOST:9200 info</code> or mouse over the (I) in Moloch to see db version)
+First outage: Upgrade to Moloch DB Version 34 (or later) while using ES 2.4 (Use <code>db.pl ESHOST:9200 info</code> or mouse over the (I) in Moloch to see db version)
 * Upgrade to ES 2.4.x
 * Check for GREEN ES cluster <code>curl http://localhost:9200/_cat/health</code>
 * Install Moloch 0.18.1 or later
 * Shut down all capture nodes
 * Run "./db.pl http://ESHOST:9200 upgrade"
-* Start up captures and make sure everything works
+* '''Start up captures and make sure everything works'''
 * You can remain on ES 2.4.x until you want to try ES 5
 
 Second outage: Upgrade to ES 5
