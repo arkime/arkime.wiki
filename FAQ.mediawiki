@@ -127,9 +127,9 @@ We recommend the second solution since it allows current traffic to be written t
     /data/moloch/bin/run_es.sh
 
 == How do I upgrade to ES 5.x ==
-'''ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADED clusters.'''
+'''ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.'''
 
-ES 5.0.x, 5.1.x and 5.3.0 are NOT supported.  We currently use 5.6.2.
+ES 5.0.x, 5.1.x and 5.3.0 are NOT supported because of ES bugs/issues.  We currently use 5.6.2.
 
 WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade yet, it is coming.
 Other indices created with ES 1.x are fine and the current upgrade process will support.
@@ -148,7 +148,7 @@ First outage: Upgrade to Moloch DB Version 34 (or later) while using ES 2.4 (Use
 * You can remain on ES 2.4.x until you want to try ES 5
 
 Second outage: Upgrade to ES 5
-* You MUST be on Moloch DB version 34 before using ES 5
+* You MUST be on ES 2.4.x and Moloch DB version 34 (or later) before using ES 5 (see above) 
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.2.x (or later, except 5.3.0)
 * Start ES cluster
