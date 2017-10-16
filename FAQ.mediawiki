@@ -491,7 +491,14 @@ Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or 
 * Set <code>caTrustFile=FILEPATH</code> in the default section and restart all the viewers.
 
 == What browsers are supported? ==
-Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.  Firefox on Windows is used heavily by the analysts.  Currently, no testing or development is done with IE or Opera.
+Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.
+
+* Chrome 53+  (All development is done with Chrome Stable)
+* Firefox 49+
+* Opera 40+
+* Safari 10+
+* Edge 14+
+* IE is not supported
 
 == Viewer doesn't run after upgrading Node.js ==
 The packages that viewer depends on must be reinstalled after upgrading Node.js on a machine.
