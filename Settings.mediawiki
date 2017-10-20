@@ -319,6 +319,9 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |}
 
 ===Reader tpacketv3 Settings===
+Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels.
+
+
 {|
 |'''Setting'''
 |'''Default'''
@@ -349,6 +352,12 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |}
 
 ===Reader pfring Settings===
+* We suggest you try tpacketv3 first if available on the host
+* install the pfring package on all hosts that will run moloch-capture from http://packages.ntop.org/
+* load the pfring plugin by changing configuration file so it has reader-pfring.so as a rootPlugins <code>rootPlugins=reader-pfring.so</code>
+* Configure moloch-capture to use pfring as the reader method with <code>pcapReadMethod=pfring</code> in your configuration file
+* optionally change <code>interface</code> to any special pfring interface value
+
 {|
 |'''Setting'''
 |'''Default'''
@@ -360,6 +369,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |}
 
 ===Reader snf Settings===
+* install the snf package on all hosts that will run moloch-capture
+* load the snf plugin by changing configuration file so it has reader-snf.so as a rootPlugins <code>rootPlugins=reader-snf.so</code>
+* Configure moloch-capture to use snf as the reader method with <code>pcapReadMethod=snf</code> in your configuration file
+* optionally change <code>interface</code> to any special snf interface value
 {|
 |'''Setting'''
 |'''Default'''
