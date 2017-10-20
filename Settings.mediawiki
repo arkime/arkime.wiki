@@ -319,8 +319,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |}
 
 ===Reader tpacketv3 Settings===
-Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels.
-
+Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels.  Configure moloch-capture to use tpacketv3 as the reader method with <code>pcapReadMethod=tpacketv3</code> in your configuration file.
 
 {|
 |'''Setting'''
