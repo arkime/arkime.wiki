@@ -42,6 +42,19 @@ apt-get install gcc-4.8
 
 We have RPMs/DEBs available at http://molo.ch/#downloads
 
+== Moloch is not working ==
+
+Here is the common check list.
+
+Check that
+# Elasticsearch is running and green, <code>curl http://localhost:9200/_cat/health</code>
+# That the db has been initialized with <code>/data/moloch/db/db.pl http://localhost:9200 info</code>
+# can reach viewer by visiting <code>http://viewerhostname:8005</code> from your browser
+# No errors in /data/moloch/logs/viewer.log
+## Check that viewer is running with pgrep -lf viewer
+# No errors in /data/moloch/logs/capture.log
+## Check that capture is running with pgrep -lf capture
+# that the stats page shows the capture nodes you are expecting, <code>http://viewerhostname:8005/stats</code> from your browser
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
