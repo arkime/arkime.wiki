@@ -226,19 +226,19 @@ When selecting Moloch capture boxes, standard "Big Data" boxes might be the best
 * NIC: We like newer Intel base NICs, but most should work fine (might want to get one compatible with PFRING).
 * CPU: At least 2 x 6 cores.  The higher the average Gbps, the more speed/cores required.
 
-We are big fans of using Network Packet Brokers ($10k - $50k).  They allow multiple taps/mirrors to be aggregated and load balanced across multiple moloch-capture machines.  Read more below.
+We are big fans of using Network Packet Brokers ($6k+).  They allow multiple taps/mirrors to be aggregated and load balanced across multiple moloch-capture machines.  Read more below.
 
 The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, think about if it would just be cheaper to buy one more box.  This usually gains more retention, and can bring the cost of each box down.
 
 == What kind of Network Packet Broker should we buy? ==
-We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give to medium or large Moloch deployments is to use a NPB.
+We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give to medium or large Moloch deployments, it is to use a NPB.
 
 Main Advantages:
 * Easy horizontal scaling of moloch
 * Load balancing of traffic
-* Consistent hashing, which is important in HA or async routing deployments.  You don't want different directions of a single flow hitting different moloch capture processes.
 * Filtering of traffic before they hit the moloch boxes
 * Easier to add more moloch capacity or other security tools
+* Don't have to worry as much about new links being added by network team
 
 Features to look for
 * Load balancing
