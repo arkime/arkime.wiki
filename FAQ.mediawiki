@@ -218,7 +218,7 @@ Some things to remember when selecting a machine:
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
 When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$15k each)  Look for:
-* CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (example HPE Apollo 4200)
+* CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (examples [[HPE Apollo 4200|https://www.hpe.com/us/en/product-catalog/servers/proliant-servers/pip.hpe-apollo-4200-gen9-server.8261831.html]] or [[Supermicro 6028R-E1CR24L|https://www.supermicro.com/products/system/2U/6028/SSG-6028R-E1CR24L.cfm]])
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
 * CAPTURE DISKS: 20+ x 4TB or larger SATA drives.  Don't waste money on enterprise/SAS/15k drives.
