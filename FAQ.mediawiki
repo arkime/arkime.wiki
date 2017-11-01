@@ -211,9 +211,11 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 
 = Capture =
 == What kind of capture machines should we buy? ==
+The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, research if it would just be cheaper to buy one more box.  This gains more retention and can bring the cost of each machine down.
+
 Some things to remember when selecting a machine:
-* An average of 1Gbps of network traffic requires 11TB of disk a day.  So to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
-* The total bandwidth number must include both RX and TX bandwidth.  For example, a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
+* An average of 1Gbps of network traffic requires 11TB of disk a day.  For example to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
+* The total bandwidth number must include both RX and TX bandwidth.  For example a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
 * Don't overload network links to capture.  Monitoring a 10G link with an average of 4 Gbps for both RX and TX should use two 10G moloch-capture links, since 8G average is close to the 10G max.  For example a burst/peak of 5 Gbps will overload a single 10G link and packets will drop.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
@@ -228,10 +230,8 @@ When selecting Moloch capture boxes, standard "Big Data" boxes might be the best
 
 We are big fans of using Network Packet Brokers ($6k+).  They allow multiple taps/mirrors to be aggregated and load balanced across multiple moloch-capture machines.  Read more below.
 
-The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, think about if it would just be cheaper to buy one more box.  This usually gains more retention, and can bring the cost of each box down.
-
 == What kind of Network Packet Broker should we buy? ==
-We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give to medium or large Moloch deployments, it is to use a NPB.
+We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give medium or large Moloch deployments -- use a NPB.
 
 Main Advantages:
 * Easy horizontal scaling of moloch
