@@ -214,10 +214,10 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 Some things to remember when selecting a machine:
 * An average of 1Gbps of network traffic requires 11TB of disk a day.  So to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
 * The total bandwidth number must include both RX and TX bandwidth.  For example, a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
-* Related to the above, capturing a busy link will require multiple connections to the moloch-capture machine(s), since both the TX/RX links are being monitored.  For example, a 10G link that is doing an average of 4 Gbps each direction should use two 10G moloch-capture links.  Otherwise, packets may drop during bursts since the total of 8Gbps is near the max 10Gbps already.
+* Don't overload network links to capture.  Monitoring a 10G link with an average of 4 Gbps for both RX and TX should use two 10G moloch-capture links, since 8G average is close to the 10G max.  For example a burst/peak of 5 Gbps will overload a single 10G link and packets will drop.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
-When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$15k each)  Look for:
+When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$25k each)  Look for:
 * CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (examples [[HPE Apollo 4200|https://www.hpe.com/us/en/product-catalog/servers/proliant-servers/pip.hpe-apollo-4200-gen9-server.8261831.html]] or [[Supermicro 6028R-E1CR24L|https://www.supermicro.com/products/system/2U/6028/SSG-6028R-E1CR24L.cfm]])
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
