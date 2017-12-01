@@ -164,3 +164,12 @@ Name | Type | Description
 `stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
 `strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
 `view`|`string`|The view name to apply before the expression
+
+## /addTags
+
+A POST request that can add tags to individual sessions by id or by query.  The URL query parameters can be the same as session.json to select the session to tag.  The POST body must contain a tags item which is a comma separated list of tags to add and optionally ids which is a comma separated list of document ids.
+
+## /removeTags
+
+A POST request that can remove tags from individual sessions by id or by query.  The URL query parameters can be the same as session.json to select the session to remove tags from.  The POST body must contain a tags item which is a comma separated list of tags to remove and optionally ids which is a comma separated list of document ids.
+
