@@ -76,7 +76,7 @@ If you have any special parsers, plugins or wise source you may have to change c
 ** it starts at most recent indices and works backwards
 ** use --slices <num> to increase the number of parallel workers, default 3
 * Test viewer
-* Delete old with <code>curl -XDELETE http://localhost:9200/sessions-*</code>
+* Delete old with <code>curl -XDELETE 'http://localhost:9200/sessions-*'</code>
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
