@@ -46,9 +46,9 @@ Field definition
 * lotermfield - lowercased string
 * termfield - string
 * uptermfield - uppercased string
-* lotextfield - lowercased tokenized string
-* textfield - tokenized string
-* uptextfield - uppercase tokenized string
+* lotextfield - lowercased tokenized string (No longer supported with Moloch 1.x)
+* textfield - tokenized string (No longer supported with Moloch 1.x)
+* uptextfield - uppercase tokenized string (No longer supported with Moloch 1.x)
 |-
 |count
 |false
@@ -60,7 +60,7 @@ Field definition
 |-
 |db
 |REQUIRED
-|The DB field name, must end with -term for term fields which is what you want for most strings.
+|The DB field name, prior to Moloch 1.x MUST end with -term for term fields which is what you want for most strings.  With Moloch 1.x -term shouldn't be used.
 |-
 |group
 |Before first dot in field or general
@@ -85,8 +85,8 @@ Same example as above, but now have a view for the whatever fields.
 #view:if (session.whatever)
 #view:  div.sessionDetailMeta.bold Whatever
 #view:  dl.sessionDetailMeta
-#view:    +arrayList(session.wise, 'str-term', 'Str', 'whatever.str')
-#view:    +arrayList(session.wise, 'dbint', 'Ints', 'whatever.int')
+#view:    +arrayList(session.whatever, 'str-term', 'Str', 'whatever.str')
+#view:    +arrayList(session.whatever, 'dbint', 'Ints', 'whatever.int')
 10.0.0.1;0=string;1=1;2=atag
 10.0.0.2;tags=canstillusefullname
 10.0.0.3

@@ -1,6 +1,6 @@
 =WISE - With Intelligence See Everything=
 
-WISE is a framework for integrating data feeds into Moloch.  The data feeds can be sourced from local files, remote URLs, or commercial services such as OpenDNS, Emerging Threats Pro, and others.  The data feeds can set any Moloch field or even create new Moloch fields.  Think of WISE as the next and better version of the tagger plugin.
+WISE is a framework for integrating data feeds into Moloch.  The data feeds can be sourced from local files, remote URLs, or commercial services such as OpenDNS, Emerging Threats Pro, and others.  The data feeds can set almost any Moloch field or even create new Moloch fields.  Think of WISE as the next and better version of the tagger plugin.
 
 WISE requires a plugin be installed on each moloch-capture instance, another plugin for each viewer instance and that a wiseService process be running.  The wiseService process can be shared by multiple moloch-capture servers, even if they are in different moloch clusters.  Choosing the machine that the wiseService runs on is important and the networking setup is crucial.  The moloch-capture process connects to the wiseService AND the wiseService will need to reach out to any commercial services (if configured).  All lookups are double cached, first in the wiseService so the remote service isn't queried too often and then in the moloch-capture process for load reduction.  Maximum cache times and number of items are configurable.
 
@@ -9,11 +9,8 @@ WISE was first available with Moloch 0.11.3
 ==Installation==
 === wiseService===
 The wiseService is the proxy and aggregator between moloch-capture and the various data sources.  All the moloch-capture processes need to be able to reach it.  If using external or commercial services then wiseService also needs to be able to reach those services.  So pay attention to the networks available and machine setup.
-* Pick a host on the correct networks and checkout moloch, wiseService lives in <code>moloch/capture/plugins/wiseService</code>
-* Make sure node is installed
-* run <code>npm install</code>
-* Copy the sample ini file and edit it <code>cp wiseService.ini.sample wiseService.ini</code>
-* Run wiseService <code>node wiseService.js -c wiseService.ini</code>
+* Pick a host on the correct networks and checkout moloch, wiseService lives in <code>/data/moloch/wiseService</code>
+* Initial install can be done with <code>Configure --wise</code> starting with Moloch 0.20.2
 ==== wiseService Settings====
 Most settings will be in the individual sources for wise, however there are a few global settings
 
@@ -117,7 +114,7 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |-
 |view
 |EMPTY
-|The view to show in session detail when openning up a session with unique fields.  It is in jade format and spaces matter.  See [[TaggerFormat]] for more information on views.
+|The view to show in session detail when openning up a session with unique fields.  It is in jade format and spaces matter.  See [[TaggerFormat]] for more information on views.  However because this is a ini file, everything has to be on one line.  Replace newlines with \n.
 |}
 
 ===Glob Rules===

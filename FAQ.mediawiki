@@ -56,6 +56,28 @@ Check that
 ## Check that capture is running with pgrep -lf capture
 # that the stats page shows the capture nodes you are expecting, <code>http://viewerhostname:8005/stats</code> from your browser
 
+== How do I upgrade to Moloch 1.0 alpha ==
+
+Currently 1.0 is NOT ready for production data, use for testing only
+
+Moloch 1.0 has some large changes and updates that will require all session data to be reindexed.  
+All the field names have been renamed, and analyzed fields have been removed.
+The reindexing is done in the background AFTER upgrading so there is little downtime.  
+If you have any special parsers, plugins or wise source you may have to change configurations.
+
+* First make sure you are using ES 5.6.x and Moloch 0.20.x before continuing.
+* Download the 1.0.0 Alpha from https://molo.ch/#downloads
+* Shutdown all capture, viewer and wise processes
+* Install Moloch 1.0.0
+* Run <code>db.pl http://localhost:9200 upgrade</code>
+* Start wise, then capture, then viewers
+* To reindex old moloch data, in the viewer directory run <code>node reindex2.js [any options you use with viewer.js]</code>
+** this will reindex all data from prior versions of Moloch
+** it starts at most recent indices and works backwards
+** use --slices <num> to increase the number of parallel workers, default 3
+* Test viewer
+* Delete old with <code>curl -XDELETE http://localhost:9200/sessions-*</code>
+
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
 
@@ -208,6 +230,7 @@ or run the command:
     }'
 
 If that doesn't work, you can try increasing the heap size per node, but don't go over 31G.  For more information, read [[the heap sizing guide|https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html]]
+
 
 = Capture =
 == What kind of capture machines should we buy? ==
