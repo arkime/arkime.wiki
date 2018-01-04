@@ -171,7 +171,7 @@ We recommend the second solution since it allows current traffic to be written t
 * Edit the ES start script so it has the correct version, <code>/data/moloch/bin/run_es.sh</code> (if using single hostconfig)
 * Shutdown current elasticsearch node:
     curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
-    kill <pid(s)> # since ES 2
+     kill <pid(s)> # since ES 2
 * Start the new version back up:
     /data/moloch/bin/run_es.sh
 
