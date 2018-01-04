@@ -60,23 +60,36 @@ Check that
 
 Currently 1.0 is NOT ready for production data, use for testing only
 
-Moloch 1.0 has some large changes and updates that will require all session data to be reindexed.  
-All the field names have been renamed, and analyzed fields have been removed.
+Moloch 1.0 has some large changes and updates that will require all session data to be reindexed.
 The reindexing is done in the background AFTER upgrading so there is little downtime.  
-If you have any special parsers, plugins or wise source you may have to change configurations.
 
-* First make sure you are using ES 5.6.x and Moloch 0.20.x before continuing.
+* All the field names have been renamed, and analyzed fields have been removed
+* Country codes are being changed from 3 character to 3 character
+* Tags will be migrated if added with 0.14.1 or later
+* The data for http.hasheader and email.hasheader will not migrate
+
+
+If you have any special parsers, tagger, plugins or wise source you may have to change configurations.
+* All db fields will need -term removed, capture won't start and will warn you
+
+To upgrade:
+* First make sure you are using ES 5.6.x and Moloch 0.20.2 or 0.50.x before continuing.
 * Download the 1.0.0 Alpha from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
 * Install Moloch 1.0.0
 * Run <code>db.pl http://localhost:9200 upgrade</code>
 * Start wise, then capture, then viewers
-* To reindex old moloch data, in the viewer directory run <code>node reindex2.js [any options you use with viewer.js]</code>
+* Verify that NEW data is being collected and showing up in viewer
+* To reindex old moloch data, in the viewer directory run <code>node reindex2.js --slices 5 [any options you use with viewer.js]</code>
+** reindexing can take minutes or days per session index depending on size
+*** If it is restarted it will only reindex session indices that didn't finish previously
+*** You may want to run inside screen or tmux to handle terminal disconnects
 ** this will reindex all data from prior versions of Moloch
 ** it starts at most recent indices and works backwards
 ** use --slices <num> to increase the number of parallel workers, default 3
-* Test viewer
-* Delete old with 
+* As reindex runs old data will show up in viewer
+* Once reindex has finished, we suggest you run again to verify everything has been moved
+* Delete ALL old indices with 
     curl -XDELETE 'http://localhost:9200/sessions-*'
 
 = Elasticsearch =
