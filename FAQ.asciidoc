@@ -1,6 +1,6 @@
-= Moloch FAQ =
-
 :toc:
+
+= Moloch FAQ =
 
 == General ==
 
