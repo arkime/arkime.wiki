@@ -23,6 +23,7 @@ Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6
 Moloch since 0.16 requires gcc/g++ 4.8.4 or later to compile.  This is because nodejs requires it.
 
 The following OSes should work out of the box:
+
 * CentOS 7
 * Ubuntu 14.04, 16.04
 * FreeBSD 9
@@ -31,6 +32,7 @@ The following OSes should work out of the box:
 
 
 The following OSes should work after installing gcc/g++ 4.8 yourself
+
 * CentOS 6 - https://wiki.centos.org/AdditionalResources/Repositories/SCL
 ```
 yum install centos-release-scl
@@ -53,15 +55,16 @@ We have RPMs/DEBs available at http://molo.ch/#downloads
 
 Here is the common check list.
 
-Check that
-# Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
-# That the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
-# can reach viewer by visiting `http://viewerhostname:8005` from your browser
-# No errors in /data/moloch/logs/viewer.log
-## Check that viewer is running with pgrep -lf viewer
-# No errors in /data/moloch/logs/capture.log
-## Check that capture is running with pgrep -lf capture
-# that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
+Check that:
+
+. Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
+. That the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
+. can reach viewer by visiting `http://viewerhostname:8005` from your browser
+. No errors in /data/moloch/logs/viewer.log
+.. Check that viewer is running with pgrep -lf viewer
+. No errors in /data/moloch/logs/capture.log
+.. Check that capture is running with pgrep -lf capture
+. that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
 
 == How do I upgrade to Moloch 1.0 alpha ==
 
@@ -77,9 +80,11 @@ The reindexing is done in the background AFTER upgrading so there is little down
 
 
 If you have any special parsers, tagger, plugins or wise source you may have to change configurations.
+
 * All db fields will need -term removed, capture won't start and will warn you
 
 To upgrade:
+
 * First make sure you are using ES 5.6.x and Moloch 0.20.2 or 0.50.x before continuing.
 * Download the 1.0.0 Alpha from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
@@ -105,6 +110,7 @@ curl -XDELETE 'http://localhost:9200/sessions-*'
 == How many elasticsearch nodes or machines do I need? ==
 
 The answer, of course, is "it depends".  Factors include:
+
 * How much memory each box has
 * How many days you want to store meta data (SPI data) for
 * How fast the disks are
@@ -115,6 +121,7 @@ The answer, of course, is "it depends".  Factors include:
 * How many operators are querying at the same time
 
 Some important things to remember when designing your cluster:
+
 * 1Gbps of network traffic requires ~300GB of disk a day.  For example, to store 14 days of 2.5Gbps average traffic you need 14*2.5*300 or ~10TB of disk space.
 * SPI data is usually kept longer then PCAP data.  For example, you may store pcap for a week but SPI data for a month.
 * Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note: the more days store the memory ratio can actually decrease, to 2% or 1%.
@@ -212,6 +219,7 @@ We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get
 '''Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.'''
 
 First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
+
 * Upgrade to ES 2.4.x
 * Check for GREEN ES cluster `curl http://localhost:9200/_cat/health`
 * Install Moloch 0.18.1 to 0.20.2
@@ -221,6 +229,7 @@ First outage: If you are NOT using Moloch DB version 34 (or later) you must foll
 * You can remain on ES 2.4.x until you want to try ES 5
 
 Second outage: Upgrade to ES 5
+
 * You MUST be on ES 2.4.x and Moloch DB version 34 (or later) before using ES 5 (see above) 
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.6.x
@@ -283,12 +292,14 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, research if it would just be cheaper to buy one more box.  This gains more retention and can bring the cost of each machine down.
 
 Some things to remember when selecting a machine:
+
 * An average of 1Gbps of network traffic requires 11TB of disk a day.  For example to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
 * The total bandwidth number must include both RX and TX bandwidth.  For example a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
 * Don't overload network links to capture.  Monitoring a 10G link with an average of 4 Gbps for both RX and TX should use two 10G moloch-capture links, since 8G average is close to the 10G max.  For example a burst/peak of 5 Gbps will overload a single 10G link and packets will drop.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
 When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$25k each)  Look for:
+
 * CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (examples [[HPE Apollo 4200|https://www.hpe.com/us/en/product-catalog/servers/proliant-servers/pip.hpe-apollo-4200-gen9-server.8261831.html]] or [[Supermicro 6028R-E1CR24L|https://www.supermicro.com/products/system/2U/6028/SSG-6028R-E1CR24L.cfm]])
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
@@ -303,6 +314,7 @@ We are big fans of using Network Packet Brokers ($6k+).  They allow multiple tap
 We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give medium or large Moloch deployments -- use a NPB.
 
 Main Advantages:
+
 * Easy horizontal scaling of moloch
 * Load balancing of traffic
 * Filtering of traffic before they hit the moloch boxes
@@ -310,6 +322,7 @@ Main Advantages:
 * Don't have to worry as much about new links being added by network team
 
 Features to look for
+
 * Load balancing
 * Consistent symmetric hashing (this means each direction of the flow goes out the same tool port)
 * MPLS/VLAN/VPN stripped (optional - some tools don't like all the headers)
@@ -321,6 +334,7 @@ Features to look for
 Just like with Moloch with commodity hardware, you don't necessarily have to pay a lot of money for a good NPB.  Some switch vendors have switches that can operate in switch mode or npb mode, so you might already have gear laying around you can use.
 
 Sample vendors
+
 * Arista - https://www.arista.com/en/solutions/tap-aggregation
 * Ixia - https://www.ixiacom.com/products/network-packet-brokers
 * Gigamon - https://www.gigamon.com/
@@ -340,25 +354,28 @@ Prior to version 0.14 the recommended assumption was 1.5Gbps.
 == Moloch requires full packet captures error ==
 When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.
 
-The sample config files turn off many common features but there are still some common problems
-# If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
-# If using a fancy card there may be other features that need to be turned off.
-## You can find them usually with `ethtool -k INTERFACE | grep on`  -- Anything that is still on, turn off and see if that fixes the problem
-## For example `ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off`
+The sample config files turn off many common features but there are still some common problems:
 
-There are two work arounds
-# If you are reading from a file you can set `readTruncatedPackets=true` in the config file, this is the only solution for saved .pcap files
-# Otherwise you can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
+. If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
+. If using a fancy card there may be other features that need to be turned off.
+.. You can find them usually with `ethtool -k INTERFACE | grep on`  -- Anything that is still on, turn off and see if that fixes the problem
+.. For example `ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off`
+
+There are two work arounds:
+
+. If you are reading from a file you can set `readTruncatedPackets=true` in the config file, this is the only solution for saved .pcap files
+. Otherwise you can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
 
 == Why am I dropping packets? ==
 === Network Card Config ===
 Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway, since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
 ```
-# Set ring buf size, see max with ethool -g eth0
+. Set ring buf size, see max with ethool -g eth0
 ethtool -G eth0 rx 4096 tx 4096
-# Turn off feature, see available features with ethtool -k eth0
+. Turn off feature, see available features with ethtool -k eth0
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
+
 === Moloch Config ===
 Version prior to 0.14 use `pcapWriteMethod=thread-direct` for a separate thread for all disk reads/writes.  For versions since 0.14 use `pcapWriteMethod=simple`.
 
@@ -386,27 +403,32 @@ If you are using `xfs` make sure you use mount options `defaults,inode64,noatime
 * Switch to RAID 0 from RAID 5 if you can live with the TOTAL data loss on a single disk failure.
 
 If using EMC for disks:
+
 * Make sure write cache is enabled for the LUNs.
 * If it is a CX with SATA drives, RAID-3 is optimized for large sequential I/O.
 * Monitor EMC lun queue depth, may be too many hosts sharing it.
 
 To check your disk IO run `iostat -xm 5` and look at the following:
+
 * wMB/s will give you the current write rate, does it match up with what you expect?
 * `avgqu-sz` should be near or less then 1, otherwise linux is queueing instead of doing
 * await should be near or less then 10, otherwise the IO system is slow, which will slow moloch-capture down.
 
 Other things to do/check:
+
 * If using RAID 5 make sure you have write cache enabled on the RAID card.
 ** Adaptec Example: arcconf SETCACHE 1 LOGICALDRIVE 1 WBB
 ** HP Example: hpssacli ctrl slot=0 modify dwc=enable
 * Maybe taskset to give moloch-capture its own CPU, although with the new pcapWriteMethod thread or thread-direct setting, this isn't needed, and may hurt.
 
 === Other ===
+
 * There are conflicting reports that disabling irqbalancer may help.
 * Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (`cat /proc/interrupts`).
 * Make sure other processes aren't using the same CPU as moloch-capture.
 
 === WISE ===
+
 * Cyclical packet drops may be caused by bad connectivity to the wise server.  Verify that the wiseService responds quickly `curl http://moloch-wise.hostname:8081/views` on the moloch-capture host that is dropping packets.
 
 
@@ -515,13 +537,14 @@ The viewer process checks on startup and then every minute to see how much space
 Note, `freeSpaceG` can also be a percentage, newer versions of moloch use `freeSpaceG=5%` for the default.
 The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least `maxFileSizeG * 10` capture files on disk, or by default 120G.
 
-If still having pcap delete issues
-# Make sure `freeSpaceG` is set correctly for the environent
-# Make sure there is free space where viewer is writing its logs
-# Make sure viewer can reach elasticsearch
-# Make sure that `dropUser` or `dropGroup` can actually delete files in the pcap directory and has read/execute permissions in all parent directories
-# Make sure the pcap directory is on a filesystem with at least `maxFileSizeG * 10` space available
-# Try restarting viewer
+If still having pcap delete issues:
+
+. Make sure `freeSpaceG` is set correctly for the environent
+. Make sure there is free space where viewer is writing its logs
+. Make sure viewer can reach elasticsearch
+. Make sure that `dropUser` or `dropGroup` can actually delete files in the pcap directory and has read/execute permissions in all parent directories
+. Make sure the pcap directory is on a filesystem with at least `maxFileSizeG * 10` space available
+. Try restarting viewer
 
 == dontSaveBPFs doesn't work ==
 Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple `dontSaveBPFs=tcp port 443:10` use something like `dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10`.  Basically `FILTER or (vlan and FILTER)`.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
@@ -597,9 +620,10 @@ npm install
 
 == Error: getaddrinfo EADDRINFO ==
 This seems to be caused when proxying requests from one viewer node to another and the machines don't use FQDNs for their hostnames and the short hostnames are not resolvable by DNS.  You can check if your machine uses FQDNs by running the `hostname` command.  There are several options to resolve the error:
-# Configure the OS to use FQDNs.
-# Make it so DNS can resolve the shortnames or add the shortnames to the hosts file.
-# Edit config.ini and add a viewUrl for each node.  This part of the config file must be the same on all machines.  (We recommend you just use the same config file everywhere).  Example:
+
+. Configure the OS to use FQDNs.
+. Make it so DNS can resolve the shortnames or add the shortnames to the hosts file.
+. Edit config.ini and add a viewUrl for each node.  This part of the config file must be the same on all machines.  (We recommend you just use the same config file everywhere).  Example:
 ```
 [node1_eth0]
 interface=eth0
@@ -677,34 +701,37 @@ Viewers have the ability to proxy traffic for each other.  The ability relies on
 
 ===How do viewers find each other===
 First the SPI records are created on the moloch-capture side.
-# Each moloch-capture gets a nodename, either by the `-n` command line option or everything in front of the first period of the hostname
-# Each moloch-capture writes a stats record every few seconds that has the mapping from the nodename to the FDQN
-# Each SPI record has a nodename in it.
+
+. Each moloch-capture gets a nodename, either by the `-n` command line option or everything in front of the first period of the hostname
+. Each moloch-capture writes a stats record every few seconds that has the mapping from the nodename to the FDQN
+. Each SPI record has a nodename in it.
 
 When pcap is retrieved from the viewer it looks up the nodename associated with the record.
-# Each moloch-viewer process gets a nodename, either by the `-n` command line option or evertying in front of the first period of the hostname.
-# If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common cause with one capture process per capture node.
-# If the stats[nodename].hostname is the same as the moloch-viewer's hostname (exact match) then it can be processed locally, STOP HERE.  Remember this is written by capture above.  This is the common case with multiple capture processes per capture node.
-# If we make it here, the pcap data isn't local and it must be proxied
-# If there is a viewUrl set in the [nodename] section use that
-# If there is a viewUrl set in the [default] section use that
-# Use stats[nodename].hostname:[nodename section - viewPort setting]
-# Use stats[nodename].hostname:[default section - viewPort setting]
-# Use stats[nodename].hostname:8005
+
+. Each moloch-viewer process gets a nodename, either by the `-n` command line option or evertying in front of the first period of the hostname.
+. If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common cause with one capture process per capture node.
+. If the stats[nodename].hostname is the same as the moloch-viewer's hostname (exact match) then it can be processed locally, STOP HERE.  Remember this is written by capture above.  This is the common case with multiple capture processes per capture node.
+. If we make it here, the pcap data isn't local and it must be proxied
+. If there is a viewUrl set in the [nodename] section use that
+. If there is a viewUrl set in the [default] section use that
+. Use stats[nodename].hostname:[nodename section - viewPort setting]
+. Use stats[nodename].hostname:[default section - viewPort setting]
+. Use stats[nodename].hostname:8005
 
 ===Possible fixes===
 First, look at `viewer.log` on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
-# Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
-# The remote machine doesn't return a FQDN from the `hostname` command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the `domainname` command was ignore.  To fix this, do ONE of the following:
-## Make it so the remote machines returns a FQDN (`hostname "fullname"` as root and edit `/etc/sysconfig/network`)
-## Set a `viewUrl` in each node section of the `config.ini`.  If you don't have a node section for each host, you'll need to create one.
-## Edit `/etc/resolv.conf` and add `search foo.example.com`, where `foo.example.com` is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
-# The remote machine's FQDN doesn't match the CN or SANs in the cert it is presenting.  The fixes are the same as #2 above.
-# The remote machine is using a self signed cert.  To fix this, either turn off https or see the certificate answer above.
-# The remote machine can't open the pcap.  Make sure the `dropUser` user can read the pcap files.  Check the directories in the path too.
-# Make sure all viewers are either using https or not using https, if only some are using https then you need to set viewUrl for each node.
-## When trouble shooting this issue, it is sometimes easier to disable https everywhere
-# If you want to change the hostname of a capture node
-## Change your mind :)
-## Reuse the same node name as previously with a `-n` option
-## Use the viewUrl for that old nodename that points to the new host.
+
+. Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
+. The remote machine doesn't return a FQDN from the `hostname` command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the `domainname` command was ignore.  To fix this, do ONE of the following:
+.. Make it so the remote machines returns a FQDN (`hostname "fullname"` as root and edit `/etc/sysconfig/network`)
+.. Set a `viewUrl` in each node section of the `config.ini`.  If you don't have a node section for each host, you'll need to create one.
+.. Edit `/etc/resolv.conf` and add `search foo.example.com`, where `foo.example.com` is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
+. The remote machine's FQDN doesn't match the CN or SANs in the cert it is presenting.  The fixes are the same as #2 above.
+. The remote machine is using a self signed cert.  To fix this, either turn off https or see the certificate answer above.
+. The remote machine can't open the pcap.  Make sure the `dropUser` user can read the pcap files.  Check the directories in the path too.
+. Make sure all viewers are either using https or not using https, if only some are using https then you need to set viewUrl for each node.
+.. When trouble shooting this issue, it is sometimes easier to disable https everywhere
+. If you want to change the hostname of a capture node
+.. Change your mind :)
+.. Reuse the same node name as previously with a `-n` option
+.. Use the viewUrl for that old nodename that points to the new host.
