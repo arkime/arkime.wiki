@@ -1,3 +1,5 @@
+FAQ
+
 :toc:
 
 = General =
@@ -287,6 +289,7 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 
 
 = Capture =
+
 == What kind of capture machines should we buy? ==
 The goal of Moloch is to use commodity hardware.  If you start thinking about using SSDs or expensive NICs, research if it would just be cheaper to buy one more box.  This gains more retention and can bring the cost of each machine down.
 
@@ -369,9 +372,9 @@ There are two work arounds:
 === Network Card Config ===
 Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway, since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
 ```
-. Set ring buf size, see max with ethool -g eth0
+# Set ring buf size, see max with ethool -g eth0
 ethtool -G eth0 rx 4096 tx 4096
-. Turn off feature, see available features with ethtool -k eth0
+# Turn off feature, see available features with ethtool -k eth0
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 
@@ -450,30 +453,37 @@ See `${moloch_dir}/bin/moloch-capture --help` for more info
 Versions since 0.14.2 support a semicolon ';' separated list of interfaces to listen on for live traffic.
 
 Versions prior 0.14.2 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
+
 * Since, by default, moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
 * Edit `/data/moloch/etc/config.ini`, and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section, the only thing thing that **MUST** be set is the interface item.  It is also common to have each moloch node talk to a different elasticsearch node if running a cluster of elasticsearch nodes.
+```
  [moloch-m01a]
  interface=eth2
  [moloch-m01b]
  interface=eth5
+```
 * If `hostname` on the machine doesn't return a FQDN, you'll also need to set a viewUrl.
 * Create two start up scripts.  You will now need to specify the moloch node name with the -n option and change the log files so they are separate.
+```
  TDIR=/data/moloch
  cd ${TDIR}/bin
  /bin/rm -f ${TDIR}/capturea.log.old
  /bin/mv ${TDIR}/logs/capturea.log ${TDIR}/logs/capturea.log.old
  ${TDIR}/bin/moloch-capture -n moloch-m01a -c ${TDIR}/etc/config.ini > ${TDIR}/logs/capturea.log 2>&1
+```
 
 and
 
+```
  TDIR=/data/moloch
  cd ${TDIR}/bin
  /bin/rm -f ${TDIR}/captureb.log.old
  /bin/mv ${TDIR}/logs/captureb.log ${TDIR}/logs/captureb.log.old
  ${TDIR}/bin/moloch-capture -n moloch-m01b -c ${TDIR}/etc/config.ini > ${TDIR}/logs/captureb.log 2>&1
+```
 * Add both scripts to `inittab` or `upstart`
 
-You only need to run <b>one</b> viewer on the machine.  Unless it is started with the -n option, it will still use the hostname as the node name, so any special settings need to be set there (although default is usually good enough).
+You only need to run **one** viewer on the machine.  Unless it is started with the -n option, it will still use the hostname as the node name, so any special settings need to be set there (although default is usually good enough).
 
 == Moloch capture crashes ==
 Please file a ticket on github with the stack trace.
@@ -553,10 +563,11 @@ Moloch buffers writes to disk, which is great for high bandwidth networks, but b
 
 You can also end up with many zero byte pcap files if the disk is full, see PCAP Deletion.
 
-==Can I virtualize Moloch with KVM using OpenVswitch?==
+== Can I virtualize Moloch with KVM using OpenVswitch? ==
 In small environments with low amounts of traffic this is possible.  With Openvswitch you can create mirror port from a physical or virtual adapter and send the data to another virtual NIC as the listening interface.  In KVM, one issue is that it isn't possible to increase the buffer size past 256 on the adapter using the Virtio network adapter (mentioned in another part of the FAQ).  Without Moloch capture will continuously crash.  To solve this in KVM, use the E1000 adapter, and configure the buffer size accordingly.  Set up the SPAN port on Openvswitch to send traffic to it: https://www.rivy.org/2013/03/configure-a-mirror-port-on-open-vswitch/.
 
 = Viewer =
+
 == Where do I learn more about the expressions available ==
 Click on the owl
 
@@ -698,7 +709,8 @@ node addUser -c <configfilepath> <user id> <user friendly name> <password> [--ad
 == Error: Couldn't connect to remote viewer, only displaying SPI data ==
 Viewers have the ability to proxy traffic for each other.  The ability relies on moloch node names that are mapped to hostnames.  Common problems are when systems don't use FQDNs or certs don't match.
 
-===How do viewers find each other===
+=== How do viewers find each other ===
+
 First the SPI records are created on the moloch-capture side.
 
 . Each moloch-capture gets a nodename, either by the `-n` command line option or everything in front of the first period of the hostname
@@ -717,7 +729,7 @@ When pcap is retrieved from the viewer it looks up the nodename associated with 
 . Use stats[nodename].hostname:[default section - viewPort setting]
 . Use stats[nodename].hostname:8005
 
-===Possible fixes===
+=== Possible fixes ===
 First, look at `viewer.log` on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
 
 . Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
