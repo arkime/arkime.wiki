@@ -5,9 +5,11 @@
 
 Leave elasticsearch running: shutdown all running viewer or capture processes so no new data is recorded.
 
-To delete all the SPI data stored in elasticsearch, use the `db.pl` script with either the <code>init</code> or <code>wipe</code> commands.  The only difference between the two commands is that <code>wipe</code> leaves the added users so they don't need to be re-added.
+To delete all the SPI data stored in elasticsearch, use the `db.pl` script with either the `init` or `wipe` commands.  The only difference between the two commands is that `wipe` leaves the added users so they don't need to be re-added.
 
-    /data/moloch/db/db.pl ESHOST:ESPORT wipe
+```
+/data/moloch/db/db.pl ESHOST:ESPORT wipe
+```
 
 Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on '''all''' of the capture machines
     /bin/rm -f /data/moloch/raw/*
@@ -49,14 +51,14 @@ We have RPMs/DEBs available at http://molo.ch/#downloads
 Here is the common check list.
 
 Check that
-# Elasticsearch is running and green, <code>curl http://localhost:9200/_cat/health</code>
-# That the db has been initialized with <code>/data/moloch/db/db.pl http://localhost:9200 info</code>
-# can reach viewer by visiting <code>http://viewerhostname:8005</code> from your browser
+# Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
+# That the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
+# can reach viewer by visiting `http://viewerhostname:8005` from your browser
 # No errors in /data/moloch/logs/viewer.log
 ## Check that viewer is running with pgrep -lf viewer
 # No errors in /data/moloch/logs/capture.log
 ## Check that capture is running with pgrep -lf capture
-# that the stats page shows the capture nodes you are expecting, <code>http://viewerhostname:8005/stats</code> from your browser
+# that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
 
 == How do I upgrade to Moloch 1.0 alpha ==
 
@@ -79,10 +81,10 @@ To upgrade:
 * Download the 1.0.0 Alpha from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
 * Install Moloch 1.0.0
-* Run <code>db.pl http://localhost:9200 upgrade</code>
+* Run `db.pl http://localhost:9200 upgrade`
 * Start wise, then capture, then viewers
 * Verify that NEW data is being collected and showing up in viewer
-* To reindex old moloch data, in the viewer directory run <code>node reindex2.js --slices 5 [any options you use with viewer.js]</code>
+* To reindex old moloch data, in the viewer directory run `node reindex2.js --slices 5 [any options you use with viewer.js]`
 ** reindexing can take minutes or days per session index depending on size
 *** If it is restarted it will only reindex session indices that didn't finish previously
 *** You may want to run inside screen or tmux to handle terminal disconnects
@@ -117,32 +119,32 @@ Some important things to remember when designing your cluster:
 
 If you have large machines, they you can run multiple nodes per MACHINE.  We have some [[estimators|https://molo.ch/#estimators]] that may help.
 
-The good news is that it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems, you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest <code>sessions-*</code> index.
+The good news is that it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems, you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest `sessions-*` index.
 
 == Data never gets deleted ==
-Make sure you set up something like the <code>db/daily.sh</code> script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
+Make sure you set up something like the `db/daily.sh` script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
 == When do I add additional nodes?  Why are queries slow? ==
-If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk <code>http://moloches-machine:9200/_plugin/bigdesk/</code> and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
+If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk `http://moloches-machine:9200/_plugin/bigdesk/` and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
 
-Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the <code>daily.sh</code> script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
+Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the `daily.sh` script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
 == Adding additional nodes ==
 See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
 == Removing nodes ==
-* First, configure elasticsearch to exclude the nodes being removed.  In this example, nodes <code>moloches-05a</code>, <code>moloches-05b</code>, <code>moloches-06a</code>, <code>moloches-06b</code> are all being removed. Either <code>_name</code> or <code>_ip</code> can be used to match.
+* First, configure elasticsearch to exclude the nodes being removed.  In this example, nodes `moloches-05a`, `moloches-05b`, `moloches-06a`, `moloches-06b` are all being removed. Either `_name` or `_ip` can be used to match.
     curl -XPUT http://localhost:9200/_cluster/settings -d '{
         "transient" : {
             "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
         }
     }'
-* Now, look at <code>localhost:9200/_plugin/head</code> and make sure some indexes start to move.
+* Now, look at `localhost:9200/_plugin/head` and make sure some indexes start to move.
 * If reducing the number of nodes and not just replacing/changing nodes, then elasticsearch must be configured to allow multiple shards per node.  At minimum, elasticsearch must be configured allowing 2 shards per node, although a large number may be required if removing many nodes.
     curl -XPUT 'localhost:9200/sessions*/_settings' -d '{
         "index.routing.allocation.total_shards_per_node": 2
     }'
-* Once the nodes no longer have any <code>session*</code> shards, shut them down:
+* Once the nodes no longer have any `session*` shards, shut them down:
     curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-05*,moloches-m06*/_shutdown'
 * If there are many shards that need to be redistributed, the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously, adjust for the speed of the new nodes' disks and network.
     curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
@@ -165,12 +167,12 @@ We recommend the second solution since it allows current traffic to be written t
 [[Rolling upgrades|https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.html]] are supported for elasticesearch 2.x when doing a minor upgrade.  In all other cases you must shutdown the entire cluster and restart it with the new version.
 
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
-* Uncompress archive and move into <code>/data/moloch</code> (if using single host config)
+* Uncompress archive and move into `/data/moloch` (if using single host config)
 * Install recommended plugins:
     cd elasticsearch-NEWVERSION
     bin/plugin -install mobz/elasticsearch-head
     bin/plugin -install lukas-vlcek/bigdesk
-* Edit the ES start script so it has the correct version, <code>/data/moloch/bin/run_es.sh</code> (if using single hostconfig)
+* Edit the ES start script so it has the correct version, `/data/moloch/bin/run_es.sh` (if using single hostconfig)
 * Shutdown current elasticsearch node:
     curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
      kill <pid(s)> # since ES 2
@@ -188,9 +190,9 @@ We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get
 
 '''Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.'''
 
-First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run <code>db.pl locahost:9200 info</code> or mouse over the (I) in Moloch.
+First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
 * Upgrade to ES 2.4.x
-* Check for GREEN ES cluster <code>curl http://localhost:9200/_cat/health</code>
+* Check for GREEN ES cluster `curl http://localhost:9200/_cat/health`
 * Install Moloch 0.18.1 to 0.20.2
 * Shut down all capture nodes
 * Run "./db.pl http://ESHOST:9200 upgrade"
@@ -202,7 +204,7 @@ Second outage: Upgrade to ES 5
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.6.x
 * Start ES cluster
-* Wait for cluster to go GREEN, this will take '''LONGER''' then usual as ES upgrades things from 2.x to 5.x format.  <code>curl http://localhost:9200/_cat/health</code>
+* Wait for cluster to go GREEN, this will take '''LONGER''' then usual as ES upgrades things from 2.x to 5.x format.  `curl http://localhost:9200/_cat/health`
 * Start viewers and captures
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
@@ -218,7 +220,7 @@ Second outage: Upgrade to ES 5
 * Completely shutdown everything (ES, viewer, cluster).  Do '''NOT''' do a rolling ES restart.
 * YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you '''MUST'''!
 * Upgrade ES to 2.x (see the instructions above).
-* Make sure that in <code>elasticsearch.yml</code> you've set "gateway.recover_after_nodes:" to number of ALL nodes in the cluster (data + master only).
+* Make sure that in `elasticsearch.yml` you've set "gateway.recover_after_nodes:" to number of ALL nodes in the cluster (data + master only).
 * Start just 1 or 2 nodes and make sure new ES actually starts.  If it doesn't, you can usually go back to previous version of ES since you haven't fully started ES yet.
 * '''DO NOT''' start the full ES cluster until all capture/viewer process are shutdown AND you tried 1 ES node by itself.
 * Start full ES cluster.
@@ -228,12 +230,12 @@ Second outage: Upgrade to ES 5
 == ES 2 won't start - java.lang.IllegalStateException ... was created before v0.90.0 and wasn't upgraded ==
 * Go back to a working version of ES like 1.7.3.
 * Make sure you followed the ES2 instructions above.
-* Run <code>_upgrade</code> one more time.
-* If the index it is complaining that it's on a non master node and there is a <code>_state</code> directory at the top level of the index (not in a shard directory), delete it.  See [[elasticsearch issue #16044|https://github.com/elastic/elasticsearch/issues/16044]].
+* Run `_upgrade` one more time.
+* If the index it is complaining that it's on a non master node and there is a `_state` directory at the top level of the index (not in a shard directory), delete it.  See [[elasticsearch issue #16044|https://github.com/elastic/elasticsearch/issues/16044]].
 
 == ES 2 - org.elasticsearch.common.breaker.CircuitBreakingException: [FIELDDATA] Data too large ==
 
-This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2, because old indices didn't use the <code>doc_values</code> settings.  Increasing the size of the fielddata cache will fix the problem.
+This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2, because old indices didn't use the `doc_values` settings.  Increasing the size of the fielddata cache will fix the problem.
 
 Either edit your elasticsearch.yml and add:
     indices.breaker.fielddata.limit: 80%
@@ -310,12 +312,12 @@ When you get an error about the capture length not matching the packet length, t
 The sample config files turn off many common features but there are still some common problems
 # If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
 # If using a fancy card there may be other features that need to be turned off.
-## You can find them usually with <code>ethtool -k INTERFACE | grep on</code>  -- Anything that is still on, turn off and see if that fixes the problem
-## For example <code>ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off</code>
+## You can find them usually with `ethtool -k INTERFACE | grep on`  -- Anything that is still on, turn off and see if that fixes the problem
+## For example `ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off`
 
 There are two work arounds
-# If you are reading from a file you can set <code>readTruncatedPackets=true</code> in the config file, this is the only solution for saved .pcap files
-# Otherwise you can increase the max packet length with <code>snapLen=65536</code> in the config file, this is not recommended
+# If you are reading from a file you can set `readTruncatedPackets=true` in the config file, this is the only solution for saved .pcap files
+# Otherwise you can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
 
 == Why am I dropping packets? ==
 === Network Card Config ===
@@ -327,23 +329,23 @@ ethtool -G eth0 rx 4096 tx 4096
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
 === Moloch Config ===
-Version prior to 0.14 use <code>pcapWriteMethod=thread-direct</code> for a separate thread for all disk reads/writes.  For versions since 0.14 use <code>pcapWriteMethod=simple</code>.
+Version prior to 0.14 use `pcapWriteMethod=thread-direct` for a separate thread for all disk reads/writes.  For versions since 0.14 use `pcapWriteMethod=simple`.
 
 === Kernel and TPACKET_V3 support ===
 Since Moloch 0.16.1 there is a tpacketv3 reader plugin, which can be used with Kernels 3.2 and later.  [[Settings#Reader_tpacketv3_Settings]]
 
-Prior to version 0.14 the recommendation is to compile libpcap with tpacket_v3 support.  Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running <code>nm moloch-capture | grep pcap_read_linux_mmap_v3</code>
+Prior to version 0.14 the recommendation is to compile libpcap with tpacket_v3 support.  Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running `nm moloch-capture | grep pcap_read_linux_mmap_v3`
 
-For those stuck on Centos 6 use <code>elrepo</code> and install <code>kernel-ml</code> on the machines that will RUN moloch-capture.  Install <code>kernel-ml-headers</code> on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
+For those stuck on Centos 6 use `elrepo` and install `kernel-ml` on the machines that will RUN moloch-capture.  Install `kernel-ml-headers` on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
 
 === Disk ===
 Make sure swap has been disabled, or at the very least, isn't writing to the disk being used for pcap.
 
 Make sure the RAID isn't in the middle of a rebuild or something worse.  Most RAID cards will have a status of OPTIMAL when things are all good and DEGRADED or SUBOPTIMAL when things are bad.
 
-Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions since 0.14.0 use <code>pcapWriteMethod=simple</code>, for versions prior to 0.14 try <code>pcapWriteMethod=thread-direct</code>.
+Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions since 0.14.0 use `pcapWriteMethod=simple`, for versions prior to 0.14 try `pcapWriteMethod=thread-direct`.
 
-If you are using <code>xfs</code> make sure you use mount options <code>defaults,inode64,noatime</code>
+If you are using `xfs` make sure you use mount options `defaults,inode64,noatime`
 
 * Don't run capture and elasticsearch on the same machine.
 * Make sure you actually have enough disk write thru capacity and disks.  For example, for a 1G link with RAID 5 you may need:
@@ -357,9 +359,9 @@ If using EMC for disks:
 * If it is a CX with SATA drives, RAID-3 is optimized for large sequential I/O.
 * Monitor EMC lun queue depth, may be too many hosts sharing it.
 
-To check your disk IO run <code>iostat -xm 5</code> and look at the following:
+To check your disk IO run `iostat -xm 5` and look at the following:
 * wMB/s will give you the current write rate, does it match up with what you expect?
-* <code>avgqu-sz</code> should be near or less then 1, otherwise linux is queueing instead of doing
+* `avgqu-sz` should be near or less then 1, otherwise linux is queueing instead of doing
 * await should be near or less then 10, otherwise the IO system is slow, which will slow moloch-capture down.
 
 Other things to do/check:
@@ -370,11 +372,11 @@ Other things to do/check:
 
 === Other ===
 * There are conflicting reports that disabling irqbalancer may help.
-* Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (<code>cat /proc/interrupts</code>).
+* Check that the CPU you are giving moloch-capture isn't handling lots of interrupts (`cat /proc/interrupts`).
 * Make sure other processes aren't using the same CPU as moloch-capture.
 
 === WISE ===
-* Cyclical packet drops may be caused by bad connectivity to the wise server.  Verify that the wiseService responds quickly <code>curl http://moloch-wise.hostname:8081/views</code> on the moloch-capture host that is dropping packets.
+* Cyclical packet drops may be caused by bad connectivity to the wise server.  Verify that the wiseService responds quickly `curl http://moloch-wise.hostname:8081/views` on the moloch-capture host that is dropping packets.
 
 
 === High Performance Settings ===
@@ -385,11 +387,11 @@ See [[Settings#high-performance-settings|Settings]]
 == How do I import existing PCAPs? ==
 Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
 
-<code>${moloch_dir}/bin/moloch-capture -c [config_file] -r [pcap_file]</code>
+`${moloch_dir}/bin/moloch-capture -c [config_file] -r [pcap_file]`
 
 For an entire directory, use -R [pcap directory]
 
-See <code>${moloch_dir}/bin/moloch-capture --help</code> for more info
+See `${moloch_dir}/bin/moloch-capture --help` for more info
 
 
 == How do I monitor multiple interfaces? ==
@@ -397,12 +399,12 @@ Versions since 0.14.2 support a semicolon ';' separated list of interfaces to li
 
 Versions prior 0.14.2 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
 * Since, by default, moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
-* Edit <code>/data/moloch/etc/config.ini</code>, and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section, the only thing thing that '''MUST''' be set is the interface item.  It is also common to have each moloch node talk to a different elasticsearch node if running a cluster of elasticsearch nodes.
+* Edit `/data/moloch/etc/config.ini`, and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section, the only thing thing that '''MUST''' be set is the interface item.  It is also common to have each moloch node talk to a different elasticsearch node if running a cluster of elasticsearch nodes.
  [moloch-m01a]
  interface=eth2
  [moloch-m01b]
  interface=eth5
-* If <code>hostname</code> on the machine doesn't return a FQDN, you'll also need to set a viewUrl.
+* If `hostname` on the machine doesn't return a FQDN, you'll also need to set a viewUrl.
 * Create two start up scripts.  You will now need to specify the moloch node name with the -n option and change the log files so they are separate.
  TDIR=/data/moloch
  cd ${TDIR}/bin
@@ -417,60 +419,60 @@ and
  /bin/rm -f ${TDIR}/captureb.log.old
  /bin/mv ${TDIR}/logs/captureb.log ${TDIR}/logs/captureb.log.old
  ${TDIR}/bin/moloch-capture -n moloch-m01b -c ${TDIR}/etc/config.ini > ${TDIR}/logs/captureb.log 2>&1
-* Add both scripts to <code>inittab</code> or <code>upstart</code>
+* Add both scripts to `inittab` or `upstart`
 
 You only need to run <b>one</b> viewer on the machine.  Unless it is started with the -n option, it will still use the hostname as the node name, so any special settings need to be set there (although default is usually good enough).
 
 == Moloch capture crashes ==
 Please file a ticket on github with the stack trace.
 
-* You'll need to allow suid or user changing programs to save core dumps.  Use <code>sysctl</code> to change until the next reboot.  Setting it to 0 will change it back to the default.
+* You'll need to allow suid or user changing programs to save core dumps.  Use `sysctl` to change until the next reboot.  Setting it to 0 will change it back to the default.
 ```
 sysctl -w fs.suid_dumpable=2
 ```
 * The user that moloch switches to must be able to write to the directory that moloch-capture is running in.
 * Run moloch-capture and get it to crash.
 * Look for the most recent core file.
-* Run <code>gdb</code> (you may need to install the gdb package first)
+* Run `gdb` (you may need to install the gdb package first)
 ```
 gdb /data/moloch/bin/moloch-capture corefilename
 ```
-* Get the back trace using the <code>bt</code> command
+* Get the back trace using the `bt` command
 
-If it is easy to reproduce, sometimes it's easier to just run <code>gdb</code> as root:
-* Run <code>gdb moloch-capture</code> as root.
-* Start moloch in <code>gdb</code> with <code>run ALL_THE_ARGS_USED_FOR_MOLOCH-CAPTURE_GO_HERE</code>.
+If it is easy to reproduce, sometimes it's easier to just run `gdb` as root:
+* Run `gdb moloch-capture` as root.
+* Start moloch in `gdb` with `run ALL_THE_ARGS_USED_FOR_MOLOCH-CAPTURE_GO_HERE`.
 * Wait for crash.
-* Get the backtrace using <code>bt</code> command.
-* Sometimes, you need to put a break point in g_log <code>b g_log</code>
+* Get the backtrace using `bt` command.
+* Sometimes, you need to put a break point in g_log `b g_log`
 
 == ERROR - pcap open failed ==
 
-Usually moloch-capture is started as root so that it can open the interfaces and then it immediately drops privileges to <code>dropUser</code> and <code>dropGroup</code>, which are by default <code>nobody:daemon</code>.  This means that all parent directories need to be either owned or at least executable by <code>nobody:daemon</code> and that the pcapDir itself must be writeable.
+Usually moloch-capture is started as root so that it can open the interfaces and then it immediately drops privileges to `dropUser` and `dropGroup`, which are by default `nobody:daemon`.  This means that all parent directories need to be either owned or at least executable by `nobody:daemon` and that the pcapDir itself must be writeable.
 
 
 == Life of a packet ==
 Moloch capture supports many options for controlling which packets are captured, processed, and saved to disk.
 
-* The first gatekeeper and most important is the bpf filter <code>bpf=</code>.  This filter can be implemented in the kernel, the network card, libpcap or network drivers.  It is a single filter and it controls what moloch capture "sees" or doesn't "see".  Any packet that is dropped because of the bpf filter is usually not counted in ANY Moloch stats, but some implementation do expose it.
+* The first gatekeeper and most important is the bpf filter `bpf=`.  This filter can be implemented in the kernel, the network card, libpcap or network drivers.  It is a single filter and it controls what moloch capture "sees" or doesn't "see".  Any packet that is dropped because of the bpf filter is usually not counted in ANY Moloch stats, but some implementation do expose it.
 
 * Moloch does a high level decode of the ethernet, ip, ip protocol information and sees if it understands it.  If it doesn't supports it, moloch will discard the packet.
 
-* Moloch checks the <code>packet-drop-ips</code> section to see if the ips involved are marked to be discarded.  If there are only a few ips to drop then <code>bpf=</code> should be used, otherwise this is much more efficient then a huge bpf.
+* Moloch checks the `packet-drop-ips` section to see if the ips involved are marked to be discarded.  If there are only a few ips to drop then `bpf=` should be used, otherwise this is much more efficient then a huge bpf.
 
-* Moloch picks a packet queue to send the packet to, if the packet queue is too busy it will drop the packet.  Potentially increase increase <code>packetThreads</code> or <code>maxPacketsInQueue</code> if too many packets are being dropped here.
+* Moloch picks a packet queue to send the packet to, if the packet queue is too busy it will drop the packet.  Potentially increase increase `packetThreads` or `maxPacketsInQueue` if too many packets are being dropped here.
 
 * A packet queue will start processing a packet and update all the stats and basic information for the session the packet is associated with
 
 * Since 0.19 it will execute sessionSetup rules for first packets in a session.
 
-* If this is the first packet of the session the packet queue will then check all the <code>dontSaveBPFs</code>, and if one matches it will save off the max number of packets to save for the session.
+* If this is the first packet of the session the packet queue will then check all the `dontSaveBPFs`, and if one matches it will save off the max number of packets to save for the session.
 
-* If this is the first packet of the session AND no dontSaveBPFs matched, the packet queue will then check all the <code>minPacketsSaveBPFs</code> and save off a min number of packets that must be received.
+* If this is the first packet of the session AND no dontSaveBPFs matched, the packet queue will then check all the `minPacketsSaveBPFs` and save off a min number of packets that must be received.
 
 * Finally moloch goes to save the packet, if it has already saved the max number of packets for the session OR if there was another method (plugin) that said stop saving packets for the session the packet won't be saved.
 
-* If the number of packets for the session is greater then <code>maxPackets</code> the session will be saved.  Since 0.19 the beforeMiddleSave and beforeBothSave rules will be executed.
+* If the number of packets for the session is greater then `maxPackets` the session will be saved.  Since 0.19 the beforeMiddleSave and beforeBothSave rules will be executed.
 
 * The packet queue sends the packet off to the various classifiers and parsers to gather more meta data. Since 0.19 the after afterClassify rules will be executed, and if any fields are set during this processing the fieldSet rules will be executed.
 
@@ -478,23 +480,23 @@ Moloch capture supports many options for controlling which packets are captured,
 
 == PCAP Deletion ==
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
-The viewer process checks on startup and then every minute to see how much space is available, and if it is below <code>freeSpaceG</code>, then it will start deleting the oldest file.
-Note, <code>freeSpaceG</code> can also be a percentage, newer versions of moloch use <code>freeSpaceG=5%</code> for the default.
-The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least <code>maxFileSizeG * 10</code> capture files on disk, or by default 120G.
+The viewer process checks on startup and then every minute to see how much space is available, and if it is below `freeSpaceG`, then it will start deleting the oldest file.
+Note, `freeSpaceG` can also be a percentage, newer versions of moloch use `freeSpaceG=5%` for the default.
+The viewer process will always leave at least 10 PCAP files on the disk, so make sure there is room for at least `maxFileSizeG * 10` capture files on disk, or by default 120G.
 
 If still having pcap delete issues
-# Make sure <code>freeSpaceG</code> is set correctly for the environent
+# Make sure `freeSpaceG` is set correctly for the environent
 # Make sure there is free space where viewer is writing its logs
 # Make sure viewer can reach elasticsearch
-# Make sure that <code>dropUser</code> or <code>dropGroup</code> can actually delete files in the pcap directory and has read/execute permissions in all parent directories
-# Make sure the pcap directory is on a filesystem with at least <code>maxFileSizeG * 10</code> space available
+# Make sure that `dropUser` or `dropGroup` can actually delete files in the pcap directory and has read/execute permissions in all parent directories
+# Make sure the pcap directory is on a filesystem with at least `maxFileSizeG * 10` space available
 # Try restarting viewer
 
 == dontSaveBPFs doesn't work ==
-Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple <code>dontSaveBPFs=tcp port 443:10</code> use something like <code>dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10</code>.  Basically <code>FILTER or (vlan and FILTER)</code>.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
+Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple `dontSaveBPFs=tcp port 443:10` use something like `dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10`.  Basically `FILTER or (vlan and FILTER)`.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
 
 == Zero byte pcap files ==
-Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with <code>pcapWriteSize</code>, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set <code>packetThreads</code> to 1 on low bandwidth networks.
+Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with `pcapWriteSize`, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set `packetThreads` to 1 on low bandwidth networks.
 
 You can also end up with many zero byte pcap files if the disk is full, see PCAP Deletion.
 
@@ -517,23 +519,23 @@ Click on the owl
 When using self signed or internal root signed certs, both viewer and browsers will have issues.
 
 === Browser security exception/replacing cert ===
-By default the <code>easybutton-singlehost.sh</code> script creates a self signed cert.  This will cause good browsers to throw a security exception.
+By default the `easybutton-singlehost.sh` script creates a self signed cert.  This will cause good browsers to throw a security exception.
 
 ==== Quick Fix ====
 Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with [[this google query|https://www.google.com/search?q=adding+a+self+signed+certificate]] for suggestions on your browser.
 
 ==== Correct Fix ====
 * Contact your PKI folks and ask for a new cert, or purchase one.
-** They may require a csr, you can use the <code>/data/moloch/etc/moloch.csr</code> file or create a new one.
+** They may require a csr, you can use the `/data/moloch/etc/moloch.csr` file or create a new one.
 ** If you will (or think you will) have multiple viewer machines, it is easier to give them ALL the host names at once so the single cert can have multiple alt names in it.
-* Replace the <code>/data/moloch/etc/moloch.crt</code> and <code>moloch.key</code> files on all the viewer nodes.
+* Replace the `/data/moloch/etc/moloch.crt` and `moloch.key` files on all the viewer nodes.
 * Restart the viewer (node) process.
 
 === Viewer issues with multiple nodes ===
 This is only an issue when using multiple viewer nodes and they try and proxy requests to each other. Node.js will try and verify the certs chain correctly, and with certs that are self signed, or signed by a cert that Node.js doesn't know about viewer will output "proxy errors".
 
 ==== Bad Fix ====
-Add <code>export NODE_TLS_REJECT_UNAUTHORIZED=0</code> to the viewer startup script.  This will cause Node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the Node.js server talks to another https server.  '''This is insecure,''' only use for proof of concept.
+Add `export NODE_TLS_REJECT_UNAUTHORIZED=0` to the viewer startup script.  This will cause Node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the Node.js server talks to another https server.  '''This is insecure,''' only use for proof of concept.
 
 ==== Correct Fix ====
 Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or less now).
@@ -541,7 +543,7 @@ Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or 
 ==== Possible Fix ====
 * Create a file with the internal root cert or self signed certs.
 * Place on all viewer machines.
-* Set <code>caTrustFile=FILEPATH</code> in the default section and restart all the viewers.
+* Set `caTrustFile=FILEPATH` in the default section and restart all the viewers.
 
 == What browsers are supported? ==
 Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.
@@ -563,7 +565,7 @@ npm install
 ```
 
 == Error: getaddrinfo EADDRINFO ==
-This seems to be caused when proxying requests from one viewer node to another and the machines don't use FQDNs for their hostnames and the short hostnames are not resolvable by DNS.  You can check if your machine uses FQDNs by running the <code>hostname</code> command.  There are several options to resolve the error:
+This seems to be caused when proxying requests from one viewer node to another and the machines don't use FQDNs for their hostnames and the short hostnames are not resolvable by DNS.  You can check if your machine uses FQDNs by running the `hostname` command.  There are several options to resolve the error:
 # Configure the OS to use FQDNs.
 # Make it so DNS can resolve the shortnames or add the shortnames to the hosts file.
 # Edit config.ini and add a viewUrl for each node.  This part of the config file must be the same on all machines.  (We recommend you just use the same config file everywhere).  Example:
@@ -592,11 +594,11 @@ ProxyPassReverse /moloch/ https://localhost:8005/
 ```
 * Restart apache.
 * Using the Moloch UI (by going directly to a non proxy moloch) make sure the "Web Auth Header" is checked for the users.
-* Edit Moloch's <code>config.ini</code>
+* Edit Moloch's `config.ini`
 ** Create a new section for the moloch proxy.
-** Set <code>userNameHeader</code> to the lower case version of the header apache is setting.
-** Set the <code>webBasePat</code>h to the path used above.  All other sections should '''NOT''' have a <code>webBasePath</code>.
-** Add a <code>viewHost</code>, so externals can't just set the <code>userNameHeader</code> and access moloch with no auth:
+** Set `userNameHeader` to the lower case version of the header apache is setting.
+** Set the `webBasePat`h to the path used above.  All other sections should '''NOT''' have a `webBasePath`.
+** Add a `viewHost`, so externals can't just set the `userNameHeader` and access moloch with no auth:
 ```
 [moloch-proxy]
 userNameHeader=remote_user
@@ -605,12 +607,12 @@ viewPort = 8005
 viewHost = localhost
 ```
 * Start the moloch-proxy viewer.
-* To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth.  Or you can temporarily add one with the <code>addUser.js</code> script.
+* To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth.  Or you can temporarily add one with the `addUser.js` script.
 
 == How do I search multiple Moloch clusters ==
-It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  One big limitation currently is that all the moloch clusters have to use the same <code>rotateIndex</code> setting.
+It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  One big limitation currently is that all the moloch clusters have to use the same `rotateIndex` setting.
 
-To use, create another <code>config.ini</code> file or section in a shared config file.  Both <code>multies.js</code> and the special "all" viewer can use the same node name.
+To use, create another `config.ini` file or section in a shared config file.  Both `multies.js` and the special "all" viewer can use the same node name.
 
 ```
 # viewer/multies node name (-n allnode)
@@ -627,14 +629,14 @@ multiESHost = localhost
 multiESNodes = es-cluster1.example.com:9200;es-cluster2.example.com:9200
 ```
 
-Now you need to start up both the <code>multies.js</code> program and <code>viewer.js</code> with the config file.  All other viewer settings, including <code>webBasePath</code> can still be used.
+Now you need to start up both the `multies.js` program and `viewer.js` with the config file.  All other viewer settings, including `webBasePath` can still be used.
 
-By default, the users table comes from the first cluster listed in <code>multiESNodes</code>. This can be overridden by setting <code>usersElasticsearch</code> and optionally <code>usersPrefix</code> in the multi viewer config file.
+By default, the users table comes from the first cluster listed in `multiESNodes`. This can be overridden by setting `usersElasticsearch` and optionally `usersPrefix` in the multi viewer config file.
 
 == How do I reset my password? ==
 An admin can change anyone's password on the Users tab by clicking the Settings link in the Actions column next to the user.
 
-A password can also be changed by using the <code>addUser</code> script, which will replace the entire account if the same userid is used.  All preferences and views will be cleared, so creating a secondary admin account may be a better option if you need to change an admin users password.  After creating a secondary admin account, change the users password and then delete the secondary admin account.
+A password can also be changed by using the `addUser` script, which will replace the entire account if the same userid is used.  All preferences and views will be cleared, so creating a secondary admin account may be a better option if you need to change an admin users password.  After creating a secondary admin account, change the users password and then delete the secondary admin account.
 ```
 node addUser -c <configfilepath> <user id> <user friendly name> <password> [--admin]
 ```
@@ -644,12 +646,12 @@ Viewers have the ability to proxy traffic for each other.  The ability relies on
 
 ===How do viewers find each other===
 First the SPI records are created on the moloch-capture side.
-# Each moloch-capture gets a nodename, either by the <code>-n</code> command line option or everything in front of the first period of the hostname
+# Each moloch-capture gets a nodename, either by the `-n` command line option or everything in front of the first period of the hostname
 # Each moloch-capture writes a stats record every few seconds that has the mapping from the nodename to the FDQN
 # Each SPI record has a nodename in it.
 
 When pcap is retrieved from the viewer it looks up the nodename associated with the record.
-# Each moloch-viewer process gets a nodename, either by the <code>-n</code> command line option or evertying in front of the first period of the hostname.
+# Each moloch-viewer process gets a nodename, either by the `-n` command line option or evertying in front of the first period of the hostname.
 # If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common cause with one capture process per capture node.
 # If the stats[nodename].hostname is the same as the moloch-viewer's hostname (exact match) then it can be processed locally, STOP HERE.  Remember this is written by capture above.  This is the common case with multiple capture processes per capture node.
 # If we make it here, the pcap data isn't local and it must be proxied
@@ -660,18 +662,18 @@ When pcap is retrieved from the viewer it looks up the nodename associated with 
 # Use stats[nodename].hostname:8005
 
 ===Possible fixes===
-First, look at <code>viewer.log</code> on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
+First, look at `viewer.log` on both the viewer machine and the remote machine and see if there are any obvious errors.  The most common problems are:
 # Not using the same config.ini on all nodes can make things a pain to debug and sometimes not even work. It is best to use the same config with different sections for each node name [nodename]
-# The remote machine doesn't return a FQDN from the <code>hostname</code> command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the <code>domainname</code> command was ignore.  To fix this, do ONE of the following:
-## Make it so the remote machines returns a FQDN (<code>hostname "fullname"</code> as root and edit <code>/etc/sysconfig/network</code>)
-## Set a <code>viewUrl</code> in each node section of the <code>config.ini</code>.  If you don't have a node section for each host, you'll need to create one.
-## Edit <code>/etc/resolv.conf</code> and add <code>search foo.example.com</code>, where <code>foo.example.com</code> is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
+# The remote machine doesn't return a FQDN from the `hostname` command AND the viewer machine can't resolve just the hostname.  Before version 0.14.1 the `domainname` command was ignore.  To fix this, do ONE of the following:
+## Make it so the remote machines returns a FQDN (`hostname "fullname"` as root and edit `/etc/sysconfig/network`)
+## Set a `viewUrl` in each node section of the `config.ini`.  If you don't have a node section for each host, you'll need to create one.
+## Edit `/etc/resolv.conf` and add `search foo.example.com`, where `foo.example.com` is the subdomain of the hosts.  Basically, you want it so "telnet shortname 8005" works on the viewer machine to the remote machine.
 # The remote machine's FQDN doesn't match the CN or SANs in the cert it is presenting.  The fixes are the same as #2 above.
 # The remote machine is using a self signed cert.  To fix this, either turn off https or see the certificate answer above.
-# The remote machine can't open the pcap.  Make sure the <code>dropUser</code> user can read the pcap files.  Check the directories in the path too.
+# The remote machine can't open the pcap.  Make sure the `dropUser` user can read the pcap files.  Check the directories in the path too.
 # Make sure all viewers are either using https or not using https, if only some are using https then you need to set viewUrl for each node.
 ## When trouble shooting this issue, it is sometimes easier to disable https everywhere
 # If you want to change the hostname of a capture node
 ## Change your mind :)
-## Reuse the same node name as previously with a <code>-n</code> option
+## Reuse the same node name as previously with a `-n` option
 ## Use the viewUrl for that old nodename that points to the new host.
