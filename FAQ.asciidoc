@@ -1,9 +1,11 @@
+:toc:
+
 = General =
 == How do I reset Moloch? ==
 
 Leave elasticsearch running: shutdown all running viewer or capture processes so no new data is recorded.
 
-To delete all the SPI data stored in elasticsearch, use the <code>db.pl</code> script with either the <code>init</code> or <code>wipe</code> commands.  The only difference between the two commands is that <code>wipe</code> leaves the added users so they don't need to be re-added.
+To delete all the SPI data stored in elasticsearch, use the `db.pl` script with either the <code>init</code> or <code>wipe</code> commands.  The only difference between the two commands is that <code>wipe</code> leaves the added users so they don't need to be re-added.
 
     /data/moloch/db/db.pl ESHOST:ESPORT wipe
 
