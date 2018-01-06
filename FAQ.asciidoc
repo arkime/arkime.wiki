@@ -1,6 +1,7 @@
 :toc:
 
 = General =
+
 == How do I reset Moloch? ==
 
 Leave elasticsearch running: shutdown all running viewer or capture processes so no new data is recorded.
@@ -11,7 +12,7 @@ To delete all the SPI data stored in elasticsearch, use the `db.pl` script with 
 /data/moloch/db/db.pl ESHOST:ESPORT wipe
 ```
 
-Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on '''all''' of the capture machines
+Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on **all** of the capture machines
 
 ```
 /bin/rm -f /data/moloch/raw/*
@@ -53,9 +54,7 @@ We have RPMs/DEBs available at http://molo.ch/#downloads
 
 == Moloch is not working ==
 
-Here is the common check list.
-
-Check that:
+Here is the common check list:
 
 . Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
 . That the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
@@ -171,7 +170,7 @@ curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
 ```
 
 == How to enable elasticsearch replication ==
-Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually '''need''' replication.
+Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually **need** replication.
 
 To change future days (since 0.14.1):
 ```
@@ -208,7 +207,7 @@ kill <pid(s)> # since ES 2
 ```
 
 == How do I upgrade to ES 5.x ==
-'''ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.'''
+**ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.**
 
 ES 5.0.x, 5.1.x and 5.3.0 are NOT supported because of ES bugs/issues.  We currently use 5.6.2.
 
@@ -216,7 +215,7 @@ WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrad
 
 We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
 
-'''Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.'''
+**Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.**
 
 First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
 
@@ -225,7 +224,7 @@ First outage: If you are NOT using Moloch DB version 34 (or later) you must foll
 * Install Moloch 0.18.1 to 0.20.2
 * Shut down all capture nodes
 * Run "./db.pl http://ESHOST:9200 upgrade"
-* '''Start up captures and make sure everything works'''
+* **Start up captures and make sure everything works**
 * You can remain on ES 2.4.x until you want to try ES 5
 
 Second outage: Upgrade to ES 5
@@ -234,11 +233,11 @@ Second outage: Upgrade to ES 5
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.6.x
 * Start ES cluster
-* Wait for cluster to go GREEN, this will take '''LONGER''' then usual as ES upgrades things from 2.x to 5.x format.  `curl http://localhost:9200/_cat/health`
+* Wait for cluster to go GREEN, this will take **LONGER** then usual as ES upgrades things from 2.x to 5.x format.  `curl http://localhost:9200/_cat/health`
 * Start viewers and captures
 
 == How do I upgrade to ES 2.x from ES 1.x? ==
-'''ES 2.x is only supported by Moloch 0.12.3 and later.'''
+**ES 2.x is only supported by Moloch 0.12.3 and later.**
 
 * Make sure the cluster is GREEN and you are running at least ES 1.7.3, the upgrade has only been tested with 1.7.3.  If not using 1.7.3 upgrade to that first.
 * Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  This is only really needed if ES 0.x was ever used, but doesn't hurt.
@@ -251,12 +250,12 @@ curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
 db.pl 127.0.0.1:9200 upgrade
 ```
 * Make sure the cluster is GREEN.
-* Completely shutdown everything (ES, viewer, cluster).  Do '''NOT''' do a rolling ES restart.
-* YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you '''MUST'''!
+* Completely shutdown everything (ES, viewer, cluster).  Do **NOT** do a rolling ES restart.
+* YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you **MUST**!
 * Upgrade ES to 2.x (see the instructions above).
 * Make sure that in `elasticsearch.yml` you've set "gateway.recover_after_nodes:" to number of ALL nodes in the cluster (data + master only).
 * Start just 1 or 2 nodes and make sure new ES actually starts.  If it doesn't, you can usually go back to previous version of ES since you haven't fully started ES yet.
-* '''DO NOT''' start the full ES cluster until all capture/viewer process are shutdown AND you tried 1 ES node by itself.
+* **DO NOT** start the full ES cluster until all capture/viewer process are shutdown AND you tried 1 ES node by itself.
 * Start full ES cluster.
 * Wait for cluster to go GREEN.
 * Start viewers and captures.
@@ -452,7 +451,7 @@ Versions since 0.14.2 support a semicolon ';' separated list of interfaces to li
 
 Versions prior 0.14.2 require multiple moloch-capture processes, since a capture process will only monitor a single interface.  To monitor multiple interfaces on a single machine, you will need multiple capture processes.
 * Since, by default, moloch uses the unqualified hostname as the name of the moloch node, you'll need to come up with a naming scheme.  Appending a, b, c, ... or the interface number to the hostname are possible methods.
-* Edit `/data/moloch/etc/config.ini`, and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section, the only thing thing that '''MUST''' be set is the interface item.  It is also common to have each moloch node talk to a different elasticsearch node if running a cluster of elasticsearch nodes.
+* Edit `/data/moloch/etc/config.ini`, and create a section for each of the moloch nodes.  Assuming the defaults are correct in the [default] section, the only thing thing that **MUST** be set is the interface item.  It is also common to have each moloch node talk to a different elasticsearch node if running a cluster of elasticsearch nodes.
  [moloch-m01a]
  interface=eth2
  [moloch-m01b]
@@ -589,7 +588,7 @@ Most browsers have a method for adding a self signed cert so its accepted and st
 This is only an issue when using multiple viewer nodes and they try and proxy requests to each other. Node.js will try and verify the certs chain correctly, and with certs that are self signed, or signed by a cert that Node.js doesn't know about viewer will output "proxy errors".
 
 ==== Bad Fix ====
-Add `export NODE_TLS_REJECT_UNAUTHORIZED=0` to the viewer startup script.  This will cause Node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the Node.js server talks to another https server.  '''This is insecure,''' only use for proof of concept.
+Add `export NODE_TLS_REJECT_UNAUTHORIZED=0` to the viewer startup script.  This will cause Node.js to not verify the cert when talking to other https servers.  This means it is possible to perform MITM attacks whenever the Node.js server talks to another https server.  **This is insecure,** only use for proof of concept.
 
 ==== Correct Fix ====
 Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or less now).
@@ -652,7 +651,7 @@ ProxyPassReverse /moloch/ https://localhost:8005/
 * Edit Moloch's `config.ini`
 ** Create a new section for the moloch proxy.
 ** Set `userNameHeader` to the lower case version of the header apache is setting.
-** Set the `webBasePat`h to the path used above.  All other sections should '''NOT''' have a `webBasePath`.
+** Set the `webBasePat`h to the path used above.  All other sections should **NOT** have a `webBasePath`.
 ** Add a `viewHost`, so externals can't just set the `userNameHeader` and access moloch with no auth:
 ```
 [moloch-proxy]
