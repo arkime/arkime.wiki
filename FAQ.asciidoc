@@ -12,7 +12,10 @@ To delete all the SPI data stored in elasticsearch, use the `db.pl` script with 
 ```
 
 Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on '''all''' of the capture machines
-    /bin/rm -f /data/moloch/raw/*
+
+```
+/bin/rm -f /data/moloch/raw/*
+```
 
 == What OSes are supported? ==
 Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
@@ -94,7 +97,9 @@ To upgrade:
 * As reindex runs old data will show up in viewer
 * Once reindex has finished, we suggest you run again to verify everything has been moved
 * Delete ALL old indices with 
-    curl -XDELETE 'http://localhost:9200/sessions-*'
+```
+curl -XDELETE 'http://localhost:9200/sessions-*'
+```
 
 = Elasticsearch =
 == How many elasticsearch nodes or machines do I need? ==
@@ -134,32 +139,42 @@ See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
 
 == Removing nodes ==
 * First, configure elasticsearch to exclude the nodes being removed.  In this example, nodes `moloches-05a`, `moloches-05b`, `moloches-06a`, `moloches-06b` are all being removed. Either `_name` or `_ip` can be used to match.
-    curl -XPUT http://localhost:9200/_cluster/settings -d '{
-        "transient" : {
-            "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
-        }
-    }'
+```
+curl -XPUT http://localhost:9200/_cluster/settings -d '{
+    "transient" : {
+        "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
+    }
+}'
+```
 * Now, look at `localhost:9200/_plugin/head` and make sure some indexes start to move.
 * If reducing the number of nodes and not just replacing/changing nodes, then elasticsearch must be configured to allow multiple shards per node.  At minimum, elasticsearch must be configured allowing 2 shards per node, although a large number may be required if removing many nodes.
-    curl -XPUT 'localhost:9200/sessions*/_settings' -d '{
-        "index.routing.allocation.total_shards_per_node": 2
-    }'
+```
+curl -XPUT 'localhost:9200/sessions*/_settings' -d '{
+    "index.routing.allocation.total_shards_per_node": 2
+}'
+```
 * Once the nodes no longer have any `session*` shards, shut them down:
     curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-05*,moloches-m06*/_shutdown'
 * If there are many shards that need to be redistributed, the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously, adjust for the speed of the new nodes' disks and network.
-    curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
-       "indices.recovery.concurrent_streams":6,
-       "indices.recovery.max_bytes_per_sec":"50mb"}
-    }'
+```
+curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
+   "indices.recovery.concurrent_streams":6,
+   "indices.recovery.max_bytes_per_sec":"50mb"}
+}'
+```
 
 == How to enable elasticsearch replication ==
 Turning on replication will consume twice the disk space on the nodes and increase the network bandwidth between nodes, so make sure you actually '''need''' replication.
 
 To change future days (since 0.14.1):
-    db/db.pl <ESHOST:ESPORT> upgrade --replicas 1
+```
+db/db.pl <ESHOST:ESPORT> upgrade --replicas 1
+```
 
 To change past days, but not the current day (since 0.14.1):
-    db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
+```
+db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
+```
 
 We recommend the second solution since it allows current traffic to be written to ES once, and during off peak the previous days traffic will be replicated.
 
@@ -169,15 +184,21 @@ We recommend the second solution since it allows current traffic to be written t
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
 * Uncompress archive and move into `/data/moloch` (if using single host config)
 * Install recommended plugins:
-    cd elasticsearch-NEWVERSION
-    bin/plugin -install mobz/elasticsearch-head
-    bin/plugin -install lukas-vlcek/bigdesk
+```
+cd elasticsearch-NEWVERSION
+bin/plugin -install mobz/elasticsearch-head
+bin/plugin -install lukas-vlcek/bigdesk
+```
 * Edit the ES start script so it has the correct version, `/data/moloch/bin/run_es.sh` (if using single hostconfig)
 * Shutdown current elasticsearch node:
-    curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
-     kill <pid(s)> # since ES 2
+```
+curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
+kill <pid(s)> # since ES 2
+```
 * Start the new version back up:
-    /data/moloch/bin/run_es.sh
+```
+/data/moloch/bin/run_es.sh
+```
 
 == How do I upgrade to ES 5.x ==
 '''ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.'''
@@ -212,10 +233,14 @@ Second outage: Upgrade to ES 5
 
 * Make sure the cluster is GREEN and you are running at least ES 1.7.3, the upgrade has only been tested with 1.7.3.  If not using 1.7.3 upgrade to that first.
 * Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  This is only really needed if ES 0.x was ever used, but doesn't hurt.
-    curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
+```
+curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
+```
 * Make sure the cluster is GREEN.
 * Upgrade the Moloch db scheme while still on the OLD version of ES.
-    db.pl 127.0.0.1:9200 upgrade
+```
+db.pl 127.0.0.1:9200 upgrade
+```
 * Make sure the cluster is GREEN.
 * Completely shutdown everything (ES, viewer, cluster).  Do '''NOT''' do a rolling ES restart.
 * YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you '''MUST'''!
@@ -238,13 +263,17 @@ Second outage: Upgrade to ES 5
 This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2, because old indices didn't use the `doc_values` settings.  Increasing the size of the fielddata cache will fix the problem.
 
 Either edit your elasticsearch.yml and add:
-    indices.breaker.fielddata.limit: 80%
+```
+indices.breaker.fielddata.limit: 80%
+```
 or run the command:
-    curl -XPUT localhost:9200/_cluster/settings -d '{
-      "persistent" : {
-        "indices.breaker.fielddata.limit" : "80%"
-      }
-    }'
+```
+curl -XPUT localhost:9200/_cluster/settings -d '{
+  "persistent" : {
+    "indices.breaker.fielddata.limit" : "80%"
+  }
+}'
+```
 
 If that doesn't work, you can try increasing the heap size per node, but don't go over 31G.  For more information, read [[the heap sizing guide|https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html]]
 
@@ -301,7 +330,9 @@ Sample vendors
 Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  See [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.
 
 To test the RAID device use:
-    dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
+```
+dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
+```
 This is the MAX disk performance.  If you don't want to drop any packets, you shouldn't average more then ~80% of the value returned. If using a RAID and want to not drop packets during a future rebuild, you probably don't want to count on more then 60% of the value returned.
 
 Prior to version 0.14 the recommended assumption was 1.5Gbps.
