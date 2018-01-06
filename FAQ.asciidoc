@@ -84,7 +84,7 @@ If you have any special parsers, tagger, plugins or wise source you may have to 
 
 To upgrade:
 
-* First make sure you are using ES 5.6.x and Moloch 0.20.2 or 0.50.x before continuing.
+* First make sure you are using ES 5.5.x (5.6 recommended) and Moloch 0.20.2 or 0.50.x before continuing.
 * Download the 1.0.0 Alpha from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
 * Install Moloch 1.0.0
@@ -128,7 +128,7 @@ Some important things to remember when designing your cluster:
 * Use version 2.4 of elasticsearch or later.
 
 
-If you have large machines, they you can run multiple nodes per MACHINE.  We have some [[estimators|https://molo.ch/#estimators]] that may help.
+If you have large machines, they you can run multiple nodes per MACHINE.  We have some https://molo.ch/#estimators[estimators] that may help.
 
 The good news is that it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems, you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest `sessions-*` index.
 
@@ -185,7 +185,7 @@ db/db.pl <ESHOST:ESPORT> expire <type> <num> --replicas 1
 We recommend the second solution since it allows current traffic to be written to ES once, and during off peak the previous days traffic will be replicated.
 
 == How do I upgrade elasticsearch? ==
-[[Rolling upgrades|https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.html]] are supported for elasticesearch 2.x when doing a minor upgrade.  In all other cases you must shutdown the entire cluster and restart it with the new version.
+https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.html[Rolling upgrades] are supported for elasticesearch 2.x when doing a minor upgrade.  In all other cases you must shutdown the entire cluster and restart it with the new version.
 
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
 * Uncompress archive and move into `/data/moloch` (if using single host config)
@@ -264,7 +264,7 @@ db.pl 127.0.0.1:9200 upgrade
 * Go back to a working version of ES like 1.7.3.
 * Make sure you followed the ES2 instructions above.
 * Run `_upgrade` one more time.
-* If the index it is complaining that it's on a non master node and there is a `_state` directory at the top level of the index (not in a shard directory), delete it.  See [[elasticsearch issue #16044|https://github.com/elastic/elasticsearch/issues/16044]].
+* If the index it is complaining that it's on a non master node and there is a `_state` directory at the top level of the index (not in a shard directory), delete it.  See https://github.com/elastic/elasticsearch/issues/16044[elasticsearch issue #16044].
 
 == ES 2 - org.elasticsearch.common.breaker.CircuitBreakingException: [FIELDDATA] Data too large ==
 
@@ -283,7 +283,7 @@ curl -XPUT localhost:9200/_cluster/settings -d '{
 }'
 ```
 
-If that doesn't work, you can try increasing the heap size per node, but don't go over 31G.  For more information, read [[the heap sizing guide|https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html]]
+If that doesn't work, you can try increasing the heap size per node, but don't go over 31G.  For more information, read https://www.elastic.co/guide/en/elasticsearch/guide/current/heap-sizing.html[the heap sizing guide]
 
 
 = Capture =
@@ -299,7 +299,7 @@ Some things to remember when selecting a machine:
 
 When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$25k each)  Look for:
 
-* CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (examples [[HPE Apollo 4200|https://www.hpe.com/us/en/product-catalog/servers/proliant-servers/pip.hpe-apollo-4200-gen9-server.8261831.html]] or [[Supermicro 6028R-E1CR24L|https://www.supermicro.com/products/system/2U/6028/SSG-6028R-E1CR24L.cfm]])
+* CASE: There are many 4RU boxes out there.  If space is an issue, there are more expensive 2RU that still hold over 20 drives (examples https://www.hpe.com/us/en/product-catalog/servers/proliant-servers/pip.hpe-apollo-4200-gen9-server.8261831.html[HPE Apollo 4200] or https://www.supermicro.com/products/system/2U/6028/SSG-6028R-E1CR24L.cfm[Supermicro 6028R-E1CR24L])
 * MEMORY: 64GB to 96GB
 * OS DISKS: We like RAID 1 small drives. SSDs are nice but not required.
 * CAPTURE DISKS: 20+ x 4TB or larger SATA drives.  Don't waste money on enterprise/SAS/15k drives.
@@ -546,7 +546,7 @@ If still having pcap delete issues:
 . Try restarting viewer
 
 == dontSaveBPFs doesn't work ==
-Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple `dontSaveBPFs=tcp port 443:10` use something like `dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10`.  Basically `FILTER or (vlan and FILTER)`.  Information from [[http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php|here]].
+Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple `dontSaveBPFs=tcp port 443:10` use something like `dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10`.  Basically `FILTER or (vlan and FILTER)`.  Information from http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php[here].
 
 == Zero byte pcap files ==
 Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with `pcapWriteSize`, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set `packetThreads` to 1 on low bandwidth networks.
@@ -575,7 +575,7 @@ When using self signed or internal root signed certs, both viewer and browsers w
 By default the `easybutton-singlehost.sh` script creates a self signed cert.  This will cause good browsers to throw a security exception.
 
 ==== Quick Fix ====
-Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with [[this google query|https://www.google.com/search?q=adding+a+self+signed+certificate]] for suggestions on your browser.
+Most browsers have a method for adding a self signed cert so its accepted and stops showing warnings.  Start with https://www.google.com/search?q=adding+a+self+signed+certificate[this google query] for suggestions on your browser.
 
 ==== Correct Fix ====
 * Contact your PKI folks and ask for a new cert, or purchase one.
@@ -636,7 +636,7 @@ viewUrl=http://node2.fqdn
 ```
 
 == How do I proxy Moloch using Apache ==
-Apache, and other web servers, can be used to provide authentication or other services for Moloch when setup as a reverse proxy.  When a reverse proxy is used for authentication it must be inline, and authentication in moloch will be turned off, however moloch will still do the authorization.  Moloch will use a username that the reverse proxy passes to moloch as a http header for settings and authorization.  See the [[architecture | https://github.com/aol/moloch/wiki/Architecture]] page for diagrams.  While operators will use the proxy to reach the moloch viewer, the viewer processes still need direct access to each other.
+Apache, and other web servers, can be used to provide authentication or other services for Moloch when setup as a reverse proxy.  When a reverse proxy is used for authentication it must be inline, and authentication in moloch will be turned off, however moloch will still do the authorization.  Moloch will use a username that the reverse proxy passes to moloch as a http header for settings and authorization.  See the https://github.com/aol/moloch/wiki/Architecture[architecture] page for diagrams.  While operators will use the proxy to reach the moloch viewer, the viewer processes still need direct access to each other.
 
 * Install apache, turn on the auth method of your choice, and make sure mod_ssl is loaded
 * Set up a SSL proxy:
