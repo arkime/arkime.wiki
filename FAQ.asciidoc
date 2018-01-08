@@ -746,3 +746,14 @@ First, look at `viewer.log` on both the viewer machine and the remote machine an
 .. Change your mind :)
 .. Reuse the same node name as previously with a `-n` option
 .. Use the viewUrl for that old nodename that points to the new host.
+
+== Parliament ==
+
+=== Sample Apache Config ===
+
+Parliament is designed to run behind a reverse proxy such as apache.  Basically you just need to tell apache to send all root requests and any /parliament requests to the parliament server.
+
+```
+ProxyPassMatch   ^/$ http://localhost:8008/parliament retry=0
+ProxyPass        /parliament/ http://localhost:8008/parliament/ retry=0
+```
