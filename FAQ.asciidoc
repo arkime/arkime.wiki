@@ -66,6 +66,8 @@ Here is the common check list:
 . No errors in /data/moloch/logs/capture.log
 .. Check that capture is running with pgrep -lf capture
 . that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
+.. Make sure the nodes are showing packets being received
+.. Make sure the timestamp for nodes is recent (within 5 seconds)
 
 === How do I upgrade to Moloch 1.0 alpha ===
 
