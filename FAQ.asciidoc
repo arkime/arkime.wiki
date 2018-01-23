@@ -357,11 +357,16 @@ Prior to version 0.14 the recommended assumption was 1.5Gbps.
 
 [#Moloch_requires_full_packet_captures_error]
 === Moloch requires full packet captures error ===
-When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.
+When you get an error about the capture length not matching the packet length, it is *NOT* an issue with Moloch.  The issue is with the network card settings.
 
-The sample config files turn off many common features but there are still some common problems:
+By default modern network cards offload work that the CPUs would need to do.
+They will defragment packets or reassemble tcp sessions and pass the results to the host.
+However this is NOT what we want for packet captures, we want what is actually on the network.  
+So you will need to configure the network card to turn off all the features hide the real packets from Moloch.
 
-. If using a VM for moloch, turn off the features on the physical interface the vm interface is mapped to
+The sample config files (`/data/moloch/bin/moloch_config_interfaces.sh`) turn off many common features but there are still some possible problems:
+
+. If using a VM for Moloch, you need to turn off the features on the physical interface the vm interface is mapped to
 . If using a fancy card there may be other features that need to be turned off.
 .. You can find them usually with `ethtool -k INTERFACE | grep on`  -- Anything that is still on, turn off and see if that fixes the problem
 .. For example `ethtool -K INTERFACE tx off sg off gro off gso off lro off tso off`
@@ -369,7 +374,7 @@ The sample config files turn off many common features but there are still some c
 There are two work arounds:
 
 . If you are reading from a file you can set `readTruncatedPackets=true` in the config file, this is the only solution for saved .pcap files
-. Otherwise you can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
+. You can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
 
 === Why am I dropping packets? ===
 ==== Network Card Config ====
@@ -760,3 +765,4 @@ Parliament is designed to run behind a reverse proxy such as apache.  Basically 
 ProxyPassMatch   ^/$ http://localhost:8008/parliament retry=0
 ProxyPass        /parliament/ http://localhost:8008/parliament/ retry=0
 ```
+
