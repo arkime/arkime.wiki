@@ -145,7 +145,7 @@ If queries are too slow the easiest fix is to add additional elasticsearch nodes
 Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the `daily.sh` script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
 === Adding additional nodes ===
-See detailed instructions in the [[Multiple-Host-HOWTO]] wiki page
+See detailed instructions in the link:./Multiple-Host-HOWTO[wiki page].
 
 === Removing nodes ===
 * First, configure elasticsearch to exclude the nodes being removed.  In this example, nodes `moloches-05a`, `moloches-05b`, `moloches-06a`, `moloches-06b` are all being removed. Either `_name` or `_ip` can be used to match.
@@ -345,7 +345,8 @@ Sample vendors
 
 
 === What kind of packet capture speeds can moloch-capture handle? ===
-Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  See [[Architecture]] and [[Multiple-Host-HOWTO]] for more information.
+Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  
+See link:./Architecture[Architecture] and link:./Multiple-Host-HOWTO[Multiple-Host-HOWTO] for more information.
 
 To test the RAID device use:
 ```
@@ -446,7 +447,7 @@ Other things to do/check:
 
 ==== High Performance Settings ====
 
-See [[Settings#high-performance-settings|Settings]]
+See link:./Settings#high-performance-settings[settings]
 
 
 === How do I import existing PCAPs? ===
