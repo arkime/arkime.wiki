@@ -362,7 +362,7 @@ When you get an error about the capture length not matching the packet length, i
 By default modern network cards offload work that the CPUs would need to do.
 They will defragment packets or reassemble tcp sessions and pass the results to the host.
 However this is NOT what we want for packet captures, we want what is actually on the network.  
-So you will need to configure the network card to turn off all the features hide the real packets from Moloch.
+So you will need to configure the network card to turn off all the features that hide the real packets from Moloch.
 
 The sample config files (`/data/moloch/bin/moloch_config_interfaces.sh`) turn off many common features but there are still some possible problems:
 
@@ -385,6 +385,8 @@ ethtool -G eth0 rx 4096 tx 4096
 # Turn off feature, see available features with ethtool -k eth0
 ethtool -K eth0 rx off tx off gs off tso off gso off
 ```
+
+If Moloch was installed from the deb/rpm and the Configure script was used, this should already be done in `/data/moloch/bin/moloch_config_interfaces.sh`
 
 ==== Moloch Config ====
 Version prior to 0.14 use `pcapWriteMethod=thread-direct` for a separate thread for all disk reads/writes.  For versions since 0.14 use `pcapWriteMethod=simple`.
