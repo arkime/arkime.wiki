@@ -355,6 +355,7 @@ This is the MAX disk performance.  If you don't want to drop any packets, you sh
 
 Prior to version 0.14 the recommended assumption was 1.5Gbps.
 
+[#Moloch_requires_full_packet_captures_error]
 === Moloch requires full packet captures error ===
 When you get an error about the capture length not matching the packet length, this is *NOT* an issue in Moloch.  Instead this is an issue with the setup.  By default modern network cards offload the work that the CPUs would need to do and will defragment packets or reassemble tcp sessions and pass the results to the host.  However this is NOT what we want for packet captures, we want what is actually on the network.  So you need to tell the network card to turn off all the features that do these types of things.
 
