@@ -392,7 +392,7 @@ If Moloch was installed from the deb/rpm and the Configure script was used, this
 Version prior to 0.14 use `pcapWriteMethod=thread-direct` for a separate thread for all disk reads/writes.  For versions since 0.14 use `pcapWriteMethod=simple`.
 
 ==== Kernel and TPACKET_V3 support ====
-Since Moloch 0.16.1 there is a tpacketv3 reader plugin, which can be used with Kernels 3.2 and later.  [[Settings#Reader_tpacketv3_Settings]]
+Since Moloch 0.16.1 there is a tpacketv3 reader plugin, which can be used with Kernels 3.2 and later.  Plugin link:../Settings#Reader_tpacketv3_Settings[settings] information.
 
 Prior to version 0.14 the recommendation is to compile libpcap with tpacket_v3 support.  Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running `nm moloch-capture | grep pcap_read_linux_mmap_v3`
 
