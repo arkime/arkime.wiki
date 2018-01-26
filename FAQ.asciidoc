@@ -69,6 +69,7 @@ Here is the common check list:
 .. Make sure the nodes are showing packets being received
 .. Make sure the timestamp for nodes is recent (within 5 seconds)
 
+[#How_do_I_upgrade_to_Moloch_1]
 === How do I upgrade to Moloch 1.0 alpha ===
 
 Currently 1.0 is NOT ready for production data, use for testing only
@@ -210,6 +211,7 @@ kill <pid(s)> # since ES 2
 /data/moloch/bin/run_es.sh
 ```
 
+[#How_do_I_upgrade_to_ES_5x]
 === How do I upgrade to ES 5.x ===
 **ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.**
 
@@ -240,6 +242,7 @@ Second outage: Upgrade to ES 5
 * Wait for cluster to go GREEN, this will take **LONGER** then usual as ES upgrades things from 2.x to 5.x format.  `curl http://localhost:9200/_cat/health`
 * Start viewers and captures
 
+[#How_do_I_upgrade_to_ES_2x_from_ES_1x]
 === How do I upgrade to ES 2.x from ES 1.x? ===
 **ES 2.x is only supported by Moloch 0.12.3 and later.**
 
