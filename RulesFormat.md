@@ -57,6 +57,8 @@ The following example would require that the protocols field is set to tls and t
 The operations are a map of the fields to set in the session.  There are some special field names that set meta data about the session.
 
 Special field names
-* _dontSaveSPI=1                - Don't save SPI data for session
-* _maxPacketsToSave=X           - Don't save more then X packets
-* _minPacketsBeforeSavingSPI=X  - Don't save SPI data unless X many packets have been sent/received
+
+* `_dontSaveSPI: 1`                 - Don't save SPI data for session
+* `_maxPacketsToSave: 12`           - Don't save more then 12 packets
+* `_minPacketsBeforeSavingSPI: 33`  - Don't save SPI data unless 33 many packets have been sent/received
+
