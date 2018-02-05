@@ -19,7 +19,7 @@ rules:
     fields:
       protocols:
       - tls
-     ops:
+    ops:
        _maxPacketsToSave: 10
 ```
 ## When
