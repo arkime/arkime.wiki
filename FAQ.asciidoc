@@ -476,7 +476,7 @@ Versions prior 0.14.2 require multiple moloch-capture processes, since a capture
  [moloch-m01b]
  interface=eth5
 ```
-* If `hostname` on the machine doesn't return a FQDN, you'll also need to set a viewUrl.
+* If `hostname` + `domainname` on the machine doesn't return a FQDN, you'll also need to set a viewUrl, or easier use the --host option.
 * Create two start up scripts.  You will now need to specify the moloch node name with the -n option and change the log files so they are separate.
 ```
  TDIR=/data/moloch
@@ -645,6 +645,7 @@ npm install
 === Error: getaddrinfo EADDRINFO ===
 This seems to be caused when proxying requests from one viewer node to another and the machines don't use FQDNs for their hostnames and the short hostnames are not resolvable by DNS.  You can check if your machine uses FQDNs by running the `hostname` command.  There are several options to resolve the error:
 
+. Use the --host option on capture
 . Configure the OS to use FQDNs.
 . Make it so DNS can resolve the shortnames or add the shortnames to the hosts file.
 . Edit config.ini and add a viewUrl for each node.  This part of the config file must be the same on all machines.  (We recommend you just use the same config file everywhere).  Example:
@@ -734,9 +735,10 @@ First the SPI records are created on the moloch-capture side.
 When pcap is retrieved from the viewer it looks up the nodename associated with the record.
 
 . Each moloch-viewer process gets a nodename, either by the `-n` command line option or evertying in front of the first period of the hostname.
-. If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common cause with one capture process per capture node.
+. If the SPI nodename is the same as the moloch-viewer nodename it can be processed locally, STOP HERE.  This is the common case with one capture process per capture node.
 . If the stats[nodename].hostname is the same as the moloch-viewer's hostname (exact match) then it can be processed locally, STOP HERE.  Remember this is written by capture above.  This is the common case with multiple capture processes per capture node.
 . If we make it here, the pcap data isn't local and it must be proxied
+. If --host was used on the capture node use that
 . If there is a viewUrl set in the [nodename] section use that
 . If there is a viewUrl set in the [default] section use that
 . Use stats[nodename].hostname:[nodename section - viewPort setting]
