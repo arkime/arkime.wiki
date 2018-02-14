@@ -10,7 +10,7 @@ WISE was first available with Moloch 0.11.3
 === wiseService===
 The wiseService is the proxy and aggregator between moloch-capture and the various data sources.  All the moloch-capture processes need to be able to reach it.  If using external or commercial services then wiseService also needs to be able to reach those services.  So pay attention to the networks available and machine setup.
 * Pick a host on the correct networks and checkout moloch, wiseService lives in <code>/data/moloch/wiseService</code>
-* Initial install can be done with <code>Configure --wise</code> starting with Moloch 0.20.2
+* Initial install can be done with <code>/data/moloch/bin/Configure --wise</code> starting with Moloch 0.20.2
 ==== wiseService Settings====
 Most settings will be in the individual sources for wise, however there are a few global settings
 
