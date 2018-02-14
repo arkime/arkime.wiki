@@ -20,7 +20,7 @@ rules:
       protocols:
       - tls
     ops:
-       _maxPacketsToSave: 10
+      _maxPacketsToSave: 10
 ```
 ## When
 
