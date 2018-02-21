@@ -18,7 +18,7 @@ Example same list of ips, but now we optionally set an extra tag and the dns.hos
 
 It is also possible to create NEW fields inside the tagger file.  These new fields are comments and must start with <code>#field:</code>.  To save typing and bytes, it is possible to create shortcuts that are valid just for that file.
 
-Example same list of ips, but now we create 2 new fields: whatever.str and whatever.int, plus create a shortcut for the tags field.
+Example same list of ips, but now we create 2 new fields: whatever.str and whatever.int, plus create a shortcut for the tags field.  Note that "str" and "int" are the names of the fields and not data types.  The new fields will show up in SPI view in a new group called "whatever."
 <pre>
 #field:whatever.str;kind:lotermfield;count:true;friendly:A String;db:whatever.str-term;help:Help for String;shortcut:0
 #field:whatever.int;kind:integer;count:true;friendly:A Integer;db:whatever.dbint;help:Help for integer;shortcut:1
@@ -28,6 +28,21 @@ Example same list of ips, but now we create 2 new fields: whatever.str and whate
 10.0.0.3
 </pre>
 
+Valid values for "kind:"
+
+<ul>
+<li>ip          : ip</li>
+<li>lotextfield : lower case tokenized string</li>
+<li>textfield   : tokenized string</li>
+<li>lotermfield : lower case non tokenized string</li>
+<li>termfield   : non tokenized string</li>
+<li>uptermfield : upper case non tokenized string</li>
+<li>integer     : integer</li>
+</ul>
+
+The "db:" entry for a term field must end in "-term."  E.g. "db:whatever.str-term"
+
+After adding a new field, restart the Viewer in order to see it in SPI View.
 
 Field definition
 {|
