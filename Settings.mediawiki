@@ -100,7 +100,7 @@ Order of config variables:
 |-
 |packetThreads
 |1
-|Number of threads to use to process packets.  Basically how much CPU to dedicate, increase this if you get errors about dropping packets.
+|Number of threads to use to process packets AFTER the reader has received the packets.  This also controls how many packet queues there are, since each thread has its own queue. Basically how much CPU to dedicate to parsing the packets.  Increase this if you get errors about dropping packets or the packetQ is over flowing. 
 |-
 |serverSecret
 |Value of password secret
@@ -332,7 +332,7 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 |- 
 | tpacketv3NumThreads
 | 2
-| The number of threads used to read packets from each interface.
+| The number of threads used to read packets from each interface.  These threads take the packets from the AF packet interface and place them into the packet queues.
 |}
 
 ===Reader daq Settings===
