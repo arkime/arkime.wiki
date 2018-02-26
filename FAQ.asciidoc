@@ -573,7 +573,9 @@ If still having pcap delete issues:
 Turns out BPF filters are tricky. :)  When the network is using vlans, then at compile time, BPFs need to know that fact.  So instead of a nice simple `dontSaveBPFs=tcp port 443:10` use something like `dontSaveBPFs=tcp port 443 or (vlan and tcp port 443):10`.  Basically `FILTER or (vlan and FILTER)`.  Information from http://www.christian-rossow.de/articles/tcpdump_filter_mixed_tagged_and_untagged_VLAN_traffic.php[here].
 
 === Zero byte pcap files ===
-Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with `pcapWriteSize`, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set `packetThreads` to 1 on low bandwidth networks.
+Moloch buffers writes to disk, which is great for high bandwidth networks, but bad for low bandwidth networks.  How much data is buffered is controlled with `pcapWriteSize`, which defaults to 262144 bytes.  An important thing to remember is the buffer is per thread, so set `packetThreads` to 1 on low bandwidth networks.  There is no time limit on the buffer before 1.0, so you must wait until the entire buffer is full before data will be written to disk.
+
+Starting with 1.0, Moloch will now write a portion of what is buffered after 10 seconds of no writes.  However it will still buffer the last pagesize bytes, usually either 512 or 4096 bytes depending on the sytem.
 
 You can also end up with many zero byte pcap files if the disk is full, see PCAP Deletion.
 
