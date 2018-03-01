@@ -68,6 +68,8 @@ Here is the common check list:
 . that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
 .. Make sure the nodes are showing packets being received
 .. Make sure the timestamp for nodes is recent (within 5 seconds)
+. verify that there is no `bpf=` in config.ini that is dropping all the traffic
+. restart moloch-capture and add a `--debug` option
 
 [#How_do_I_upgrade_to_Moloch_1]
 === How do I upgrade to Moloch 1.0 alpha ===
