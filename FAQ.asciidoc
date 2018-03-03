@@ -631,7 +631,7 @@ Contact your PKI folks and ask for a new cert, or purchase one (they are $25 or 
 Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.
 
 * Chrome 53+  (All development is done with Chrome Stable)
-* Firefox 49+
+* Firefox 54+
 * Opera 40+
 * Safari 10+
 * Edge 14+
