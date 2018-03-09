@@ -80,7 +80,7 @@ Moloch 1.0 has some large changes and updates that will require all session data
 The reindexing is done in the background AFTER upgrading so there is little downtime.  
 
 * All the field names have been renamed, and analyzed fields have been removed
-* Country codes are being changed from 3 character to 3 character
+* Country codes are being changed from 3 character to 2 character
 * Tags will be migrated if added with 0.14.1 or later
 * The data for http.hasheader and email.hasheader will not migrate
 
