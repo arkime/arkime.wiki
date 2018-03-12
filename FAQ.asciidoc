@@ -595,7 +595,7 @@ Click on the owl
 === Map counts are wrong ===
 * The source and destination ips are each counted, so the map should total twice the number of sessions.
 * Currently elasticsearch only has accurate counts up to 2 billion uniques.
-* Some countries aren't shown, but can still be searched using their ISO-3.
+* Some countries aren't shown, but can still be searched using their ISO-3 (< 1.0) or ISO-2 (>= 1.0).
 
 === Self signed or internal root cert issues ===
 When using self signed or internal root signed certs, both viewer and browsers will have issues.
