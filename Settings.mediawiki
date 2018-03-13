@@ -467,7 +467,7 @@ cluster2=url:https://cluster2.example.com:8005;passwordSecret:foo;name:Test Clus
 |}
 
 ==Multi Viewer Settings==
-The multi viewer is useful when you have multiple Moloch clusters that you want to search across.  To use an extra viewer process and a multies process must be started.  These two processes can share the same config file and node name section.  The viewer process uses the SAME configuration values as above.
+The multi viewer is useful when you have multiple Moloch clusters that you want to search across.  To use the multi viewer, an extra viewer process and a multies process must be started.  The viewer process works like a normal viewer process, except instead of talking to a elasticsearch server, it talks to a multies server that proxies the queries to all the real elasticsearch servers. These two processes can share the same config file and node name section.  The viewer part uses the SAME configuration values as above if you need to set anything.
 
 A sample configuration for multi viewer.  The elasticsearch variable points to the multies.js process.
 ```
@@ -479,6 +479,13 @@ multiES = true
 multiESPort = 8200
 multiESHost = localhost
 multiESNodes = escluster1.example.com:9200,prefix:PREFIX;escluster2.example.com:9200
+```
+
+Which you would then use by starting both the multiviewer and multies
+```
+cd /data/moloch/viewer
+/data/moloch/bin/node viewer.js -n multi-viewer
+/data/moloch/bin/node multies.js -n multi-viewer
 ```
 
 
