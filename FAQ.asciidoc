@@ -95,6 +95,7 @@ To upgrade:
 * Download the 1.0.0 Beta from https://molo.ch/#oneoh
 * Shutdown all capture, viewer and wise processes
 * Install Moloch 1.0.0
+* Run `/data/moloch/bin/moloch_update_geo.sh` which will download the new mmdb style maxmind files
 * Run `db.pl http://localhost:9200 upgrade`
 * Start wise, then capture, then viewers
 * Verify that NEW data is being collected and showing up in viewer
