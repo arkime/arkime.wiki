@@ -72,7 +72,7 @@ Here is the common check list:
 . restart moloch-capture and add a `--debug` option
 
 [#How_do_I_upgrade_to_Moloch_1]
-=== How do I upgrade to Moloch 1.0 alpha ===
+=== How do I upgrade to Moloch 1.0 ===
 
 Currently 1.0 is considered beta software.  Field names are now stable.  Please don't use for data you don't want to loose.
 
