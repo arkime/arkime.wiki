@@ -532,9 +532,9 @@ Usually moloch-capture is started as root so that it can open the interfaces and
 === How to reduce amount of traffic/pcap? ===
 Listed in order from highest to lowest benefit to Moloch
 
-# Setting the `bfp=` filter will stop Moloch from seeing the traffic.
-# Adding CIDRs to the `packet-drop-ips` section will stop Moloch from adding packets to the PacketQ
-# Using link:./RulesFormat[Rules] it is possible to control if the packets are written to disk or the SPI data is sent to Elasticsearch
+. Setting the `bfp=` filter will stop Moloch from seeing the traffic.
+. Adding CIDRs to the `packet-drop-ips` section will stop Moloch from adding packets to the PacketQ
+. Using link:./RulesFormat[Rules] it is possible to control if the packets are written to disk or the SPI data is sent to Elasticsearch
 
 === Life of a packet ===
 Moloch capture supports many options for controlling which packets are captured, processed, and saved to disk.
