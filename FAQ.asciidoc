@@ -74,7 +74,7 @@ Here is the common check list:
 [#How_do_I_upgrade_to_Moloch_1]
 === How do I upgrade to Moloch 1.0 ===
 
-Currently 1.0 is considered beta software.  Field names are now stable.  Please don't use for data you don't want to loose.
+Currently 1.0 is considered beta software.  Please don't use for data you don't want to loose.
 
 Moloch 1.0 has some large changes and updates that will require all session data to be reindexed.
 The reindexing is done in the background AFTER upgrading so there is little downtime.  
@@ -83,6 +83,7 @@ The reindexing is done in the background AFTER upgrading so there is little down
 * Country codes are being changed from 3 character to 2 character
 * Tags will be migrated if added with 0.14.1 or later
 * The data for http.hasheader and email.hasheader will not migrate
+* IPv6 is fully supported and uses the Elasticsearch ip type
 
 
 If you have any special parsers, tagger, plugins or wise source you may have to change configurations.
@@ -94,15 +95,17 @@ To upgrade:
 * First make sure you are using ES 5.5.x (5.6 recommended) and Moloch 0.20.2 or 0.50.x before continuing.
 * Download the 1.0.0 Beta from https://molo.ch/#oneoh
 * Shutdown all capture, viewer and wise processes
+* Disable any db.pl expire or optimize jobs, or curator
 * Install Moloch 1.0.0
-* Run `/data/moloch/bin/moloch_update_geo.sh` which will download the new mmdb style maxmind files
+* Run `/data/moloch/bin/moloch_update_geo.sh` on all capture nodes which will download the new mmdb style maxmind files
 * Run `db.pl http://localhost:9200 upgrade`
-* Start wise, then capture, then viewers
+* Start wise, then capture, then viewers.  Watch the capture.log file for any warnings/errors.
 * Verify that NEW data is being collected and showing up in viewer
-* To reindex old moloch data, in the viewer directory run `/data/moloch/viewer/reindex2.js --slices 3 [any options you use with viewer.js]`
+* To reindex old moloch data, in the viewer directory run `/data/moloch/viewer/reindex2.js --slices X`
+** The number of slices should be between 2 and the number of shards each index has, the higher the faster but more elasticsearch CPU that will be used
+** Run inside screen or tmux to handle terminal disconnects
 ** reindexing can take minutes or days per session index depending on size
 *** If it is restarted it will only reindex session indices that didn't finish previously
-*** You may want to run inside screen or tmux to handle terminal disconnects
 ** this will reindex all data from prior versions of Moloch
 ** it starts at most recent indices and works backwards
 ** use --slices <num> to increase the number of parallel workers, default 3
