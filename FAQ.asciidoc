@@ -99,7 +99,8 @@ To upgrade:
 * Start wise, then capture, then viewers.  Watch the capture.log file for any warnings/errors.
 * Verify that NEW data is being collected and showing up in viewer, all old data will not show up yet.
 
-Once 1.0 is working, its time to reindex the old session data
+Once 1.0 is working, its time to reindex the old session data:
+
 * Disable any db.pl expire or optimize jobs, or curator
 * Start screen or tmux since this will take several days
 * In the /data/moloch/viewer directory run `/data/moloch/viewer/reindex2.js --slices X`
