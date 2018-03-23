@@ -111,6 +111,7 @@ Once 1.0 is working, its time to reindex the old session data:
 ```
 curl -XDELETE 'http://localhost:9200/sessions-*'
 ```
+* Reenable any db.pl expire or optimize jobs, or curator
 
 == Elasticsearch ==
 === How many elasticsearch nodes or machines do I need? ===
