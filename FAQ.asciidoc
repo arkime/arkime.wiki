@@ -75,12 +75,12 @@ Here is the common check list:
 === How do I upgrade to Moloch 1.0 ===
 
 Moloch 1.0 has some large changes and updates that will require all session data to be reindexed.
-The reindexing is done in the background AFTER upgrading so there is little downtime.  
+The reindexing is done in the background AFTER upgrading so there is little downtime.  Large changes in 1.0 include:
 
 * All the field names have been renamed, and analyzed fields have been removed
 * Country codes are being changed from 3 character to 2 character
-* Tags will be migrated if added with 0.14.1 or later
-* The data for http.hasheader and email.hasheader will not migrate
+* Tags will NOT be migrated if added before 0.14.1
+* The data for http.hasheader and email.hasheader will NOT migrate
 * IPv6 is fully supported and uses the Elasticsearch ip type
 
 
@@ -90,28 +90,30 @@ If you have any special parsers, tagger, plugins or wise source you may have to 
 
 To upgrade:
 
-* First make sure you are using ES 5.5.x (5.6 recommended) and Moloch 0.20.2 or 0.50.x before continuing.
-* Download 1.0.0 from https://molo.ch/#oneoh
+* First make sure you are using ES 5.5.x (5.6 recommended) and Moloch 0.20.2 or 0.50.x before continuing.  Upgrade to those version first!
+* Download 1.0.0 from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
 * Install Moloch 1.0.0
 * Run `/data/moloch/bin/moloch_update_geo.sh` on all capture nodes which will download the new mmdb style maxmind files
 * Run `db.pl http://localhost:9200 upgrade` once
-* Start wise, then capture, then viewers.  Watch the capture.log file for any warnings/errors.
-* Verify that NEW data is being collected and showing up in viewer, all old data will not show up yet.
+* Start wise, then capture, then viewers.  Especially watch the capture.log file for any warnings/errors.
+* Verify that NEW data is being collected and showing up in viewer, all old data will NOT show up yet.
 
 Once 1.0 is working, its time to reindex the old session data:
 
 * Disable any db.pl expire or optimize jobs, or curator
 * Start screen or tmux since this will take several days
 * In the /data/moloch/viewer directory run `/data/moloch/viewer/reindex2.js --slices X`
-** The number of slices should be between 2 and the number of shards each index has, the higher the faster but more elasticsearch CPU that will be used
+** The number of slices should be between 2 and the number of shards each index has, the higher the faster but more elasticsearch CPU that will be used.  We recommend 1/2 the number of shards.
 ** You can optionally add a --index option if there are indices you need to reindex first, otherwise it will work from newest to oldest
+** You can optionally add a --deleteOnDone, which will delete indices as they are converted, but you may want to try a reindex first on 1 index to make sure it is working.
 * As reindex runs old data will show up in viewer
 * Delete ALL old indices with 
 ```
 curl -XDELETE 'http://localhost:9200/sessions-*'
 ```
-* Reenable any db.pl expire or optimize jobs, or curator
+* Once the reindex finishes run the db.pl expire/optimize job manually, this will take a while
+* Now can reenable any db.pl expire or optimize jobs, or curator
 
 == Elasticsearch ==
 === How many elasticsearch nodes or machines do I need? ===
