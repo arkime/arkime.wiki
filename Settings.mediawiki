@@ -47,11 +47,19 @@ Order of config variables:
 |-
 |geoipASNFile
 |EMPTY
-|Path to the maxmind geoip ASN file.  [[Download free version| http://www.maxmind.com/download/geoip/database/asnum/GeoIPASNum.dat.gz]]
+|(Pre 1.0) Path to the maxmind geoip ASN file.  [[Download free version| http://www.maxmind.com/download/geoip/database/asnum/GeoIPASNum.dat.gz]]
 |-
 |geoipFile
 |EMPTY
-|Path to the maxmind geoip country file.  [[Download free version|http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz]]
+| (Pre 1.0) Path to the maxmind geoip country file.  [[Download free version|http://geolite.maxmind.com/download/geoip/database/GeoLiteCountry/GeoIP.dat.gz]]
+|-
+|geoLite2ASN
+|/data/moloch/etc/GeoLite2-ASN.mmdb
+|(>= 1.0) Path to the maxmind geoip ASN file.  [[Download free version| https://updates.maxmind.com/app/update_secure?edition_id=GeoLite2-ASN]]
+|-
+|geoLite2Country
+|/data/moloch/etc/GeoLite2-Country.mmdb
+| (>= 1.0) Path to the maxmind geoip country file.  [[Download free version|https://updates.maxmind.com/app/update_secure?edition_id=GeoLite2-Country]]
 |-
 |httpRealm
 |Moloch
@@ -97,6 +105,10 @@ Order of config variables:
 |minPacketsSaveBPFs
 |
 | (since 0.14.2) Semicolon ';' separated list of bpf filters which when matched for a session have their SPI data NOT saved to Elasticsearch.  PCAP data is still saved however.  It is possible to specify the number of min packets required for SPI to be saved by ending with a :num.  A use case is a scanning host inside the network that you only want to capture if their is a conversation "tcp and host 10.10.10.10:1".
+|-
+|ouiFile
+| EMPTY
+| The mac address lookup for manufactures file [[Download free version|https://raw.githubusercontent.com/wireshark/wireshark/master/manuf]]
 |-
 |packetThreads
 |1
