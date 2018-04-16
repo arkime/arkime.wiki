@@ -41,7 +41,7 @@ Other FPC systems out there that might be useful to compare against Moloch.
 |yes
 |yes
 |yes
-|
+|hardware time-stamping
 |-
 |[[stenographer|https://github.com/google/stenographer]]
 |opensource
