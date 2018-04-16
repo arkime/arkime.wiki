@@ -10,9 +10,9 @@ Other FPC systems out there that might be useful to compare against Moloch.
 |-
 |[[corvil capture|https://www.corvil.com/products/corvil-platform/features/corvil-capture]]
 |commercial
-|
-|
-|
+|yes
+|yes
+|yes
 |
 |-
 |[[netsniff-ng|http://netsniff-ng.org/]]
@@ -38,9 +38,9 @@ Other FPC systems out there that might be useful to compare against Moloch.
 |-
 |[[solarcapture|https://www.solarflare.com/solarcapture]]
 |commercial
-|
-|
-|
+|yes
+|yes
+|yes
 |
 |-
 |[[stenographer|https://github.com/google/stenographer]]
