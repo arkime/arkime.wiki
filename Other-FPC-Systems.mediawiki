@@ -15,7 +15,7 @@ Other FPC systems out there that might be useful to compare against Moloch.
 |
 |
 |-
-|[[netsniff|http://netsniff-ng.org/]]
+|[[netsniff-ng|http://netsniff-ng.org/]]
 |opensource
 |?
 |no
