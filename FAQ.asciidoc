@@ -112,8 +112,8 @@ Once 1.0 is working, its time to reindex the old session data:
 ```
 curl -XDELETE 'http://localhost:9200/sessions-*'
 ```
-* Once the reindex finishes run the db.pl expire/optimize job manually, this will take a while
-* Now can reenable any db.pl expire or optimize jobs, or curator
+* Once the reindex finishes run the db.pl expire/optimize or curator job manually, this will take a while
+* Now can reenable any db.pl expire or optimize jobs, or curator.  *Do NOT reenable crons until you let them run and finish manually.*
 
 == Elasticsearch ==
 === How many elasticsearch nodes or machines do I need? ===
