@@ -96,7 +96,7 @@ Order of config variables:
 |-
 |maxPackets
 |10000
-|Moloch writes a session record after this many packets since the last save.
+|Moloch writes a session record after this many packets since the last save.  Moloch is only tested at 10k, anything above is not recommended.
 |-
 |maxStreams
 |1500000
