@@ -216,6 +216,34 @@ kill <pid(s)> # since ES 2
 /data/moloch/bin/run_es.sh
 ```
 
+=== How do I upgrade to ES 6.x ===
+**ES 6.x is supported by Moloch 1.0 for NEW clusters and 1.2 for UPGRADING clusters.**
+
+NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 before upgrading to 1.2.  Also all reindex operations needs to be finished.
+
+We do NOT provide ES 6 startup scripts or configuration, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
+
+**Upgrading to ES 6 will REQUIRE two downtimes **
+
+First outage: If you are NOT using Moloch DB version 51 (or later) you must follow these steps while still using ES 5.x.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
+
+* Install Moloch 1.2.x
+* Shutdown capture
+* run "./db.pl http://ESHOST:9200 upgrade"
+* Restart capture
+* Verify everything is working
+* Make sure you delete the old indices that db.pl complained about
+
+Second outage: Upgrade to ES 6
+
+* Make sure you delete the old indices that db.pl complained about
+* Shutdown everything
+* Upgrade ES to 6.x
+* WARNING - path.data will have to be updated to access your old data.  If you had path.data: /data/foo you will probably need to change to /data/foo/<clustername>
+* Start ES cluster
+* Wait for cluster to go GREEN, this will take **LONGER** then usual as ES upgrades things from 5.x to 6.x format.  `curl http://localhost:9200/_cat/health`
+* Start viewers and captures
+
 [#How_do_I_upgrade_to_ES_5x]
 === How do I upgrade to ES 5.x ===
 **ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.**
