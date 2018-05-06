@@ -804,6 +804,18 @@ First, look at `viewer.log` on both the viewer machine and the remote machine an
 .. Reuse the same node name as previously with a `-n` option
 .. Use the viewUrl for that old nodename that points to the new host.
 
+=== compiled against a different Node.js version error ===
+
+Moloch uses Node.js for the viewer component, and requires many packages to work fully.  These packages must be compiled with and run using the same version of Node.js.  An error like `... was compiled against a different Node.js version using NODE_MODULE_VERSION 48. This version of Node.js requires NODE_MODULE_VERSION 57.` means that the version of Node.js used to install the packages and run the packages are different.
+
+This shouldn't happen when using the prebuilt Moloch releases.  If it does, then double check that /data/moloch/bin/node is being used to run viewer.
+
+If you built Moloch yourself, this usually happens if you have a different version of node in your path.  You will need to rebuild moloch and either
+
+* Remove the OS version of node
+* Make sure /data/moloch/bin is in your path before the OS version of node
+* Use the `--install` option to easybutton which will add to the path for you
+
 == Parliament ==
 
 === Sample Apache Config ===
