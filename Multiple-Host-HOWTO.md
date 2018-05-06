@@ -2,7 +2,7 @@ Going from a single host to a multiple host deployment isn't too difficult.  The
 
 # Expanding Elasticsearch
 
-If using the demo install you should move Elasticsearch to multiple machines if you plan to have a large Moloch cluster.  We no longer provide detailed instructions since Elastic now has lots of good tutorials.  If running on dedicated machines give up to 1/2 of physical memory (up to  30G for elasticsearch). 
+If using the demo install you should move Elasticsearch to multiple machines if you plan to have a large Moloch cluster.  We no longer provide detailed instructions since Elastic now has lots of good tutorials.  If running on dedicated machines give up to 1/2 of physical memory (up to 30G) for elasticsearch. 
 
 At a high level you will want to
 
