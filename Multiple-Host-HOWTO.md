@@ -17,4 +17,6 @@ Make sure you set `gateway.recover_after_nodes` and `gateway.expected_nodes` to 
 
 # Capture/Viewer nodes
 
-Adding multiple capture nodes is easy, just install the prebuilt deb/rpm package on each machine.  It is best to use a system like ansible or chef so you can use the same config.ini file every where and push out to each of the sensors.
+Adding multiple capture nodes is easy, just install the prebuilt deb/rpm package on each machine.  It is best to use a system like ansible or chef so you can use the same config.ini file every where and push out to each of the sensors.  As long as all the capture/viewer nodes talk to the same elasticsearch cluster they will show up in the same UI.
+
+If you set up multiple elasticsearch clusters for multiple moloch clusters you can merge the results by using a multiviewer.
