@@ -5,7 +5,7 @@ https://raw.githubusercontent.com/github/developer.github.com/master/content/v3/
 
 # Viewer API
 
-This API is not final and is subject to change.  Many of the parameters are poorly named because of DataTables requirements, however, a newer version of DataTables allows better names so they will be updated.
+This API is not final and is subject to change. Many of the APIs require a db field name, which is not the same as what you would use in an expression.  The easiest way to see database field names is to click the owl -> click the fields label on left -> click show the database fields.
 
 
 ## Retrieve available field names
