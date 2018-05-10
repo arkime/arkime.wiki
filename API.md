@@ -7,8 +7,6 @@ https://raw.githubusercontent.com/github/developer.github.com/master/content/v3/
 
 This API is not final and is subject to change.  Many of the parameters are poorly named because of DataTables requirements, however, a newer version of DataTables allows better names so they will be updated.
 
-* TOC
-{:toc}
 
 ## Retrieve available field names
 
@@ -151,7 +149,7 @@ Name | Type | Description
 
 ## /unique.txt
 
-Retrieve the unique data for a field in json format
+Retrieve the unique data for a field in text format
 
 ### Parameters
 
@@ -159,7 +157,8 @@ Name | Type | Description
 -----|------|---------------
 `date`|`integer`|The number of hours of data to return, -1 means all data
 `expression`|`string`|The expression string
-`field`|`string`|**Required**The database field name to unique on
+`exp`|`string`|The expression field name to unique on. Either exp or field is required, field is given priority if both are present.
+`field`|`string`|The database field name to unique on. Either exp or field is required, field is given priority if both are present.
 `startTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
 `stopTime`|`string`|If the date parameter not set, this is the start time of data to return. If an integer the number of seconds since Unix EPOC is used, otherwise parsed with javascript Date parser.
 `strictly`|`boolean`|When set the entire session must be inside the date range to be observed, otherwise if it overlaps it is displayed.
