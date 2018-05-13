@@ -150,27 +150,17 @@ If queries are too slow the easiest fix is to add additional elasticsearch nodes
 
 Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the `daily.sh` script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
 
-=== Adding additional nodes ===
-See detailed instructions in the link:./Multiple-Host-HOWTO[wiki page].
-
 === Removing nodes ===
-* First, configure elasticsearch to exclude the nodes being removed.  In this example, nodes `moloches-05a`, `moloches-05b`, `moloches-06a`, `moloches-06b` are all being removed. Either `_name` or `_ip` can be used to match.
-```
-curl -XPUT http://localhost:9200/_cluster/settings -d '{
-    "transient" : {
-        "cluster.routing.allocation.exclude._name" : "moloches-05*,moloches-06*"
-    }
-}'
-```
-* Now, look at `localhost:9200/_plugin/head` and make sure some indexes start to move.
-* If reducing the number of nodes and not just replacing/changing nodes, then elasticsearch must be configured to allow multiple shards per node.  At minimum, elasticsearch must be configured allowing 2 shards per node, although a large number may be required if removing many nodes.
+
+* Go into the Moloch stats page and the ES Shards subtab
+* Click on the nodes you want to remove and exclude them
+* Wait for the shards to be moved off.
+* If no shards move, you may need to config Elasticsearch to allow 2 shards per node, although a large number may be required if removing many nodes.
 ```
 curl -XPUT 'localhost:9200/sessions*/_settings' -d '{
     "index.routing.allocation.total_shards_per_node": 2
 }'
 ```
-* Once the nodes no longer have any `session*` shards, shut them down:
-    curl -XPOST 'http://localhost:9200/_cluster/nodes/moloches-05*,moloches-m06*/_shutdown'
 * If there are many shards that need to be redistributed, the defaults might take days, which is good for the cluster, but it might make you crazy.  Increase the speed from default 3 streams at 20mb (60mb/sec) to something higher like 6 streams at 50mb (300mb/sec).  Obviously, adjust for the speed of the new nodes' disks and network.
 ```
 curl -XPUT localhost:9200/_cluster/settings -d '{"transient":{
@@ -199,16 +189,9 @@ https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.htm
 
 * Download latest elasticsearch from http://www.elasticsearch.org/downloads/
 * Uncompress archive and move into `/data/moloch` (if using single host config)
-* Install recommended plugins:
-```
-cd elasticsearch-NEWVERSION
-bin/plugin -install mobz/elasticsearch-head
-bin/plugin -install lukas-vlcek/bigdesk
-```
 * Edit the ES start script so it has the correct version, `/data/moloch/bin/run_es.sh` (if using single hostconfig)
 * Shutdown current elasticsearch node:
 ```
-curl -XPOST http://localhost:9200/_shutdown # prior to ES 2
 kill <pid(s)> # since ES 2
 ```
 * Start the new version back up:
