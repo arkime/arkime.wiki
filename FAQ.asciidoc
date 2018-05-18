@@ -397,6 +397,12 @@ There are two work arounds:
 . You can increase the max packet length with `snapLen=65536` in the config file, this is not recommended
 
 === Why am I dropping packets? ===
+
+There are several different types of packet drops and reasons for packet drops.  
+
+==== Moloch Version ====
+Please make sure you are using a recent version of Moloch.  Constant improvements are made and it is hard for us to support older versions.
+
 ==== Network Card Config ====
 Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway, since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
 ```
@@ -408,22 +414,19 @@ ethtool -K eth0 rx off tx off gs off tso off gso off
 
 If Moloch was installed from the deb/rpm and the Configure script was used, this should already be done in `/data/moloch/bin/moloch_config_interfaces.sh`
 
-==== Moloch Config ====
-Version prior to 0.14 use `pcapWriteMethod=thread-direct` for a separate thread for all disk reads/writes.  For versions since 0.14 use `pcapWriteMethod=simple`.
-
 ==== Kernel and TPACKET_V3 support ====
-Since Moloch 0.16.1 there is a tpacketv3 reader plugin, which can be used with Kernels 3.2 and later.  Plugin link:./Settings#Reader_tpacketv3_Settings[settings] information.
-
-Prior to version 0.14 the recommendation is to compile libpcap with tpacket_v3 support.  Make sure you are running Kernel 3.2 or later and libpcap 1.5.2 or later for a 15-25% boost in capture rate supported.  You should verify that moloch-capture has been configured and compiled correctly by running `nm moloch-capture | grep pcap_read_linux_mmap_v3`
+The most common cause of packet drops with Moloch is leaving the reader default of libpcap instead of switching to tpacketv3, pfring or one of the other high performance packet readers.  We strongly recommend tpacketv3, but it does required a newer kernel of 3.2 or later.  See plugin link:./Settings#Reader_tpacketv3_Settings[settings] for more information.
 
 For those stuck on Centos 6 use `elrepo` and install `kernel-ml` on the machines that will RUN moloch-capture.  Install `kernel-ml-headers` on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
+
+==== packetThreads and the Packet Q is overflowing error ====
+The packetThreads config option controls the number of threads processing the packets, not the number of threads reading the packets off the network card.  You only need to change the value if you are getting the Packet Q is overflowing error.  To increase the number of threads the reader uses please see the documentation for the reader on the link:./Settings[settings] page.  It is limited to 24 threads, but usually you only need a few.
+
 
 ==== Disk ====
 Make sure swap has been disabled, or at the very least, isn't writing to the disk being used for pcap.
 
 Make sure the RAID isn't in the middle of a rebuild or something worse.  Most RAID cards will have a status of OPTIMAL when things are all good and DEGRADED or SUBOPTIMAL when things are bad.
-
-Another possible reason is the disk IO subsystem can't keep up which is causing moloch-capture to pause and fall behind reading the packets off the network.  For versions since 0.14.0 use `pcapWriteMethod=simple`, for versions prior to 0.14 try `pcapWriteMethod=thread-direct`.
 
 If you are using `xfs` make sure you use mount options `defaults,inode64,noatime`
 
@@ -462,6 +465,7 @@ Other things to do/check:
 ==== WISE ====
 
 * Cyclical packet drops may be caused by bad connectivity to the wise server.  Verify that the wiseService responds quickly `curl http://moloch-wise.hostname:8081/views` on the moloch-capture host that is dropping packets.
+
 
 
 ==== High Performance Settings ====
