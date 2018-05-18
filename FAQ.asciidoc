@@ -403,6 +403,12 @@ There are several different types of packet drops and reasons for packet drops.
 ==== Moloch Version ====
 Please make sure you are using a recent version of Moloch.  Constant improvements are made and it is hard for us to support older versions.
 
+==== Kernel and TPACKET_V3 support ====
+The most common cause of packet drops with Moloch is leaving the reader default of libpcap instead of switching to tpacketv3, pfring or one of the other high performance packet readers.  We strongly recommend tpacketv3, but it does required a newer kernel of 3.2 or later.  See plugin link:./Settings#Reader_tpacketv3_Settings[settings] for more information.
+
+For those stuck on Centos 6 use `elrepo` and install `kernel-ml` on the machines that will RUN moloch-capture.  Install `kernel-ml-headers` on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
+
+
 ==== Network Card Config ====
 Make sure the network card is configured correctly by increasing the ring buf to max size and turning off most of the card's features.  The features are not useful anyway, since we want to capture what is on the network instead of what the local OS sees.  Example configuration:
 ```
@@ -414,15 +420,10 @@ ethtool -K eth0 rx off tx off gs off tso off gso off
 
 If Moloch was installed from the deb/rpm and the Configure script was used, this should already be done in `/data/moloch/bin/moloch_config_interfaces.sh`
 
-==== Kernel and TPACKET_V3 support ====
-The most common cause of packet drops with Moloch is leaving the reader default of libpcap instead of switching to tpacketv3, pfring or one of the other high performance packet readers.  We strongly recommend tpacketv3, but it does required a newer kernel of 3.2 or later.  See plugin link:./Settings#Reader_tpacketv3_Settings[settings] for more information.
-
-For those stuck on Centos 6 use `elrepo` and install `kernel-ml` on the machines that will RUN moloch-capture.  Install `kernel-ml-headers` on the machines that will COMPILE moloch. Download the packages from http://elrepo.org/linux/kernel/el6/x86_64/RPMS/ .  The rebuilt Moloch RPMs already have been compiled on a machine with newer kernel.
-
 ==== packetThreads and the Packet Q is overflowing error ====
-The packetThreads config option controls the number of threads processing the packets, not the number of threads reading the packets off the network card.  You only need to change the value if you are getting the Packet Q is overflowing error.  To increase the number of threads the reader uses please see the documentation for the reader on the link:./Settings[settings] page.  It is limited to 24 threads, but usually you only need a few.
+The packetThreads config option controls the number of threads processing the packets, not the number of threads reading the packets off the network card.  You only need to change the value if you are getting the `Packet Q is overflowing` error.  The packetThreads option is limited to 24 threads, but usually you only need a few.
 
-
+To increase the number of threads the reader uses please see the documentation for the reader you are using on the link:./Settings[settings] page.  
 ==== Disk ====
 Make sure swap has been disabled, or at the very least, isn't writing to the disk being used for pcap.
 
