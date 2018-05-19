@@ -39,7 +39,7 @@ Order of config variables:
 |-
 |elasticsearch
 |http://localhost:9200
-|A '''comma''' separated list of urls to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.  If Elasticsearch requires a user/password those can be placed in the url also, http://username:password@hostname:port/
+|A '''comma''' separated list of urls to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.  If Elasticsearch requires a user/password those can be placed in the url also, http://user:pass@hostname:port
 |-
 |freeSpaceG
 |5% (&gt;= v0.12)<br>100 (&lt; v0.12)
