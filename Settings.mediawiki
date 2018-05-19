@@ -38,8 +38,8 @@ Order of config variables:
 |User to drop privileges to. The pcapDir must be writable by this user or to the group specified by '''dropGroup'''
 |-
 |elasticsearch
-|localhost:9200
-|A '''comma''' separated list of host:port pairs to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.
+|http://localhost:9200
+|A '''comma''' separated list of urls to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.  If Elasticsearch requires a user/password those can be placed in the url also, http://username:password@hostname:port/
 |-
 |freeSpaceG
 |5% (&gt;= v0.12)<br>100 (&lt; v0.12)
