@@ -156,7 +156,7 @@ Some things to check:
 * If using replication on the sessions index, turn off replication of the current day and only replicate past days.  This can be done by using `--replicas 1` with your daily `./db.pl expire` run after turning off replicate in the sessions template using `./db.pl upgrade` without the `--replicas` option
 * Make sure there is at most 1 shard of each sessions per node, if there are more run `./db.pl upgrade` again
 
-If these don't help, you need to add more nodes.
+If these don't help, you need to add more nodes or reduce the number of sessions being monitored.  You can reduce the number of sessions with link:./Settings#packetdropips[packet-drop-ips] or bpf filters or link:./RulesFormat[rules files] for example.
 
 === When do I add additional nodes?  Why are queries slow? ===
 If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk `http://moloches-machine:9200/_plugin/bigdesk/` and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
