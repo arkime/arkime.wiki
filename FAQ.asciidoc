@@ -145,6 +145,16 @@ The good news is that it is easy to add new nodes in the future, so feel free to
 === Data never gets deleted ===
 Make sure you set up something like the `db/daily.sh` script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
+=== ERROR - Dropping request /_bulk ===
+This error almost always means that your Elasticsearch cluster can not keep up with the amount of sessions that the capture nodes are trying to send it.  Some thing to check before adding more ES nodes are
+
+* Make sure each Elasticsearch node has 30G of memory and 30G of disk cache available to it.  So for example if you are on a 64G machine only run 1 Elasticsearch node on the machine
+* If you are running multiple Elasticsearch nodes make sure the disks can support the load
+* Make sure you are running the latest Elasticsearch that the version of Moloch supports, for example 5.6.7 if using Elasticesarch 5
+* If using replication on the sessions index, turn off replication of the current day and only replicate past days.  This can be done by using `--replicas 1` with your daily `./db.pl expire` run.
+
+If these don't help, I would suggest adding more nodes.
+
 === When do I add additional nodes?  Why are queries slow? ===
 If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk `http://moloches-machine:9200/_plugin/bigdesk/` and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
 
