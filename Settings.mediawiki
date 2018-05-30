@@ -277,10 +277,6 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |(?i)\.(pcap&#124;cap)$
 | Regexp to control which filenames are processed when using the -R option to moloch-capture. Since 0.11.3
 |-
-| packetsPerPoll
-| 50000
-| Number of packets to ask libnids/libpcap to read per poll/spin. Increasing may hurt stats and Elasticsearch performance, decreasing may cause more dropped packets.
-|-
 |pcapBufferSize
 |100000
 | pcap library buffer size, see man pcap_set_buffer_size
@@ -297,13 +293,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |pcapWriteMethod
 |normal
 | Specify how packets are written to disk
-* simple = (Default since 0.14) just use this
-* normal = just normal open/writes uses the linux page cache heavily (default) probably want to tune vm.dirty_ratio and vm.dirty_background_ratio
-* direct = use O_DIRECT with open/write - writes directly to drives, no page cache, increase pcapWriteSize (>= 256k, must be multiple of 4096) and packetsPerPoll (>= 100k)
-* thread = like normal, but use a thread for all the writes
-* thread-direct = direct and thread together
-* null = don't write to disk at all
+* simple = what you should probably use
+* simple-nodirect = use this with zfs/nfs
 * s3 = write packets into s3
+* null = don't write to disk at all
 |-
 | pcapWriteSize
 | 262144
