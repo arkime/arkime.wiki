@@ -91,15 +91,15 @@ If you have any special parsers, tagger, plugins or wise source you may have to 
 To upgrade:
 
 * First make sure you are using ES 5.5.x (5.6 recommended) and Moloch 0.20.2 or 0.50.x before continuing.  Upgrade to those version first!
-* Download 1.0.0 from https://molo.ch/#downloads
+* Download 1.1.1 from https://molo.ch/#downloads
 * Shutdown all capture, viewer and wise processes
-* Install Moloch 1.0.0
+* Install Moloch 1.1.1
 * Run `/data/moloch/bin/moloch_update_geo.sh` on all capture nodes which will download the new mmdb style maxmind files
 * Run `db.pl http://localhost:9200 upgrade` once
 * Start wise, then capture, then viewers.  Especially watch the capture.log file for any warnings/errors.
 * Verify that NEW data is being collected and showing up in viewer, all old data will NOT show up yet.
 
-Once 1.0 is working, its time to reindex the old session data:
+Once 1.1.1 is working, its time to reindex the old session data:
 
 * Disable any db.pl expire or optimize jobs, or curator
 * Start screen or tmux since this will take several days
@@ -213,7 +213,7 @@ kill <pid(s)> # since ES 2
 ```
 
 === How do I upgrade to ES 6.x ===
-**ES 6.x is supported by Moloch 1.0 for NEW clusters and 1.2 for UPGRADING clusters.**
+**ES 6.x is supported by Moloch 1.x for NEW clusters and 1.2 for UPGRADING clusters.**
 
 NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 before upgrading to 1.2.  Also all reindex operations needs to be finished.
 
