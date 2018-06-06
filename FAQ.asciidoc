@@ -681,7 +681,12 @@ viewUrl=http://node2.fqdn
 === How do I proxy Moloch using Apache ===
 Apache, and other web servers, can be used to provide authentication or other services for Moloch when setup as a reverse proxy.  When a reverse proxy is used for authentication it must be inline, and authentication in moloch will not be used, however moloch will still do the authorization.  Moloch will use a username that the reverse proxy passes to moloch as a http header for settings and authorization.  See the https://github.com/aol/moloch/wiki/Architecture[architecture] page for diagrams.  While operators will use the proxy to reach the moloch viewer, the viewer processes still need direct access to each other.
 
-* Install apache, turn on the auth method of your choice.  This example also uses https from apache to Moloch, but if on localhost that isn't required.
+* Install apache, turn on the auth method of your choice.  This example also uses https from apache to Moloch, but if on localhost that isn't required.  Configure it to set a special header for Moloch to check:
+```
+AuthType your_auth_method
+Require valid-user
+RequestHeader set MOLOCH_USER %{your_auth_method_concept_of_username_variable}e
+```
 * Make sure mod_ssl is loaded, and set up a SSL proxy:
 ```
 SSLProxyEngine On
@@ -694,11 +699,11 @@ ProxyPassReverse /moloch/ https://localhost:8005/
 * Edit Moloch's `config.ini`
 ** Create a new section for the moloch proxy.
 ** Set `userNameHeader` to the lower case version of the header apache is setting.
-** Set the `webBasePath` to the path used above.  All other sections should **NOT** have a `webBasePath`.
+** Set the `webBasePath` to the ProxyPath location used above.  All other sections should **NOT** have a `webBasePath`.
 ** Add a `viewHost`, so externals can't just set the `userNameHeader` and access moloch with no auth:
 ```
 [moloch-proxy]
-userNameHeader=remote_user
+userNameHeader=moloch_user
 webBasePath = /moloch/
 viewPort = 8005
 viewHost = localhost
