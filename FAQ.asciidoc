@@ -612,7 +612,7 @@ The viewer process will always leave at least 10 PCAP files on the disk, so make
 
 If still having pcap delete issues:
 
-. Make sure `freeSpaceG` is set correctly for the environent
+. Make sure `freeSpaceG` is set correctly for the environment
 . Make sure there is free space where viewer is writing its logs
 . Make sure viewer can reach elasticsearch
 . Make sure that `dropUser` or `dropGroup` can actually delete files in the pcap directory and has read/execute permissions in all parent directories
