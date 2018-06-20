@@ -617,6 +617,8 @@ If still having pcap delete issues:
 . Make sure viewer can reach elasticsearch
 . Make sure that `dropUser` or `dropGroup` can actually delete files in the pcap directory and has read/execute permissions in all parent directories
 . Make sure the pcap directory is on a filesystem with at least `maxFileSizeG * 10` space available
+. Make sure the files you think should be deleted show up on the files tab, if not use the `db.pl sync-files` command.
+. Make sure the files in the file tab don't have `locked` set, viewer won't deleted locked files
 . Try restarting viewer
 
 === dontSaveBPFs doesn't work ===
