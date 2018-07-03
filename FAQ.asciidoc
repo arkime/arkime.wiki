@@ -7,15 +7,18 @@
 
 === Why should I use Moloch? ===
 
-If you want a standalone open source full packet capture (FPC) system with meta data parsing and searching then Moloch is your answer!
+If you want a standalone open source full packet capture (FPC) system with meta data parsing and searching then Moloch may be your answer!
+Moloch allows you complete control of deployment and architecture.
+There are https://github.com/aol/moloch/wiki/Other-FPC-Systems[other FPC systems] available.
+
 
 === What OSes are supported? ===
-Moloch is no longer supported on 32 bit machines.
 We have RPMs/DEBs available at http://molo.ch/#downloads
-Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  
-A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
+Our deployment is on Centos 6 and Centos 7 with the elrepo 4.x kernel installed for packet performance increases and afpacket support.
+A large amount of development is done on Mac OS X 10.13 using MacPorts, however, it has never been tested in a production setting. :)
+Moloch is no longer supported on 32 bit machines.
 
-Moloch since 0.16 requires gcc/g++ 4.8.4 or later to compile fully.  This is because some nodejs packages require it.
+Moloch requires gcc/g++ 4.8.4 or later to compile fully.  This is because some nodejs packages require it.
 
 The following OSes should work out of the box:
 
@@ -86,7 +89,7 @@ Here is the common check list:
 === Self Signed Certs ===
 
 It is possible to get self signed certs to work with both User to Moloch Viewer and Moloch Capture to Elasticsearch, however the core team does not support or recommend it.
-Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now under $500 or you can go with free Lets Encrypt certs.  
+Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now under $500 or you can go with free Lets Encrypt certs.
 There may be folks on the Moloch slack workspace willing to help out.
 
 [#How_do_I_upgrade_to_Moloch_1]
@@ -126,7 +129,7 @@ Once 1.1.1 is working, its time to reindex the old session data:
 ** You can optionally add a --index option if there are indices you need to reindex first, otherwise it will work from newest to oldest
 ** You can optionally add a --deleteOnDone, which will delete indices as they are converted, but you may want to try a reindex first on 1 index to make sure it is working.
 * As reindex runs old data will show up in viewer
-* Delete ALL old indices with 
+* Delete ALL old indices with
 ```
 curl -XDELETE 'http://localhost:9200/sessions-*'
 ```
@@ -164,7 +167,8 @@ The good news is that it is easy to add new nodes in the future, so feel free to
 Make sure you set up something like the `db/daily.sh` script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
 
 === ERROR - Dropping request /_bulk ===
-This error almost always means that your Elasticsearch cluster can not keep up with the amount of sessions that the capture nodes are trying to send it.  You may only see the error message on your busiest capture nodes since capture tries to buffer the requests.
+This error almost always means that your Elasticsearch cluster can not keep up with the amount of sessions that the capture nodes are trying to send it.
+You may only see the error message on your busiest capture nodes since capture tries to buffer the requests.
 
 Some things to check:
 
@@ -177,9 +181,10 @@ Some things to check:
 If these don't help, you need to add more nodes or reduce the number of sessions being monitored.  You can reduce the number of sessions with link:./Settings#packetdropips[packet-drop-ips] or bpf filters or link:./RulesFormat[rules files] for example.
 
 === When do I add additional nodes?  Why are queries slow? ===
-If queries are too slow the easiest fix is to add additional elasticsearch nodes.  You should also use the bigdesk `http://moloches-machine:9200/_plugin/bigdesk/` and watch the heap memory graph.  If it is approaching the max, it is time to add more nodes or reduce the number of days being stored.
-
-Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  If you ever have one, you should immediately delete the oldest sessions-* index, update the `daily.sh` script to delete more often, and restart the elasticsearch cluster.  Then you should order more machines. :)
+If queries are too slow the easiest fix is to add additional elasticsearch nodes.
+Elasticsearch doesn't do well if Java hits an OutOfMemory condition.  
+If you ever have one, you should immediately delete the oldest sessions2-* index, update the `daily.sh` script to delete more often, and restart the elasticsearch cluster.
+Then you should order more machines. :)
 
 === Removing nodes ===
 
@@ -223,7 +228,7 @@ https://www.elastic.co/guide/en/elasticsearch/reference/2.3/rolling-upgrades.htm
 * Edit the ES start script so it has the correct version, `/data/moloch/bin/run_es.sh` (if using single hostconfig)
 * Shutdown current elasticsearch node:
 ```
-kill <pid(s)> # since ES 2
+kill <pid(s)>
 ```
 * Start the new version back up:
 ```
@@ -262,7 +267,7 @@ Second outage: Upgrade to ES 6
 === How do I upgrade to ES 5.x ===
 **ES 5.x is supported by Moloch 0.17.1 for NEW clusters and 0.18.1 for UPGRADING clusters.**
 
-ES 5.0.x, 5.1.x and 5.3.0 are NOT supported because of ES bugs/issues.  We currently use 5.6.2.
+ES 5.0.x, 5.1.x and 5.3.0 are NOT supported because of ES bugs/issues.  We currently use 5.6.7.
 
 WARNING - If you have sessions-* indices created with ES 1.x, you can NOT upgrade.  Those indices will need to be deleted.
 
@@ -282,7 +287,7 @@ First outage: If you are NOT using Moloch DB version 34 (or later) you must foll
 
 Second outage: Upgrade to ES 5
 
-* You MUST be on ES 2.4.x and Moloch DB version 34 (or later) before using ES 5 (see above) 
+* You MUST be on ES 2.4.x and Moloch DB version 34 (or later) before using ES 5 (see above)
 * Shutdown EVERYTHING (elasticsearch, viewer, capture)
 * Upgrade ES to 5.6.x
 * Start ES cluster
@@ -349,7 +354,7 @@ Some things to remember when selecting a machine:
 
 * An average of 1Gbps of network traffic requires 11TB of disk a day.  For example to store 7 days of 2.5Gbps average traffic you need 7*2.5*11 or 192.5TB of disk space.
 * The total bandwidth number must include both RX and TX bandwidth.  For example a 10G link can really produce up to 20G of traffic to capture, 10G in each direction.  Include both directions in your calculations.
-* Don't overload network links to capture.  Monitoring a 10G link with an average of 4 Gbps for both RX and TX should use two 10G moloch-capture links, since 8G average is close to the 10G max.  For example a burst/peak of 5 Gbps will overload a single 10G link and packets will drop.
+* Don't overload network links to capture.  Monitoring a 10G link with an average of 4Gbps RX AND 4Gbps TX should use two 10G moloch-capture links, since 8Gbps is close to the max.
 * Moloch requires all packets from the same 5-tuple to be processed by the same moloch-capture process.
 
 When selecting Moloch capture boxes, standard "Big Data" boxes might be the best bet. ($10k-$25k each)  Look for:
@@ -390,12 +395,13 @@ Just like with Moloch with commodity hardware, you don't necessarily have to pay
 Sample vendors
 
 * Arista - https://www.arista.com/en/solutions/tap-aggregation
-* Ixia - https://www.ixiacom.com/products/network-packet-brokers
 * Gigamon - https://www.gigamon.com/
+* Ixia - https://www.ixiacom.com/products/network-packet-brokers
 
 
 === What kind of packet capture speeds can moloch-capture handle? ===
-Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.  
+
+Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.
 See link:./Architecture[Architecture] and link:./Multiple-Host-HOWTO[Multiple-Host-HOWTO] for more information.
 
 To test the RAID device use:
@@ -412,7 +418,7 @@ When you get an error about the capture length not matching the packet length, i
 
 By default modern network cards offload work that the CPUs would need to do.
 They will defragment packets or reassemble tcp sessions and pass the results to the host.
-However this is NOT what we want for packet captures, we want what is actually on the network.  
+However this is NOT what we want for packet captures, we want what is actually on the network.
 So you will need to configure the network card to turn off all the features that hide the real packets from Moloch.
 
 The sample config files (`/data/moloch/bin/moloch_config_interfaces.sh`) turn off many common features but there are still some possible problems:
@@ -429,7 +435,7 @@ There are two work arounds:
 
 === Why am I dropping packets? ===
 
-There are several different types of packet drops and reasons for packet drops.  
+There are several different types of packet drops and reasons for packet drops.
 
 ==== Moloch Version ====
 Please make sure you are using a recent version of Moloch.  Constant improvements are made and it is hard for us to support older versions.
@@ -460,6 +466,11 @@ To increase the number of threads the reader uses please see the documentation f
 Make sure swap has been disabled, or at the very least, isn't writing to the disk being used for pcap.
 
 Make sure the RAID isn't in the middle of a rebuild or something worse.  Most RAID cards will have a status of OPTIMAL when things are all good and DEGRADED or SUBOPTIMAL when things are bad.
+
+To test the RAID device use:
+```
+dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
+```
 
 If you are using `xfs` make sure you use mount options `defaults,inode64,noatime`
 
@@ -569,6 +580,7 @@ gdb /data/moloch/bin/moloch-capture corefilename
 * Get the back trace using the `bt` command
 
 If it is easy to reproduce, sometimes it's easier to just run `gdb` as root:
+
 * Run `gdb moloch-capture` as root.
 * Start moloch in `gdb` with `run ALL_THE_ARGS_USED_FOR_MOLOCH-CAPTURE_GO_HERE`.
 * Wait for crash.
