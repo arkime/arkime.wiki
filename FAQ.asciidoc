@@ -4,26 +4,18 @@
 
 == General ==
 
-=== How do I reset Moloch? ===
 
-Leave elasticsearch running: shutdown all running viewer or capture processes so no new data is recorded.
+=== Why should I use Moloch? ===
 
-To delete all the SPI data stored in elasticsearch, use the `db.pl` script with either the `init` or `wipe` commands.  The only difference between the two commands is that `wipe` leaves the added users so they don't need to be re-added.
-
-```
-/data/moloch/db/db.pl ESHOST:ESPORT wipe
-```
-
-Next, you need to delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on **all** of the capture machines
-
-```
-/bin/rm -f /data/moloch/raw/*
-```
+If you want a standalone open source full packet capture (FPC) system with meta data parsing and searching then Moloch is your answer!
 
 === What OSes are supported? ===
-Moloch is no longer supported on 32 bit machines.  Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
+Moloch is no longer supported on 32 bit machines.
+We have RPMs/DEBs available at http://molo.ch/#downloads
+Our deployment is on Centos 6 with the elrepo 4.x kernel upgrade for packet performance increases.  
+A large amount of development is done on Mac OS X 10.11 using MacPorts, however, it has never been tested in a production setting. :)
 
-Moloch since 0.16 requires gcc/g++ 4.8.4 or later to compile.  This is because nodejs requires it.
+Moloch since 0.16 requires gcc/g++ 4.8.4 or later to compile fully.  This is because some nodejs packages require it.
 
 The following OSes should work out of the box:
 
@@ -52,15 +44,13 @@ apt-get install gcc-4.8
 
 ''Feel free to update with other known configurations!''
 
-We have RPMs/DEBs available at http://molo.ch/#downloads
-
 === Moloch is not working ===
 
 Here is the common check list:
 
 . Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
-. That the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
-. can reach viewer by visiting `http://viewerhostname:8005` from your browser
+. The db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
+. Viewer is reachable by visiting `http://viewerhostname:8005` from your browser
 . No errors in /data/moloch/logs/viewer.log
 .. Check that viewer is running with pgrep -lf viewer
 . No errors in /data/moloch/logs/capture.log
@@ -76,9 +66,28 @@ Here is the common check list:
 .. Check that your user doesn't have a forced expression set
 . restart moloch-capture and add a `--debug` option
 
+=== How do I reset Moloch? ===
+
+. Leave elasticsearch running
+. Shutdown all running viewer or capture processes so no new data is recorded.
+. To delete all the SPI data stored in elasticsearch, use the `db.pl` script with either the `init` or `wipe` commands.  The only difference between the two commands is that `wipe` leaves the added users so they don't need to be re-added.
+
+```
+/data/moloch/db/db.pl ESHOST:ESPORT wipe
+```
+
+. Delete the pcap files. The PCAP files are stored on the file system in raw format.  You need to do this on **all** of the capture machines
+
+```
+/bin/rm -f /data/moloch/raw/*
+```
+
+
 === Self Signed Certs ===
 
-It is possible to get self signed certs to work with both User to Moloch Viewer and Moloch Capture to Elasticsearch, however the core team does not support or recommend it.  Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now under $500 or you can go with free Lets Encrypt certs.  There may be folks on the Moloch slack workspace willing to help out.
+It is possible to get self signed certs to work with both User to Moloch Viewer and Moloch Capture to Elasticsearch, however the core team does not support or recommend it.
+Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now under $500 or you can go with free Lets Encrypt certs.  
+There may be folks on the Moloch slack workspace willing to help out.
 
 [#How_do_I_upgrade_to_Moloch_1]
 === How do I upgrade to Moloch 1.0 ===
