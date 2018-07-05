@@ -169,9 +169,10 @@ The PCAP data is deleted as the disk fills up on the capture machines, https://g
 The SPI data is deleted when the `./db.pl expire` command is run, usually from cron during off peak.
 There is a sample in the daily.sh script.
 
-So deleting a PCAP file will NOT delete the SPI data, and delting the SPI data will not delete the PCAP data from disk.
+So deleting a PCAP file will NOT delete the SPI data, and deleting the SPI data will not delete the PCAP data from disk.
 
 The UI does have commands to delete and scrub individual sessions, but the user must have the `Remove Data` ability on the users tab.
+Usually this is used for things you don't want operators to see, such as bad images.
 
 === ERROR - Dropping request /_bulk ===
 This error almost always means that your Elasticsearch cluster can not keep up with the amount of sessions that the capture nodes are trying to send it.
