@@ -164,7 +164,14 @@ If you have large machines, they you can run multiple nodes per MACHINE.  We hav
 The good news is that it is easy to add new nodes in the future, so feel free to start with less nodes. As a temporary fix to capacity problems, you can reduce the number of days of meta data that are stored.  Just use the elasticsearch head interface to delete the oldest `sessions-*` index.
 
 === Data never gets deleted ===
-Make sure you set up something like the `db/daily.sh` script to run once a day, during off peak.  This script optimizes the previous days data and deletes the oldest data.
+The SPI data and the PCAP data are not deleted at the same time.
+The PCAP data is deleted as the disk fills up on the capture machines, https://github.com/aol/moloch/wiki/FAQ#pcap-deletion[more info].
+The SPI data is deleted when the `./db.pl expire` command is run, usually from cron during off peak.
+There is a sample in the daily.sh script.
+
+So deleting a PCAP file will NOT delete the SPI data, and delting the SPI data will not delete the PCAP data from disk.
+
+The UI does have commands to delete and scrub individual sessions, but the user must have the `Remove Data` ability on the users tab.
 
 === ERROR - Dropping request /_bulk ===
 This error almost always means that your Elasticsearch cluster can not keep up with the amount of sessions that the capture nodes are trying to send it.
