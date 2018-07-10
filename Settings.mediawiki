@@ -214,7 +214,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
 |userNameHeader
 |EMPTY
-|Header to use for determining the username to check in the database for instead of using http digest.  Use this if you have apache or something else doing the auth.  The '''Web Auth Header''' checkbox must be set for user.
+|Header to use for determining the username to check in the database for instead of using http digest.  Use this if you have apache or something else doing the auth.  The '''Web Auth Header''' checkbox must be set for user.  The userNameHeader m should be the lower case version of the header apache is setting
 |-
 |viewerPlugins
 |EMPTY
