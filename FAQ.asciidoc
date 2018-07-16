@@ -11,6 +11,7 @@ If you want a standalone open source full packet capture (FPC) system with meta 
 Moloch allows you complete control of deployment and architecture.
 There are https://github.com/aol/moloch/wiki/Other-FPC-Systems[other FPC systems] available.
 
+=== Version Matrix ===
 
 === What OSes are supported? ===
 We have RPMs/DEBs available at http://molo.ch/#downloads
@@ -244,9 +245,9 @@ kill <pid(s)>
 ```
 
 === How do I upgrade to ES 6.x ===
-**ES 6.x is supported by Moloch 1.x for NEW clusters and 1.2 for UPGRADING clusters.**
+**ES 6.x is supported by Moloch 1.x for NEW clusters and 1.5 for UPGRADING clusters.**
 
-NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 before upgrading to 1.2.  Also all reindex operations needs to be finished.
+NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 before upgrading to 1.5.  Also all reindex operations needs to be finished.
 
 We do NOT provide ES 6 startup scripts or configuration, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
 
@@ -254,7 +255,7 @@ We do NOT provide ES 6 startup scripts or configuration, so if upgrading please 
 
 First outage: If you are NOT using Moloch DB version 51 (or later) you must follow these steps while still using ES 5.x.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
 
-* Install Moloch 1.2.x
+* Install Moloch 1.5.x
 * Shutdown capture
 * run "./db.pl http://ESHOST:9200 upgrade"
 * Restart capture

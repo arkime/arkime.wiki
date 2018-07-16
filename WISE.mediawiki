@@ -426,7 +426,7 @@ VTHOST=url:https://www.virustotal.com/en/domain/%HOST%/information/;name:Virus T
 VTURL=url:https://www.virustotal.com/latest-scan/%URL%;name:Virus Total URL;category:url
 </pre>
 
-Starting with Moloch 1.2, a section named <code>[right-click]</code> with NO colon or unique name, allows the right clicks to live in the wise.ini file, but require a wiseService restart to reload.
+Starting with Moloch 1.5, a section named <code>[right-click]</code> with NO colon or unique name, allows the right clicks to live in the wise.ini file, but require a wiseService restart to reload.
 
 ==What does WISE know?==
 WISE is http query-able so you can verify what it knows.
