@@ -4,14 +4,6 @@
 
 == General ==
 
-|=======
-|Version | ES Versions | Upgrading | Notes
-|1.5 | 5.x or 6.x | | Must have finished the 1.x reindexing
-|1.0,1.1 | 5.x or 6.x (new clusters only) | | 
-|
-|=======
-
-
 === Why should I use Moloch? ===
 
 If you want a standalone open source full packet capture (FPC) system with meta data parsing and searching then Moloch may be your answer!
@@ -19,6 +11,13 @@ Moloch allows you complete control of deployment and architecture.
 There are https://github.com/aol/moloch/wiki/Other-FPC-Systems[other FPC systems] available.
 
 === Version Matrix ===
+
+|=======
+|Version | ES Versions | Upgrading | Notes
+|1.6.x | 6.x | | Must have upgraded to 1.5 first
+|1.5 | 5.x or 6.x | #how-do-i-upgrade-to-es-6-x[ES 6 instructions] | Must have finished the 1.x reindexing
+|1.0,1.1 | 5.x or 6.x (new clusters only) | | 
+|=======
 
 === What OSes are supported? ===
 We have RPMs/DEBs available at http://molo.ch/#downloads
