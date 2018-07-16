@@ -736,11 +736,11 @@ Moloch can generate netflow for all sessions it saves SPI data for.  Add `netflo
 | netflowSNMPOutput
 | 0
 | What to fill in the output field
-| -
+|-
 | netflowVersion
 | 5
 | Version of netflow to send: 1, 5, 7
-| -
+|-
 | netflowDestinations
 | EMPTY
 | Semicolon ';' separated list of host:port destinations to send the netflow
