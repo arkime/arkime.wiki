@@ -579,9 +579,6 @@ This section makes it easy to specify email headers to index.  They will be sear
 x-priority=type:integer
 ```
 
-==plugin-fields==
-Should no longer be needed, but it allowed the definition of fields to be done in the config file instead of programmatically with the new fields API.
-
 ==right-click==
 
 Starting with Moloch 0.11.4 it is possible to configure right click actions on any SPI data fields.  Currently the only actions supported are url opening actions, but other action types will be added in the future.  Right click actions can be added based on either the field name or the category of the data.  They can be added either in the configuration file or by enabled WISE data sources.
@@ -715,6 +712,58 @@ kekid2=anotherrandompassword
 </pre>
 
 Note: This will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
+
+= Plugins =
+
+== WISE ==
+
+See https://github.com/aol/moloch/wiki/WISE
+
+== Netflow ==
+
+Moloch can generate netflow for all sessions it saves SPI data for.  Add `netflow.so` to the `plugins=` line in the config file.
+
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+| netflowSNMPInput
+| 0
+| What to fill in the input field
+|-
+| netflowSNMPOutput
+| 0
+| What to fill in the output field
+| -
+| netflowVersion
+| 5
+| Version of netflow to send: 1, 5, 7
+| -
+| netflowDestinations
+| EMPTY
+| Semicolon ';' separated list of host:port destinations to send the netflow
+|}
+
+== Suricata ==
+
+Since 1.5 Moloch can enrich all sessions that suricata on the local machine creates an alert for.
+Add `suricata.so` to the `plugins=` line in the config file.
+
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|suricataAlertFile
+|EMPTY
+|The full path to either the alert.json or eve.json file
+|}
+
+== Tagger ==
+
+See https://github.com/aol/moloch/wiki/plugins:Tagger and https://github.com/aol/moloch/wiki/TaggerFormat
 
 =High Performance Settings=
 

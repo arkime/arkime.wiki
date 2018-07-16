@@ -61,4 +61,35 @@ Special field names
 * `_dontSaveSPI: 1`                 - Don't save SPI data for session
 * `_maxPacketsToSave: 12`           - Don't save more then 12 packets
 * `_minPacketsBeforeSavingSPI: 33`  - Don't save SPI data unless 33 many packets have been sent/received
+* `_dropByDst: 10`                  - (Since 1.5) drop all traffic to dst ip:port for 10 minutes
+* `_dropBySrc: 10`                  - (Since 1.5) drop all traffic from src ip:port for 10 minutes
 
+
+The following example would not save syn scans, it requires all 3 fields to be set.
+```
+  - name: "Drop syn scan"
+    when: "beforeFinalSave"
+    fields:
+      packets.src: 1
+      packets.dst: 0
+      tcpflags.syn: 1
+    ops:
+      _dontSaveSPI: 1
+```
+
+The `_dropByDst` and `_dropBySrc` are very powerful if you want to drop traffic where the src/dst ips could be ever shifting, such as a host on AWS.
+The packets are also dropped very early in the moloch packet flow, so it can help with cpu.  
+Here is an example that will start dropping any traffic to a ip that was used to talk to ad.beacon.something.example.com.
+Of course if other hosts use that same server from host header sharing that traffic will be dropped too, so be careful.
+
+```
+  - name: "Drop ad beacon"
+    when: "fieldSet"
+    fields:
+      host.http:
+      - ad.beacon.something.example.com
+      - ad2.beacon.something.example.com
+    ops:
+      _dontSaveSPI: 1
+      _dropByDst: 10
+```
