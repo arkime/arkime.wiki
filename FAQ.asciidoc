@@ -4,6 +4,13 @@
 
 == General ==
 
+|=======
+|Version | ES Versions | Upgrading | Notes
+|1.5 | 5.x or 6.x | | Must have finished the 1.x reindexing
+|1.0,1.1 | 5.x or 6.x (new clusters only) | | 
+|
+|=======
+
 
 === Why should I use Moloch? ===
 
