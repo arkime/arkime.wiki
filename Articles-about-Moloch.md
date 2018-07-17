@@ -1,3 +1,7 @@
+## 2018
+
+* https://2018.pass-the-salt.org/files/talks/10-full-packets-capture-for-the-masses.pdf
+
 ## 2017
 
 * [https://isc.sans.edu/forums/diary/The+easy+way+to+analyze+huge+amounts+of+PCAP+data/22876/](https://isc.sans.edu/forums/diary/The+easy+way+to+analyze+huge+amounts+of+PCAP+data/22876/)
