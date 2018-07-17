@@ -288,7 +288,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 * pfring = Use pfring directly, requires rootPlugins=reader-pfring.so
 * daq = Use daq, requires rootPlugins=reader-daq.so
 * snf = Use Myricom snf, requires rootPlugins=reader-snf.so, Since 0.15.1
-* tpacketv3 = Use linux tpacketv3 interface, Since 0.16.1
+* tpacketv3 = Use linux tpacketv3 (afpacket) interface, Since 0.16.1
 |-
 |pcapWriteMethod
 |normal
@@ -324,7 +324,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |}
 
 ===Reader tpacketv3 Settings===
-Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels.  Configure moloch-capture to use tpacketv3 as the reader method with <code>pcapReadMethod=tpacketv3</code> in your configuration file.
+Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels.  Configure moloch-capture to use tpacketv3 as the reader method with <code>pcapReadMethod=tpacketv3</code> in your configuration file.  This is also know as afpacket.
 
 {|
 |'''Setting'''
@@ -356,7 +356,7 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 |}
 
 ===Reader pfring Settings===
-* We suggest you try tpacketv3 first if available on the host
+* We suggest you try tpacketv3 (afpacket) first if available on the host
 * install the pfring package on all hosts that will run moloch-capture from http://packages.ntop.org/
 * load the pfring plugin by changing configuration file so it has reader-pfring.so as a rootPlugins <code>rootPlugins=reader-pfring.so</code>
 * Configure moloch-capture to use pfring as the reader method with <code>pcapReadMethod=pfring</code> in your configuration file
