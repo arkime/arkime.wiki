@@ -389,6 +389,10 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | snfDataRingSize
 | 0
 | The data ring size to use, 0 means use the SNF default
+|- 
+| snfFlags
+| -1
+| Controls process-sharing (1), port aggregation (2), and packet duplication (3). (Default value uses SNF_FLAGS environment variable)
 |}
 
 ===Writer S3 Settings===
