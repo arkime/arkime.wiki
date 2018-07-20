@@ -254,6 +254,62 @@ Create a <code>[threatstream]</code> section to configure.
 |The API user
 |}
 
+===Splunk===
+The splunk wise service can run in two different modes.
+It can query splunk for every value or it can query splunk periodicly for a table of values.
+Many splunk operators prefer the periodic query since they can scale for it.
+
+Create a <code>[splunk:UNIQUENAME]</code> section to configure.
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|type
+|REQUIRED
+|any type- The type of data in the file
+|-
+|host
+|REQUIRED
+|The splunk hostname
+|-
+|keyColumn
+|REQUIRED
+|The column to use from the returned data to use as the key
+|-
+|periodic
+|false
+|Should we do periodic queries or individual queries
+|-
+|port
+|REQUIRED
+|The splunk port
+|-
+|query
+|REQUIRED
+|The query to run against splunk.  For non periodic queries the string %%SEARCHTERM%% will be replaced with the key.
+|-
+|version
+|5
+|The splunk api version to use
+|}
+
+Example config that will query splunk for all the vpn_ip to user name mappings during the last 24 hours every 60 seconds.  It will then set the user field for any ip that matches.
+
+<pre>
+[splunk:users]
+type = ip
+format = json
+host = spunk.example.com
+port=5500
+username=theuser
+password=thepassword
+periodic=60
+query=search index="THEINDEX" sourcetype="vpn" assigned earliest=-24h | rex "User <(?<user>[^>]+)>.*IPv4 Address <(?<vpn_ip>[^>]+)>" | dedup vpn_ip | table user, vpn_ip
+keyColumn=vpn_ip
+fields=field:user;shortcut:user
+</pre>
+
 ==Free Sources==
 ===Elasticsearch===
 The elasticsearch wise service can query elasticsearch for fields to set
