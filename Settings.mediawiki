@@ -37,6 +37,10 @@ Order of config variables:
 |EMPTY
 |User to drop privileges to. The pcapDir must be writable by this user or to the group specified by '''dropGroup'''
 |-
+|espTimeout
+|600
+| For ESP sessions, Moloch writes a session record after this many seconds of inactivity since the last session save.
+|-
 |elasticsearch
 |http://localhost:9200
 |A '''comma''' separated list of urls to use to connect to the Elasticsearch cluster.  If not using a VIP, a different Elasticsearch node can be specified for each Moloch node.  If Elasticsearch requires a user/password those can be placed in the url also, http://user:pass@hostname:port
@@ -78,13 +82,14 @@ Order of config variables:
 | Private certificate to use for https, if not set then http will be used.  '''certFile''' must also be set.
 |-
 |magicMode
-|libmagic
+|both (since 1.5.0) libmagic (0.16.1)
 |(since 0.16.1) libfile can be VERY slow. Less accurate "magicing" is available for http/smtp bodies:
 * libmagic - normal libmagic
 * libmagicnotext - libmagic, but turns off text checks
-* molochmagic - molochmagic implementation (subset of libmagic input files, and less accurate)
-* basic - 20 of most common headers
-* none - no libmagic or molochmagic calls
+* molochmagic - (removed in 1.5.0) subset of libmagic input files, and less accurate
+* both - (since 1.5.0) try basic and then libmagic
+* basic - 50+ of most common headers
+* none - no libmagic or basic calls
 |-
 |maxFileSizeG
 |4
@@ -181,6 +186,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |(Since 0.19) A semicolon separated list of files that contain rules.  These rules match against fields set and can set other fields or meta data about the sessions.  See [[RulesFormat]] for the format of the files.
 |-
+|sctpTimeout
+|60
+| For SCTP sessions, Moloch writes a session record after this many seconds of inactivity since the last session save.
+|-
 |smtpIpHeaders
 |EMPTY
 |'''Semicolon''' separated list of SMTP Headers that have ips, need to have the terminating colon ':'
@@ -220,7 +229,6 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |'''Semicolon''' separated list of viewer plugins to load and the order to load them in.  Must include the trailing .js
 |-
-
 |viewPort
 |8005
 |Port for viewer to listen on
@@ -236,6 +244,14 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |yara
 |EMPTY
 |Where to load Yara rules from.
+|-
+|yaraEveryPacket
+|TRUE
+|(Since 1.5.0) Apply yara to every packet or just the packets that are classified.
+|-
+|yaraFastMode
+|TRUE
+|(Since 1.5.0) Set the Yara Fast Mode flag.
 |}
 
 ==Advanced Settings==
@@ -257,9 +273,17 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | 5
 | Number of seconds before we force a flush to Elasticsearch
 |-
+|filenameOps
+|EMPTY
+|(Since 1.5.0) A semicolon separated list of operations that use the filename.  Format is `fieldexpr=match%value` so if you wanted to set a tag based on part of filenames that start with gre use `tags=/gre-(.*)\\.pcap%gretest-\\1`.  Notice two backslashes are required everywhere you want one because of ini formating.
+|-
 |includes
 |
 |Semicolon ';' separated list of files to load for config values.  Files are loaded in order and can replace values set in this file or previous files.  Setting includes is only supported in the top level config file.
+|-
+|interfaceOps
+|EMPTY
+|(Since 1.5.0) A semicolon separated list of a comma separted list of operations to set for each interface.  The semicolon list must have the same number of elements as the interface setting.  The format is `fieldexp=value`.
 |-
 |maxESConns
 | 20 
@@ -272,6 +296,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |maxMemPercentage
 |100
 |If moloch exceeds this amount of memory it will log an error and send itself a SIGSEGV that should produce a core file. Since 0.20.0
+|-
+|maxTcpOutOfOrderPackets
+| 256
+| (Since 1.5.0) Max number of tcp packets to track while trying to reassemble the TCP stream
 |-
 |offlineFilenameRegex
 |(?i)\.(pcap&#124;cap)$
@@ -310,6 +338,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 | 16384
 | (Since 0.18.2) The maximum size of a packet Moloch will read off the interface.  This can be changed to fix the "Moloch requires full packet captures" error.  It is recommend that instead of changing this value that all the card "offline" features are turned off so that moloch gets a picture of whats on the network instead of what the capture card has reassembled.  For VMs, those features must be turned off on the physical interface and not the virtual interface.  This setting can be used when changing the settings isn't possible or desired.
 |-
+| trackESP
+| FALSE
+| (Since 1.5.0) Add ESP sessions to Moloch, no decoding
+|-
 |usersElasticsearch
 |EMPTY
 |It is possible for multiple Moloch clusters to share the same users table, so that the same accounts and settings work across all clusters. (Added 0.11.3)
@@ -321,6 +353,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |valueAutoComplete
 |![multiES] otherwise true
 |Autocomplete field values in the search expression.
+|-
+|queryAllIndices
+|FALSE
+|(Since 1.5.0) Always query all indices instead of trying to calculate which ones.  Use this if searching across that use different rotateIndex values.
 |}
 
 ===Reader tpacketv3 Settings===
@@ -761,8 +797,12 @@ Add `suricata.so` to the `plugins=` line in the config file.
 |'''Description'''
 |-
 |suricataAlertFile
-|EMPTY
+|REQUIRED
 |The full path to either the alert.json or eve.json file
+|-
+|suricataExpireMinutes
+|60
+|(Since 1.5.1) The number of minutes to keep suricata alerts in memory before expiring
 |}
 
 == Tagger ==
