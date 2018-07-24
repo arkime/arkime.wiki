@@ -491,6 +491,61 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | Write to stdout unknown IP protocols
 |}
 
+==custom-fields==
+
+You can add custom fields to Moloch capture several way, including the wise and tagger plugins.  
+Since Moloch 1.5.2 the easiest way is to use a [custom-fields] section in the ini file.
+At capture startup it will check to make sure all those fields exist in the database.
+The format of the field is the similar as used in wise and tagger.
+
+Field definition
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|field
+|The field expression, overrides the key in the ini file
+|-
+|kind
+|REQUIRED
+|* integer
+* ip
+* lotermfield - lowercased string
+* termfield - string
+* uptermfield - uppercased string
+|-
+|count
+|false
+|Track number of items with a .cnt field auto created
+|-
+|friendly
+|fieldname
+|A SHORT description, used in SPI View
+|-
+|db
+|REQUIRED
+|The DB field name
+|-
+|group
+|Before first dot in field or general
+|Category for SPI view
+|-
+|help
+|fieldname
+|Help to display in about box or help page
+|}
+
+
+```
+[custom-fields]
+# Format is FieldExpr=text format
+theexpression=db:theexpression
+
+sample.md5=db:sample.md5;kind=lotermfield;friendly=Sample MD5;count=true;help:MD5 of the sample
+```
+
+
 ==moloch-clusters==
 The moloch-clusters section is used to describe the various moloch-clusters that are available to forward traffic to either manually or through the CRON functionality.  Each line represents a single cluster, with the name just being any unique string.
 
