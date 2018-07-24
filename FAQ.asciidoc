@@ -761,7 +761,7 @@ viewHost = localhost
 * To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth.  Or you can temporarily add one with the `addUser.js` script.
 
 === How do I search multiple Moloch clusters ===
-It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  One big limitation currently is that all the moloch clusters have to use the same `rotateIndex` setting.
+It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  Prior to Moloch 1.5, one big limitation currently is that all the moloch clusters have to use the same `rotateIndex` setting.  Since Moloch 1.5 if using different `rotateIndex` settings, use the `queryAllIndices=true` setting in the molochviewer section.
 
 To use, create another `config.ini` file or section in a shared config file.  Both `multies.js` and the special "all" viewer can use the same node name.
 
@@ -778,6 +778,8 @@ multiESPort = 8200
 multiESHost = localhost
 # Semicolon list of elasticsearch instances, one per moloch cluster.  The first one listed will be used for settings
 multiESNodes = es-cluster1.example.com:9200;es-cluster2.example.com:9200
+# Uncomment if using different rotateIndex settings
+#queryAllIndices=true
 ```
 
 Now you need to start up both the `multies.js` program and `viewer.js` with the config file.  All other viewer settings, including `webBasePath` can still be used.
