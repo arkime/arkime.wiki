@@ -496,7 +496,8 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 You can add custom fields to Moloch capture several way, including the wise and tagger plugins.  
 Since Moloch 1.5.2 the easiest way is to use a [custom-fields] section in the ini file.
 At capture startup it will check to make sure all those fields exist in the database.
-The format of the field is the similar as used in wise and tagger.
+The format of the line is the similar as used in wise and tagger, except you use `expression=definition`.
+
 
 Field definition
 {|
