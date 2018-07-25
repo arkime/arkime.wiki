@@ -543,7 +543,7 @@ Field definition
 # Format is FieldExpr=text format
 theexpression=db:theexpression
 
-sample.md5=db:sample.md5;kind=lotermfield;friendly=Sample MD5;count=true;help:MD5 of the sample
+sample.md5=db:sample.md5;kind:lotermfield;friendly:Sample MD5;count:true;help:MD5 of the sample
 ```
 
 
