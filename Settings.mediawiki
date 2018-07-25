@@ -3,7 +3,7 @@ Moloch uses a tiered system for configuration variables.  A tiered system allows
 
 Order of config variables:
 # [optional] The section titled with the node name is used first. Moloch will always tag sessions with node: &lt;node name&gt;
-# [optional] If a node has a nodeClass variable, the section titled with the nodeClass name is used next.  Sessions will be tagged with node:&lt;node class name&gt; which is useful if watching different network classes. 
+# [optional] If a node has a nodeClass variable, the section titled with the nodeClass name is used next.  Sessions will be tagged with node:&lt;node class name&gt; which is useful if watching different network classes.
 # The section titled "default" is used last.
 
 ==Basic Settings==
@@ -117,7 +117,7 @@ Order of config variables:
 |-
 |packetThreads
 |1
-|Number of threads to use to process packets AFTER the reader has received the packets.  This also controls how many packet queues there are, since each thread has its own queue. Basically how much CPU to dedicate to parsing the packets.  Increase this if you get errors about dropping packets or the packetQ is over flowing. 
+|Number of threads to use to process packets AFTER the reader has received the packets.  This also controls how many packet queues there are, since each thread has its own queue. Basically how much CPU to dedicate to parsing the packets.  Increase this if you get errors about dropping packets or the packetQ is over flowing.
 |-
 |serverSecret
 |Value of password secret
@@ -149,11 +149,11 @@ Order of config variables:
 |-
 |pcapDirTemplate
 |EMPTY
-|(Since 0.14.2) When set, this strftime template is appended to pcapDir and allows multiple directories to be created based on time. 
+|(Since 0.14.2) When set, this strftime template is appended to pcapDir and allows multiple directories to be created based on time.
 |-
 |pcapDirAlgorithm
 |round-robin
-|When pcapDir is a list of directories, this determines how Moloch chooses which directory to use for each new pcap file. 
+|When pcapDir is a list of directories, this determines how Moloch chooses which directory to use for each new pcap file.
 <br>Possible values: '''round-robin''' (rotate sequentially), '''max-free-percent''' (choose the directory on the filesystem with the highest percentage of available space), '''max-free-bytes''' (choose the directory on the filesystem with the highest number of available bytes).
 |-
 |parsersDir
@@ -215,7 +215,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 * _expression_ = current search expression if set, otherwise blank
 * _-expression_ = " - " + current search expression if set, otherwise blank, prior spaces removed
 * _view_ = current view if set, otherwise blank
-* _-view_ = " - " + current view if set, otherwise blank, prior spaces removed 
+* _-view_ = " - " + current view if set, otherwise blank, prior spaces removed
 |-
 |udpTimeout
 |60
@@ -286,7 +286,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |(Since 1.5.0) A semicolon separated list of a comma separted list of operations to set for each interface.  The semicolon list must have the same number of elements as the interface setting.  The format is `fieldexp=value`.
 |-
 |maxESConns
-| 20 
+| 20
 | Max number of connections to Elasticsearch from capture process
 |-
 |maxESRequests
@@ -370,7 +370,7 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | tpacketv3BlockSize
 | 2097152
 | The block size in bytes used for reads from each interface.  There are 120 blocks per interface.
-|- 
+|-
 | tpacketv3NumThreads
 | 2
 | The number of threads used to read packets from each interface.  These threads take the packets from the AF packet interface and place them into the packet queues.
@@ -385,7 +385,7 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | daqModuleDirs
 | /usr/local/lib/daq
 | Directories where the daq modules live
-|- 
+|-
 | daqModule
 | pcap
 | The daq module to use
@@ -421,11 +421,11 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | snfNumRings
 | 1
 | Number of rings per interface
-|- 
+|-
 | snfDataRingSize
 | 0
 | The data ring size to use, 0 means use the SNF default
-|- 
+|-
 | snfFlags
 | -1
 | Controls process-sharing (1), port aggregation (2), and packet duplication (3). (Default value uses SNF_FLAGS environment variable)
@@ -493,10 +493,11 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 
 ==custom-fields==
 
-You can add custom fields to Moloch capture several way, including the wise and tagger plugins.  
+You can add custom fields to Moloch several ways, including the wise and tagger plugins.
 Since Moloch 1.5.2 the easiest way is to use a [custom-fields] section in the ini file.
 At capture startup it will check to make sure all those fields exist in the database.
 The format of the line is the similar as used in wise and tagger, except you use `expression=definition`.
+You will need to also create a [custom-views] section to display the data on the Sessions tab.
 
 
 Field definition
@@ -546,6 +547,43 @@ theexpression=db:theexpression
 sample.md5=db:sample.md5;kind:lotermfield;friendly:Sample MD5;count:true;help:MD5 of the sample
 ```
 
+==custom-views==
+
+With Moloch "views" are how the SPI data is displayed in the Sessions tab.
+Usually there is a unique "view" for each category of data.
+You can add custom views to Moloch several ways, including the wise and tagger plugins.
+Since Moloch 1.5.2 the easiest way is to use a [custom-views] section in the ini file.
+At viewer startup, a new section will be created for each entry.
+The format of the line is `name=definition`.  Viewer will sort all views by name when choosing the order to display in.
+
+Field definition
+{|
+|'''Setting'''
+|'''Default'''
+|'''Description'''
+|-
+|fields
+|REQUIRED
+|A comma separated list of field expression to display.  They will be displayed in order listed.
+|-
+|title
+|Defaults to name
+|The title to get the section on Sessions tab
+|-
+|require
+|REQUIRED
+|The db session name to require be set to show the section.
+|}
+
+
+```
+[custom-views]
+sample=title:Samples;require:sample;fields:sample.md5,sample.house
+
+[custom-fields]
+sample.md5=db:sample.md5;kind:lotermfield;friendly:Sample MD5;count:true;help:MD5 of the sample
+sample.house=db:sample.house;kind:termfield;friendly:Sample House;count:true;help:House the sample lives in
+```
 
 ==moloch-clusters==
 The moloch-clusters section is used to describe the various moloch-clusters that are available to forward traffic to either manually or through the CRON functionality.  Each line represents a single cluster, with the name just being any unique string.
@@ -777,11 +815,11 @@ The categories that Moloch uses are
 ```
 
 ==PCAP at Rest Encryption==
-(Since version 0.17.0) Moloch has provided support for PCAP at rest encodings.  
-Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".  
+(Since version 0.17.0) Moloch has provided support for PCAP at rest encodings.
+Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".
 Please note that xor-2048 does not provide the same level of protection aes-256-ctr.
 
-The current implementation is based around openssl.  
+The current implementation is based around openssl.
 The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. simpleEncoding may be set either globally or per node.
 Each file is encoded by a unique data encryption key.
 The data encryption key used per file is stored in Elasticsearch which itself is also encrypted by the currently selected key encryption key (kek).  The kid id used is also stored in Elasticsearch per file.
@@ -790,7 +828,7 @@ The actual kek id to kek passwords is placed within a [keks] section of the conf
 
 '''You MUST secure your config file.'''
 
-You are not required to use the same keks on all nodes, however, you can if you wish.  
+You are not required to use the same keks on all nodes, however, you can if you wish.
 It is recommended that you rotate your keks occasionally (timing dependent on your risk tolerance) and create new keks to be used.
 '''Do NOT delete the old keks until all pcaps which have been encoded with those keks have been expired.'''
 
