@@ -334,6 +334,17 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |It is possible for multiple Moloch clusters to live inside the same Elasticsearch cluster by giving each Moloch cluster a different prefix value.  (Added 0.11.3)
 |-
+| saveUnknownPackets
+| EMPTY
+| (Since 1.5.2) Save unknown ether and ip packets into separate files. This variable takes a semicolon separated list of the following values, applied in order.
+* all = save all unknown ip and ether packets
+* ip:all = save all unknown ip packets
+* ether:all = save all unknown ether packets
+* ip:N = save all unknown ip packets with type of N
+* -ip:N = don't save all unknown ip packets with type of N
+* ether:N = save all unknown ether packets with type of N
+* -ether:N = don't save all unknown ether packets with type of N
+|-
 | snapLen
 | 16384
 | (Since 0.18.2) The maximum size of a packet Moloch will read off the interface.  This can be changed to fix the "Moloch requires full packet captures" error.  It is recommend that instead of changing this value that all the card "offline" features are turned off so that moloch gets a picture of whats on the network instead of what the capture card has reassembled.  For VMs, those features must be turned off on the physical interface and not the virtual interface.  This setting can be used when changing the settings isn't possible or desired.
