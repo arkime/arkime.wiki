@@ -539,13 +539,19 @@ See link:./Settings#high-performance-settings[settings]
 
 
 === How do I import existing PCAPs? ===
-Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.
+Think of the 'moloch-capture' binary much like you would 'tcpdump'.  'moloch-capture' can listen to live network interface(s), or read from historic packet capture files.  Currently Moloch works best with pcap files, not pcapng.
 
 `${moloch_dir}/bin/moloch-capture -c [config_file] -r [pcap_file]`
 
 For an entire directory, use -R [pcap directory]
 
 See `${moloch_dir}/bin/moloch-capture --help` for more info
+
+If Moloch is failing to load a pcap file check the following things
+
+* Use pcap formatted files and not pcapng
+* Make sure the pcap files contain IP traffic, Moloch currently ignores ARP and other traffic
+* Try running capture with `--debug` which might warn of not understanding the link type or GRE tunnel type.  (Please open issues for unknown link or GRE types)
 
 
 === How do I monitor multiple interfaces? ===
