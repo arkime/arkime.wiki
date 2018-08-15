@@ -99,10 +99,17 @@ Here is the common check list:
 ```
 
 
-=== Self Signed Certs ===
+=== Self-Signed SSL/TLS Certificates ===
 
-It is possible to get self signed certs to work with both User to Moloch Viewer and Moloch Capture to Elasticsearch, however the core team does not support or recommend it.
-Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now under $500 or you can go with free Lets Encrypt certs.
+It is possible to get self signed certificates to work in the following scenarios:
+
+* User to Moloch Viewer
+* Viewer to Elasticsearch
+* Capture to Elasticsearch
+* MultiES to Elasticsearch
+* Viewer to MultiES
+
+That said, the core team does not support or recommend it. Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now cheap and you can even go with free Lets Encrypt certs.
 There may be folks on the Moloch slack workspace willing to help out.
 
 [#How_do_I_upgrade_to_Moloch_1]
@@ -792,11 +799,14 @@ Now you need to start up both the `multies.js` program and `viewer.js` with the 
 
 By default, the users table comes from the first cluster listed in `multiESNodes`. This can be overridden by setting `usersElasticsearch` and optionally `usersPrefix` in the multi viewer config file.
 
-=== How do I use self-signed certificates with multies? ===
-Set your environment variable like the following :
+=== How do I use self-signed SSL/TLS Certificates with MultiES ? ===
+Create a file, for example _CAcerts.pem_, containing one or more trusted certificates in PEM format.
+
+Then, you need start MutilES adding *NODE_EXTRA_CA_CERTS* environment variable specifying the path to file you just created, for example:
+
 `NODE_EXTRA_CA_CERTS=./CAcerts.pem /data/moloch/bin/node multies.js -c /data/moloch/etc/config.ini -n allnode`
 
-_*CAcerts.pem*_ should contain one or more trusted certificates in PEM format.
+ 
 
 === How do I reset my password? ===
 An admin can change anyone's password on the Users tab by clicking the Settings link in the Actions column next to the user.
