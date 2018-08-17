@@ -864,7 +864,9 @@ kekid1=Randomkekpassword1
 kekid2=Randomkekpassword2
 </pre>
 
-This are advantages and disadvantages to using Moloch for the encryption vs using disk encryption.  The Moloch encryption will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
+This are advantages and disadvantages to using Moloch for the encryption vs using disk encryption.  
+The Moloch encryption will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
+A disadvantage is if the files elasticsearch index gets corrupt, you can not re-add from disk nor can any tools process the pcap files.
 
 = Plugins =
 
