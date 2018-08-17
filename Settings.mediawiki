@@ -833,11 +833,17 @@ Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".
 Please note that xor-2048 does not provide the same level of protection aes-256-ctr.
 
 The current implementation is based around openssl.
-The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. simpleEncoding may be set either globally or per node.
-Each file is encoded by a unique data encryption key.
-The data encryption key used per file is stored in Elasticsearch which itself is also encrypted by the currently selected key encryption key (kek).  The kid id used is also stored in Elasticsearch per file.
-The currently selected kek is set in the config file with the "simpleKEKId" variable. simpleKEKId can be set either globally or per node.
-The actual kek id to kek passwords is placed within a [keks] section of the config file.
+The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. 
+The simpleEncoding may be set either globally or per node.
+
+Each file is encoded by a unique data encryption key (dek).
+The dek is encrypted using a key encryption key (kek).
+The encrypted dek, the id of the kek, and the initialization vector (IV) are all stored per file in Elasticsearch.
+Which kek is used, is selected with the "simpleKEKId" variable.  
+The simpleKEKId cmay be set either globally or per node.
+
+The variable kek passwords that may be used should be placed in a `[keks]` section of the config file.
+There is one line for each kekid to kek mapping.
 
 '''You MUST secure your config file.'''
 
@@ -854,11 +860,11 @@ simpleEncoding=aes-256-ctr
 simpleKEKId=kekid1
 
 [keks]
-kekid1=foobarpassword1
-kekid2=anotherrandompassword
+kekid1=Randomkekpassword1
+kekid2=Randomkekpassword2
 </pre>
 
-Note: This will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
+This are advantages and disadvantages to using Moloch for the encryption vs using disk encryption.  The Moloch encryption will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
 
 = Plugins =
 
