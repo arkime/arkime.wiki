@@ -904,6 +904,7 @@ Moloch can generate netflow for all sessions it saves SPI data for.  Add `netflo
 == Suricata ==
 
 Since 1.5 Moloch can enrich all sessions that suricata on the local machine creates an alert for.
+Sessions that have been enriched will have a Suricata section added to them.
 Add `suricata.so` to the `plugins=` line in the config file.
 
 {|
