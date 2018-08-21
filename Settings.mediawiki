@@ -338,7 +338,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |-
 | saveUnknownPackets
 | EMPTY
-| (Since 1.5.2) Save unknown ether and ip packets into separate files. This variable takes a semicolon separated list of the following values, applied in order.
+| (Since 1.5.2) Save unknown ether, ip, or corrupt packets into separate files. This variable takes a semicolon separated list of the following values, applied in order.
 * all = save all unknown ip and ether packets
 * ip:all = save all unknown ip packets
 * ether:all = save all unknown ether packets
@@ -346,6 +346,7 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 * -ip:N = don't save all unknown ip packets with type of N
 * ether:N = save all unknown ether packets with type of N
 * -ether:N = don't save all unknown ether packets with type of N
+* corrupt = save all corrupt packets (Since 1.5.3)
 |-
 | snapLen
 | 16384
