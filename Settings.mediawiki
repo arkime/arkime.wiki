@@ -904,7 +904,8 @@ Moloch can generate netflow for all sessions it saves SPI data for.  Add `netflo
 
 == Suricata ==
 
-Since 1.5 Moloch can enrich all sessions that Suricata on the same machine as Moloch creates an alert for.
+Since 1.5 Moloch can enrich all sessions with Suricata alerts.
+Suricata and Moloch must be running on the same machine and looking at the same traffic.
 Sessions that have been enriched will have several fields, displayed in a Suricata section.
 Moloch matches sessions based on the 5 tuple from the alert.json or eve.json file, only using items with event_type of alert.
 A very simple query to find all sessions that have Suricata data is `suricata.signature == EXISTS!`.
