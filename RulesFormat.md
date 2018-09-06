@@ -40,7 +40,7 @@ A map of field expressions and values for each field, one value from each field 
 
 The following example would require that the protocols field is set to tls and that host.http was set to one of the 3 values.  If those two fields are set, then it will add tlsrulestest to the protocols field.
 ```
-  - name: "Don't save fields example2"
+  - name: "Set tlsrulestest on certain hosts"
     when: "fieldSet"
     fields:
       protocols:
