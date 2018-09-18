@@ -279,6 +279,18 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |(Since 1.5.0) A semicolon separated list of operations that use the filename.  Format is `fieldexpr=match%value` so if you wanted to set a tag based on part of filenames that start with gre use `tags=/gre-(.*)\\.pcap%gretest-\\1`.  Notice two backslashes are required everywhere you want one because of ini formating.
 |-
+|huntWarn
+|100000
+|(Since 1.6.0) Warn users when creating a hunt if more then this many sessions will be searched
+|-
+|huntLimit
+|1000000
+|(Since 1.6.0) Do not create hunts for non admin users if more then this many sessions will be searched
+|-
+|huntAdminLimit
+|10000000
+|(Since 1.6.0) Do not create hunts for admin users if more then this many sessions will be searched
+|-
 |includes
 |
 |Semicolon ';' separated list of files to load for config values.  Files are loaded in order and can replace values set in this file or previous files.  Setting includes is only supported in the top level config file.
