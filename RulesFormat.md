@@ -63,6 +63,7 @@ Special field names
 * `_minPacketsBeforeSavingSPI: 33`  - Don't save SPI data unless 33 many packets have been sent/received
 * `_dropByDst: 10`                  - (Since 1.5) drop all traffic to dst ip:port for 10 minutes
 * `_dropBySrc: 10`                  - (Since 1.5) drop all traffic from src ip:port for 10 minutes
+* `_dontCheckYara: 1`               - (Since 1.6) don't check yara for remaining packets of session
 
 
 The following example would not save syn scans, it requires all 3 fields to be set.
