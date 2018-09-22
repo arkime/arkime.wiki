@@ -841,22 +841,25 @@ The categories that Moloch uses are
 ```
 
 ==PCAP at Rest Encryption==
-(Since version 0.17.0) Moloch has provided support for PCAP at rest encodings.
+(Since version 0.17.0, 1.5.3 recommended) Moloch provides support for PCAP at rest encodings.
 Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".
-Please note that xor-2048 does not provide the same level of protection aes-256-ctr.
+Please note that xor-2048 does not provide the same level of protection as aes-256-ctr.
 
 The current implementation is based around openssl.
-The encoding that you wish to use is configured in the config file by setting the "simpleEncoding" variable. 
+The encoding that you wish to use is configured in the config file by setting the <code>simpleEncoding</code> variable. 
 The simpleEncoding may be set either globally or per node.
 
-Each file is encoded by a unique data encryption key (dek).
-The dek is encrypted using a key encryption key (kek).
+Each file on disk is encoded by a unique data encryption key (dek).
+The dek is encrypted using a key encryption key (kek) when stored.
 The encrypted dek, the id of the kek, and the initialization vector (IV) are all stored per file in Elasticsearch.
-Which kek is used, is selected with the "simpleKEKId" variable.  
-The simpleKEKId cmay be set either globally or per node.
+Which kek is used when creating files, is selected with the <code>simpleKEKId</code> variable.  
+The simpleKEKId may be set either globally or per node.
 
-The variable kek passwords that may be used should be placed in a `[keks]` section of the config file.
+The kek passwords that may be used should be placed in a <code>[keks]</code> section of the config file.
 There is one line for each kekid to kek mapping.
+An easy way to create kek passwords is <code>openssl rand -base64 30</code>.
+Remember a kek is password used to encrypt the dek and NOT the password used to encrypt the files.
+The dek is what is used to encrypt the files, and is unique per file.
 
 '''You MUST secure your config file.'''
 
@@ -868,6 +871,7 @@ Currently it is not possible to re-encrypt a data encryption key, however, this 
 
 Example:
 <pre>
+[default]
 pcapWriteMethod=simple
 simpleEncoding=aes-256-ctr
 simpleKEKId=kekid1
@@ -877,9 +881,13 @@ kekid1=Randomkekpassword1
 kekid2=Randomkekpassword2
 </pre>
 
-This are advantages and disadvantages to using Moloch for the encryption vs using disk encryption.  
-The Moloch encryption will protect pcap from a disk being stolen OR if a non Moloch-aware threat actor accesses a capture machine.  It is important to note that if a threat actor has access to the pcap files on disk, AND has access to Elasticsearch, AND is Moloch aware, that they CAN decode the stored pcap files.
-A disadvantage is if the files elasticsearch index gets corrupt, you can not re-add from disk nor can any tools process the pcap files.
+Advantages
+* Don't need to mess with disk encryption
+* Access to just the host doesn't give you access to the pcap file
+
+Disadvantages
+* Normal pcap tools will no longer work
+* If the files index in elasticsearch gets corrupt, you can not reingest the files
 
 = Plugins =
 
