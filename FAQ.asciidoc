@@ -774,7 +774,7 @@ viewHost = localhost
 * To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth.  Or you can temporarily add one with the `addUser.js` script.
 
 === How do I search multiple Moloch clusters ===
-It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  Prior to Moloch 1.5, one big limitation currently is that all the moloch clusters have to use the same `rotateIndex` setting.  Since Moloch 1.5 if using different `rotateIndex` settings, use the `queryAllIndices=true` setting in the molochviewer section.
+It is possible to search multiple moloch clusters by setting up a special multiple moloch viewer and a special multies process.  Multies is similiar to Elasticsearch tribe nodes, except it was created before tribe nodes and can deal with multiple indexes having the same name.  Prior to Moloch 1.5, one big limitation currently is that all the moloch clusters have to use the same `rotateIndex` setting.  Since Moloch 1.5 if using different `rotateIndex` settings, use the `queryAllIndices=true` setting in the molochviewer section. Currently one big limitation is that `all Moloch clusters must use the same PasswordSecret`.
 
 To use, create another `config.ini` file or section in a shared config file.  Both `multies.js` and the special "all" viewer can use the same node name.
 
