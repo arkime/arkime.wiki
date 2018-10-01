@@ -959,8 +959,8 @@ Sample config items for max performance with 0.16.1 or higher.  Most of the defa
 # MOST IMPORTANT, use basic magicMode, libfile kills performance
 magicMode=basic
 
-# pfring/snf might be better
 pcapReadMethod=tpacketv3
+tpacketv3BlockSize=8388608
 
 # Increase by 1 if still getting Input Drops
 tpacketv3NumThreads=2
@@ -972,6 +972,50 @@ pcapWriteSize = 2560000
 # Start with 5 packet threads, increase by 1 if getting thread drops
 packetThreads=5
 
+# Increase the size of ES messages and compress them for lower traffic rates
+dbBulkSize=4000000
+compressES=true
+
 # Set to number of packets a second
 maxPacketsInQueue = 200000
+
+# Uncomment to disable features you don't need
+# parseQSValue=false
+# parseCookieValue=false
+</pre>
+
+The following rules can help greatly reduce the number of SPI sessions being written to disk
+<pre>
+---
+version: 1
+rules:
+- name: "Dont write tls packets or check yara after 10 packets, still save SPI"
+  when: "fieldSet"
+  fields:
+    protocols:
+    - tls
+  ops:
+    _stopYara: 1
+    _maxPacketsToSave: 10
+
+- name: "Dont save SPI sessions to ES with only 1 src packet"
+  when: "beforeFinalSave"
+  fields:
+    packets.src: 1
+    packets.dst: 0
+    tcpflags.syn: 1
+  ops:
+    _dontSaveSPI: 1
+
+- name: "Dont save SPI data for listed hostnames tracked by dst ip:port, use on cloud destinations"
+  when: "fieldSet"
+  fields:
+    host.http:
+    - ad.doubleclick.net
+    protocols:
+    - tls
+  ops:
+    _dontSaveSPI: 1
+    _maxPacketsToSave: 1
+    _dropByDst: 10
 </pre>
