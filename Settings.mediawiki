@@ -139,9 +139,25 @@ Order of config variables:
 |true
 |Parse extra SMB traffic info
 |-
+|parseDNSRecordAll
+|false
+|Parse a full DNS record (query, answer, authoritative, and additional) and store various DNS information (look up hostname, name server IPs, mail exchange server IPs, and so on) into multiple ES fields
+|-
 |parseSMTP
 |true
 |Parse extra SMTP traffic info
+|-
+|parseSMTPHeaderAll
+|false
+|Parse ALL HTTP request headers not already parsed using the [headers-email] section
+|-
+|parseHTTPRequestHeaderAll 
+|false
+|Parse ALL HTTP request headers not already parsed using the [headers-http-request] section
+|-
+|parseHTTPResponseHeaderAll 
+|false
+|Parse ALL HTTP request headers not already parsed using the [headers-http-response] section
 |-
 |pcapDir
 |EMPTY
