@@ -759,7 +759,7 @@ ProxyPassReverse /moloch/ https://localhost:8005/
 * Restart apache.
 * Using the Moloch UI (by going directly to a non proxy moloch) make sure the "Web Auth Header" is checked for the users.
 * Edit Moloch's `config.ini`
-** Create a new section for the moloch proxy.
+** Create a new section for the moloch proxy, you will use `-n sectionname` so viewer uses that section
 ** Set `userNameHeader` to the lower case version of the header apache is setting.
 ** Set the `webBasePath` to the ProxyPath location used above.  All other sections should **NOT** have a `webBasePath`.
 ** Add a `viewHost`, so externals can't just set the `userNameHeader` and access moloch with no auth:
@@ -770,7 +770,7 @@ webBasePath = /moloch/
 viewPort = 8005
 viewHost = localhost
 ```
-* Start the moloch-proxy viewer.
+* Start the moloch-proxy viewer, so for this example you would need `-n moloch-proxy`
 * To prevent the users from going directly to moloch in the future, scramble their passwords.  You might want to leave an admin user that doesn't use the apache auth.  Or you can temporarily add one with the `addUser.js` script.
 
 === How do I search multiple Moloch clusters ===
