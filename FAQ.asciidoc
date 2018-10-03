@@ -760,7 +760,7 @@ ProxyPassReverse /moloch/ https://localhost:8005/
 * Using the Moloch UI (by going directly to a non proxy moloch) make sure the "Web Auth Header" is checked for the users.
 * Edit Moloch's `config.ini`
 ** Create a new section for the moloch proxy, you will use `-n sectionname` so viewer uses that section
-** Set `userNameHeader` to the lower case version of the header apache is setting.
+** Set `userNameHeader` to the *lower case* version of the header apache is setting.
 ** Set the `webBasePath` to the ProxyPath location used above.  All other sections should **NOT** have a `webBasePath`.
 ** Add a `viewHost`, so externals can't just set the `userNameHeader` and access moloch with no auth:
 ```
