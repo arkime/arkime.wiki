@@ -141,7 +141,7 @@ Order of config variables:
 |-
 |parseDNSRecordAll
 |false
-|Parse a full DNS record (query, answer, authoritative, and additional) and store various DNS information (look up hostname, name server IPs, mail exchange server IPs, and so on) into multiple ES fields
+|(Since 1.6) Parse a full DNS record (query, answer, authoritative, and additional) and store various DNS information (look up hostname, name server IPs, mail exchange server IPs, and so on) into multiple ES fields
 |-
 |parseSMTP
 |true
@@ -149,15 +149,15 @@ Order of config variables:
 |-
 |parseSMTPHeaderAll
 |false
-|Parse ALL HTTP request headers not already parsed using the [headers-email] section
+|(Since 1.6) Parse ALL SMTP request headers not already parsed using the [headers-email] section
 |-
 |parseHTTPRequestHeaderAll 
 |false
-|Parse ALL HTTP request headers not already parsed using the [headers-http-request] section
+|(Since 1.6) Parse ALL HTTP request headers not already parsed using the [headers-http-request] section
 |-
 |parseHTTPResponseHeaderAll 
 |false
-|Parse ALL HTTP request headers not already parsed using the [headers-http-response] section
+|(Since 1.6) Parse ALL HTTP request headers not already parsed using the [headers-http-response] section
 |-
 |pcapDir
 |EMPTY
