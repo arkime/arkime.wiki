@@ -703,7 +703,7 @@ Click on the owl
 * Some countries aren't shown, but can still be searched using their ISO-3 (< 1.0) or ISO-2 (>= 1.0).
 
 === What browsers are supported? ===
-Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.
+Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.  We aren't kidding.
 
 * Chrome 53+  (All development is done with Chrome Stable)
 * Firefox 54+
