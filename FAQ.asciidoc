@@ -703,7 +703,8 @@ Click on the owl
 * Some countries aren't shown, but can still be searched using their ISO-3 (< 1.0) or ISO-2 (>= 1.0).
 
 === What browsers are supported? ===
-Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Development is done mostly with Chrome on a Mac, so it gets the most attention.  We aren't kidding.
+Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  Below is the minimum versions required. 
+ We aren't kidding.
 
 * Chrome 53+  (All development is done with Chrome Stable)
 * Firefox 54+
@@ -711,6 +712,8 @@ Recent versions of Chrome, Firefox, and Safari should all work fairly equally.  
 * Safari 10+
 * Edge 14+
 * IE is not supported
+
+Development is done mostly with Chrome on a Mac, so it gets the most attention.
 
 === Viewer doesn't run after upgrading Node.js ===
 The packages that viewer depends on must be reinstalled after upgrading Node.js on a machine.
