@@ -956,7 +956,7 @@ Add `suricata.so` to the `plugins=` line in the config file.
 |-
 |suricataAlertFile
 |REQUIRED
-|The full path to either the alert.json or eve.json file
+|The full path to either the alert.json or eve.json file, make sure the `dropUser` or `dropGroup` can open the file
 |-
 |suricataExpireMinutes
 |60
