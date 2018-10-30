@@ -272,7 +272,7 @@ We do NOT provide ES 6 startup scripts or configuration, so if upgrading please 
 
 **Upgrading to ES 6 will REQUIRE two downtimes **
 
-First outage: If you are NOT using Moloch DB version 51 (or later) you must follow these steps while still using ES 5.x.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
+First outage: If you are NOT using Moloch DB version 51 (or later) you must follow these steps while still using ES 5.x.  To find what DB version you are using, either run `db.pl localhost:9200 info` or mouse over the (I) in Moloch.
 
 * Install Moloch 1.5.x
 * Shutdown capture
@@ -303,7 +303,7 @@ We do NOT provide ES 5 startup scripts, so if upgrading please make sure you get
 
 **Upgrading to ES 5 may REQUIRE 2 downtime periods of about 5-15 minutes each.**
 
-First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run `db.pl locahost:9200 info` or mouse over the (I) in Moloch.
+First outage: If you are NOT using Moloch DB version 34 (or later) you must follow these steps while still using ES 2.4.  To find what DB version you are using, either run `db.pl localhost:9200 info` or mouse over the (I) in Moloch.
 
 * Upgrade to ES 2.4.x
 * Check for GREEN ES cluster `curl http://localhost:9200/_cat/health`
