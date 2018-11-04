@@ -279,6 +279,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |'''Default'''
 |'''Description'''
 |-
+|autoGenerateId
+| false
+| (Since 1.6) Use Elasticsearch auto generated ids
+|-
 |compressES
 | false
 | Compress requests to ES, reduces ES bandwidth by ~80% at the cost of increased CPU. MUST have "http.compression: true" in elasticsearch.yml file
