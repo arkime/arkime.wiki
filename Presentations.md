@@ -1,7 +1,7 @@
 
 # Moloch Presentations
 ## MolochON Nov 2018
-* [[Moloch on Virtualized and AWS Environments.pptx]]
+* [[Moloch on KVM and AWS Environments|MolochOn_2018_VirtualizedAndAWS.pdf]]
 
 ## MolochON Nov 2017
 * [[Recent Changes and Upcoming Features|Recent Changes and Upcoming Features.pptx]]
