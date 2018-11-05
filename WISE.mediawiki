@@ -440,7 +440,11 @@ Create a <code>[reversedns]</code> section to configure.
 |-
 |ips
 |REQUIRED
-|Semicolon separated list of IPs or CIDRs to lookups
+|Semicolon separated list of IPs or CIDRs to lookups.  Ips that don't match this list will NOT be reverse lookuped.
+|-
+|servers
+|EMPTY
+| Since 1.6.1, if set the reversedns source will use the semicolon separated list of ip addresses to reverse lookuped.
 |-
 |stripDomains
 |EMPTY
