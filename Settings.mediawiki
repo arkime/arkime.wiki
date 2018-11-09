@@ -993,15 +993,15 @@ tpacketv3NumThreads=2
 pcapWriteMethod=simple
 pcapWriteSize = 2560000
 
-# Start with 5 packet threads, increase by 1 if getting thread drops
+# Start with 5 packet threads, increase by 1 if getting thread drops.  Should be about 1.5 x # Gbps that need to be captured
 packetThreads=5
 
 # Increase the size of ES messages and compress them for lower traffic rates
 dbBulkSize=4000000
 compressES=true
 
-# Set to number of packets a second
-maxPacketsInQueue = 200000
+# Set to number of packets a second, if still overflowing try 400k
+maxPacketsInQueue = 300000
 
 # Uncomment to disable features you don't need
 # parseQSValue=false
