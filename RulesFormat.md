@@ -1,4 +1,4 @@
-Rules files are new to 0.19 and are still an experimental feature.  They allow you to specify actions to perform when criteria is met with certain fields.  The files are in yaml format and are specified in the config.ini using `rulesFiles=` setting.  There can be multiple files using a semicolon separated listed.  Each file can have multiple rules.
+Rules files allow you to specify actions to perform when criteria are met with certain fields or state.  The rules files are in yaml format and are specified in the config.ini using `rulesFiles=` setting.  There can be multiple files using a semicolon separated listed.  Each file can have multiple rules.
 
 Each rule must have a
 * name - friendly name
