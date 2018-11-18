@@ -972,13 +972,13 @@ Add <code>suricata.so</code> to the <code>plugins=</code> line in the config fil
 |}
 
 Sample Config:
-<code>
+<pre>
 # Add suricata.so to your plugins line, or add a new plugins line
 plugins=suricata.so
 
 # suricataAlertFile should be the full path to your alert.json or eve.json file
 suricataAlertFile=/nids/suricata/eve.json
-</code>
+</pre>
 
 == Tagger ==
 
