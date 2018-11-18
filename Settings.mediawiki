@@ -952,10 +952,10 @@ Since 1.5 Moloch can enrich sessions with Suricata alerts.
 Suricata and Moloch must be running on the same machine and looking at the same traffic for the plugin to work.
 Sessions that have been enriched will have several new fields, all starting with suricata, and will be displayed in a Suricata section of the standard Moloch session UI.
 Moloch matches sessions based on the 5 tuple from the alert.json or eve.json file, only using items with event_type of alert.
-A very simple query to find all sessions that have Suricata data is `suricata.signature == EXISTS!`.
+A very simple query to find all sessions that have Suricata data is <code>suricata.signature == EXISTS!</code>.
 Note, there isn't a special Suricata UI inside Moloch, this is just adding new fields to Moloch sessions like wise or tagger do.
 
-Add `suricata.so` to the `plugins=` line in the config file.
+Add <code>suricata.so</code> to the <code>plugins=</code> line in the config file.
 
 {|
 |'''Setting'''
@@ -970,6 +970,15 @@ Add `suricata.so` to the `plugins=` line in the config file.
 |60
 |(Since 1.5.1) The number of minutes to keep suricata alerts in memory before expiring
 |}
+
+Sample Config:
+<code>
+# Add suricata.so to your plugins line, or add a new plugins line
+plugins=suricata.so
+
+# suricataAlertFile should be the full path to your alert.json or eve.json file
+suricataAlertFile=/nids/suricata/eve.json
+</code>
 
 == Tagger ==
 
