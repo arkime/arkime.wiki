@@ -1,8 +1,11 @@
 
 # Moloch Presentations
 ## MolochON Nov 2018
+* [[Recent Changes|MolochON2018RecentChanges.pdf]]
 * [[Moloch on KVM and AWS Environments|MolochOn_2018_VirtualizedAndAWS.pdf]]
+* [[WISE 2018|MolochON2018WISE.pdf]]
 * [[Elastic - Architectural Best Practices|MolochON-2018-Elastic.pptx]]
+* [[Oath Deployments|MolochON2018OathDeployment.pdf]]
 
 ## MolochON Nov 2017
 * [[Recent Changes and Upcoming Features|Recent Changes and Upcoming Features.pptx]]
