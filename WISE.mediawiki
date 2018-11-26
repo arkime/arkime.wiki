@@ -403,12 +403,32 @@ file=./ip.wise.csv
 tags=ipwisecsv
 type=ip
 column=1
+format=csv
+#Asset field already exist, use field 0 for value.  extra field is new, use field 2 for value
+fields=field:asset;shortcut:0,field:extra;kind:lotermfield;count:true;friendly:extra;db:extra;help:Help for Extra;shortcut:2
 </pre>
 The CSV File
 
 <pre>
-blah,10.0.0.3
-blah,10.0.0.2,foo
+blah1,10.0.0.3
+blah2,10.0.0.2,foo
+</pre>
+
+==== Tagger Example ====
+Config File
+<pre>
+[file:iptagger]
+file=./ip.wise.tagger
+tags=ipwisetagger
+type=ip
+format=tagger
+</pre>
+The Tagger File
+
+<pre>
+#field:extra;kind:lotermfield;count:true;friendly:extra;db:extra;help:Help for Extra
+10.0.0.3;asset=blah1
+10.0.0.2;asset=blah2;extra=foo
 </pre>
 
 ==== JSON Example ====
@@ -419,13 +439,16 @@ file=./ip.wise.json
 tags=ipwisejson
 type=ip
 keyColumn=theip
+format=json
+#Asset field already exist, use field asset for value.  extra field is new, use field extra for value
+fields=field:asset;shortcut:asset,field:extra;kind:lotermfield;count:true;friendly:extra;db:extra;help:Help for Extra;shortcut:extra
 </pre>
 
 The JSON File
 
 <pre>
-[{"name": "blah", "theip": "10.0.0.3"},
- {"name": "blah2", "theip": "10.0.0.2", "extra": "foo"}]
+[{"asset": "blah", "theip": "10.0.0.3"},
+ {"asset": "blah2", "theip": "10.0.0.2", "extra": "foo"}]
 </pre>
 
 
