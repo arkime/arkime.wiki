@@ -386,10 +386,49 @@ Create a <code>[file:UNIQUENAME]</code> section to configure.
 |csv
 |csv,[[TaggerFormat|tagger]],json - The format of data file
 |-
+|keyColumn
+|0
+|For json formatted files, which json field is the key
+|-
 |column
 |0
 |For csv formatted files, which column is the data
 |}
+
+==== CSV Example ====
+Config File
+<pre>
+[file:ipcsv]
+file=./ip.wise.csv
+tags=ipwisecsv
+type=ip
+column=1
+</pre>
+The CSV File
+
+<pre>
+blah,10.0.0.3
+blah,10.0.0.2,foo
+</pre>
+
+==== JSON Example ====
+Config File
+<pre>
+[file:ipcsv]
+file=./ip.wise.json
+tags=ipwisejson
+type=ip
+keyColumn=theip
+</pre>
+
+The JSON File
+
+<pre>
+[{"name": "blah", "theip": "10.0.0.3"},
+ {"name": "blah2", "theip": "10.0.0.2", "extra": "foo"}]
+</pre>
+
+
 ===Redis===
 Since 0.15.1 Redis can be used as a wise data source.  
 If using redis as a wise cache you'll probably want to use a different redis "database" by specifying the database number in the url.  Example: <code>url=redis://localhost/1</code>
