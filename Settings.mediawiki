@@ -427,6 +427,13 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 |}
 
 ===Reader daq Settings===
+
+To use daq
+
+* load the daq plugin by changing configuration file so it has reader-daq.so as a rootPlugins ```rootPlugins=reader-daq.so```
+* tell moloch-capture to use daq as the reader method with ```pcapReadMethod=daq`` in your configuration file
+* optinally change ```interface``` to any special daq interface value
+
 {|
 |'''Setting'''
 |'''Default'''
