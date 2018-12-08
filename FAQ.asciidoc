@@ -749,7 +749,7 @@ Apache, and other web servers, can be used to provide authentication or other se
 ```
 AuthType your_auth_method
 Require valid-user
-RequestHeader set MOLOCH_USER %{your_auth_method_concept_of_username_variable}e
+RequestHeader set MOLOCH_USER %{your_auth_method_concept_of_username_variable_probably_REMOTE_USER}e
 ```
 * Make sure mod_ssl is loaded, and set up a SSL proxy:
 ```
