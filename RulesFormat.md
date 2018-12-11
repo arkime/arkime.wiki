@@ -61,8 +61,8 @@ Special field names
 * `_dontSaveSPI: 1`                 - Don't save SPI data for session
 * `_maxPacketsToSave: 12`           - Don't save more then 12 packets
 * `_minPacketsBeforeSavingSPI: 33`  - Don't save SPI data unless 33 many packets have been sent/received
-* `_dropByDst: 10`                  - (Since 1.5) drop all traffic to dst ip:port for 10 minutes
-* `_dropBySrc: 10`                  - (Since 1.5) drop all traffic from src ip:port for 10 minutes
+* `_dropByDst: 5`                  - (Since 1.5) drop all traffic to dst ip:port for 5 minutes.  This is good for dropping traffic that is going to the cloud and has shifting ips. 
+* `_dropBySrc: 10`                  - (Since 1.5) drop all traffic from src ip:port for 10 minutes.  You probably almost never want to use this.
 * `_dontCheckYara: 1`               - (Since 1.6) don't check yara for remaining packets of session
 
 
