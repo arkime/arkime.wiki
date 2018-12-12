@@ -80,6 +80,8 @@ Here is the common check list:
 .. Check that you don't have a view set
 .. Check that your user doesn't have a forced expression set
 . restart moloch-capture and add a `--debug` option
+. restart viewer and add a `--debug` option
+.. Make sure the plugins and parsers directories are correctly set in ini and readable by viewer process
 
 === How do I reset Moloch? ===
 
