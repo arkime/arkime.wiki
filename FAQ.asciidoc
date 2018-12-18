@@ -67,21 +67,21 @@ Here is the common check list:
 . The db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
 . Viewer is reachable by visiting `http://viewerhostname:8005` from your browser
 . No errors in /data/moloch/logs/viewer.log
-.. Check that viewer is running with pgrep -lf viewer
+.. Check that viewer is running with `pgrep -lf viewer`
 . No errors in /data/moloch/logs/capture.log
-.. Check that capture is running with pgrep -lf capture
+.. Check that capture is running with `pgrep -lf capture`
 . that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
 .. Make sure the nodes are showing packets being received
 .. Make sure the timestamp for nodes is recent (within 5 seconds)
 . verify that there is no `bpf=` in config.ini that is dropping all the traffic
 . If stats tab shows captures, but viewer says "Oh no, Moloch is empty! There is no data to search."
-.. Moloch only writes records when a session has ended, it will take several minutes for session to show up after a fresh start, see config.ini to shorten the timeouts
+.. Moloch only writes records when a session has ended, it will take several minutes for session to show up after a fresh start, see `/data/moloch/etc/config.ini` to shorten the timeouts
 .. Verify your time frame for search covers the data (try switching to ALL)
 .. Check that you don't have a view set
 .. Check that your user doesn't have a forced expression set
 . restart moloch-capture and add a `--debug` option
 . restart viewer and add a `--debug` option
-.. Make sure the plugins and parsers directories are correctly set in ini and readable by viewer process
+.. Make sure the plugins and parsers directories are correctly set in `config.ini` and readable by viewer process
 
 === How do I reset Moloch? ===
 
