@@ -63,9 +63,9 @@ apt-get install gcc-4.8
 
 Here is the common check list:
 
-. Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
-. The db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
-. Viewer is reachable by visiting `http://viewerhostname:8005` from your browser
+. Check that Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
+. Check that the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
+. Check that Viewer is reachable by visiting `http://viewerhostname:8005` from your browser
 . No errors in /data/moloch/logs/viewer.log
 .. Check that viewer is running with `pgrep -lf viewer`
 . No errors in /data/moloch/logs/capture.log
