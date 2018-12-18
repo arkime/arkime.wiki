@@ -66,22 +66,20 @@ Here is the common check list:
 . Check that Elasticsearch is running and green, `curl http://localhost:9200/_cat/health`
 . Check that the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
 . Check that Viewer is reachable by visiting `http://viewerhostname:8005` from your browser
-. No errors in /data/moloch/logs/viewer.log
-.. Check that viewer is running with `pgrep -lf viewer`
-. No errors in /data/moloch/logs/capture.log
-.. Check that capture is running with `pgrep -lf capture`
-. that the stats page shows the capture nodes you are expecting, `http://viewerhostname:8005/stats` from your browser
+. Check for errors in `/data/moloch/logs/viewer.log` and that viewer is running with `pgrep -lf viewer`
+. Check for errors in `/data/moloch/logs/capture.log` and that capture is running with `pgrep -lf capture`
+. Check that the stats page shows the capture nodes you are expecting, go to `http://viewerhostname:8005/stats` in your browser
 .. Make sure the nodes are showing packets being received
 .. Make sure the timestamp for nodes is recent (within 5 seconds)
-. verify that there is no `bpf=` in `/data/moloch/etc/config.ini` that is dropping all the traffic
-. If stats tab shows captures, but viewer says "Oh no, Moloch is empty! There is no data to search."
+. Verify that there is no `bpf=` in `/data/moloch/etc/config.ini` that is dropping all the traffic
+. If viewer in the browser has "Oh no, Moloch is empty! There is no data to search." but the stats tab shows packets are being captured
 .. Moloch only writes records when a session has ended, it will take several minutes for session to show up after a fresh start, see `/data/moloch/etc/config.ini` to shorten the timeouts
 .. Verify your time frame for search covers the data (try switching to ALL)
 .. Check that you don't have a view set
 .. Check that your user doesn't have a forced expression set
-. restart moloch-capture and add a `--debug` option
-. restart viewer and add a `--debug` option
-.. Make sure the plugins and parsers directories are correctly set in `config.ini` and readable by viewer process
+. Restart moloch-capture after adding a `--debug` option may print out useful information what is wrong if you are having packet capture issues
+. Restart viewer after adding a `--debug` option may print out useful information what is wrong if you are having issues viewing packets that were captured
+.. Make sure the plugins and parsers directories are correctly set in `/data/moloch/etc/config.ini` and readable by viewer process
 
 === How do I reset Moloch? ===
 
