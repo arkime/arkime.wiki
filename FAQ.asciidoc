@@ -175,8 +175,8 @@ Some important things to remember when designing your cluster:
 * 1Gbps of network traffic requires ~300GB of disk a day.  For example, to store 14 days of 2.5Gbps average traffic you need 14*2.5*300 or ~10TB of disk space.
 * SPI data is usually kept longer then PCAP data.  For example, you may store pcap for a week but SPI data for a month.
 * Have at least 3% of disk space available in memory.  For example, if the cluster has 7TB of data then 7*0.03 or 210GB of memory is the minimum recommended.  Note: the more days store the memory ratio can actually decrease, to 2% or 1%.
-* Assign half the memory to elasticsearch (but no more then 30G per node) and half the memory to disk cache.
-* Use version 2.4 of elasticsearch or later.
+* Assign half the memory to Elasticsearch (but no more then 31G per node, read https://www.elastic.co/blog/a-heap-of-trouble) and half the memory to disk cache.
+* Use version 5 of Elasticsearch or later.
 
 
 If you have large machines, they you can run multiple nodes per MACHINE.  We have some https://molo.ch/#estimators[estimators] that may help.
