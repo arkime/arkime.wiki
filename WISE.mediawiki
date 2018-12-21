@@ -441,7 +441,7 @@ type=ip
 keyColumn=theip
 format=json
 #Asset field already exist, use field asset for value.  extra field is new, use field extra for value
-fields=field:asset;shortcut:asset,field:extra;kind:lotermfield;count:true;friendly:extra;db:extra;help:Help for Extra;shortcut:extra
+fields=field:asset;shortcut:asset\nfield:extra;kind:lotermfield;count:true;friendly:extra;db:extra;help:Help for Extra;shortcut:extra\n
 </pre>
 
 The JSON File
@@ -451,6 +451,7 @@ The JSON File
  {"asset": "blah2", "theip": "10.0.0.2", "extra": "foo"}]
 </pre>
 
+'''note:''' You use shortcut to match between fields in the JSON dictionary and the properties in ElasticSearch.
 
 ===Redis===
 Since 0.15.1 Redis can be used as a wise data source.  
