@@ -960,7 +960,7 @@ Suricata and Moloch must be running on the same machine and looking at the same 
 Sessions that have been enriched will have several new fields, all starting with suricata, and will be displayed in a Suricata section of the standard Moloch session UI.
 Moloch matches sessions based on the 5 tuple from the alert.json or eve.json file, only using items with event_type of alert.
 A very simple query to find all sessions that have Suricata data is <code>suricata.signature == EXISTS!</code>.
-Note, there isn't a special Suricata UI inside Moloch, this is just adding new fields to Moloch sessions like wise or tagger do.
+Note, there isn't a special Suricata UI inside Moloch, this is just adding new fields to Moloch sessions like wise or tagger do.  The Suricata enrichment is done by moloch-capture, so moloch-capture must see the traffic.
 
 Add <code>suricata.so</code> to the <code>plugins=</code> line in the config file.
 
