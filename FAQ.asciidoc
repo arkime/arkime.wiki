@@ -78,7 +78,7 @@ Here is the common check list:
 .. Verify your time frame for search covers the data (try switching to ALL)
 .. Check that you don't have a view set
 .. Check that your user doesn't have a forced expression set
-. Restart moloch-capture after adding a `--debug` option may print out useful information what is wrong if you are having packet capture issues
+. Restart moloch-capture after adding a `--debug` option may print out useful information what is wrong if you are having packet capture issues.  You can add multiple `--debug` options to get even more information.  Capture will print out the config settings it is using, verify they are what you expect. 
 . Restart viewer after adding a `--debug` option may print out useful information what is wrong if you are having issues viewing packets that were captured
 .. Make sure the plugins and parsers directories are correctly set in `/data/moloch/etc/config.ini` and readable by viewer process
 
