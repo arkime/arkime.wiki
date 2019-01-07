@@ -17,6 +17,8 @@ Security
 
 [[SingleHostMoloch.gif]]
 
+A single host deployment should usually only be used for demos and extremely low traffic networks.  The read/write patterns of Moloch vs Elasticsearch will tax most systems using spinning disks and is not recommended.
+
 # Multiple Hosts Monitoring Multiple Network Segments
 
 [[MultiHostMoloch.gif]]
