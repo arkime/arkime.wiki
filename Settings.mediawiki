@@ -247,6 +247,10 @@ Possible values are: '''hourly''', '''daily''', '''weekly''', '''monthly'''.
 |EMPTY
 |'''Semicolon''' separated list of viewer plugins to load and the order to load them in.  Must include the trailing .js
 |-
+|viewHost
+|EMPTY
+|The ip used to listen.  See the `host` section of https://nodejs.org/docs/latest-v8.x/api/net.html#net_server_listen_port_host_backlog_callback
+|-
 |viewPort
 |8005
 |Port for viewer to listen on
