@@ -426,6 +426,15 @@ Tpacketv3 is the preferred reader for moloch and can be used on most 3.x kernels
 | The number of threads used to read packets from each interface.  These threads take the packets from the AF packet interface and place them into the packet queues.
 |}
 
+Example:
+<pre>
+[default]
+pcapReadMethod=tpacketv3
+tpacketv3BlockSize=2097152
+interface=eth0
+tpacketv3NumThreads=2
+</pre>
+
 ===Reader daq Settings===
 
 To use daq
