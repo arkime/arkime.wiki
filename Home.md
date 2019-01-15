@@ -4,17 +4,15 @@
 
 ### Try the Moloch [demo](https://demo.molo.ch/?date=-1) instance, user: moloch  pass: moloch
 
-[[Architecture]]
-
-[[API]]
-
 [[FAQ]]
+
+[[Deployment Architectures and Samples|Architecture]]
 
 [[Settings]]
 
-[[Multiple Host HOWTO]]
+[[API]]
 
-[[Deployment Architectures and Samples|Architecture]]
+[[Multiple Host HOWTO]]
 
 [[Presentations]]
 
