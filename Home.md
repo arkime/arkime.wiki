@@ -1,11 +1,10 @@
 # Welcome to the Moloch wiki!
 
-#### Join the mailing list [Moloch-fpc](https://groups.google.com/forum/?fromgroups#!forum/moloch-fpc), or find help on [Slack](https://slackinvite.molo.ch)
+### Please join [Slack](https://slackinvite.molo.ch) for help or submit bugs to [github](https://github.com/aol/moloch/issues)
 
-#### Follow @Moloch_fpc for the latest in Owl news.
+### Try the Moloch [demo](https://demo.molo.ch/?date=-1) instance, user: moloch  pass: moloch
 
-* Try the Moloch [demo](https://demo.molo.ch/?date=-1) instance!   
- * user: moloch  pass: moloch
+[[Architecture]]
 
 [[API]]
 
