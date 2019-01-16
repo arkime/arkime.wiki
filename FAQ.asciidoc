@@ -66,10 +66,10 @@ Here is the common check list:
 . Check that Elasticsearch is running and green with `curl http://localhost:9200/_cat/health`
 . Check that the db has been initialized with `/data/moloch/db/db.pl http://localhost:9200 info`
 . Check that viewer is reachable by visiting `http://viewerhostname:8005` from your browser
-.. If it doesn't render or looks strange, use a newer https://github.com/aol/moloch/wiki/FAQ#what-browsers-are-supported[supported browsers]
+.. If it doesn't render, looks strange or warns of an old browser, use a newer https://github.com/aol/moloch/wiki/FAQ#what-browsers-are-supported[supported browser]
 . Check for errors in `/data/moloch/logs/viewer.log` and that viewer is running with `pgrep -lf viewer`
 . Check for errors in `/data/moloch/logs/capture.log` and that capture is running with `pgrep -lf capture`
-. Check that the stats page shows the capture nodes you are expecting, visit `http://viewerhostname:8005/stats` in your browser
+. Check that the stats page shows the capture nodes you are expecting, visit `http://viewer.host.name:8005/stats` in your browser
 .. Make sure the nodes are showing packets being received
 .. Make sure the timestamp for nodes is recent (within 5 seconds)
 . Verify that there is no `bpf=` in `/data/moloch/etc/config.ini` that is dropping all the traffic
