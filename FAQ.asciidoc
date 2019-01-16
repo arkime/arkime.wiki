@@ -429,14 +429,14 @@ Sample vendors
 
 === What kind of packet capture speeds can moloch-capture handle? ===
 
-Moloch allows multiple threads to be used to process the packets.  On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.
-See link:./Architecture[Architecture] and link:./Multiple-Host-HOWTO[Multiple-Host-HOWTO] for more information.
+On simple commodity hardware, it is easy to get 3Gbps or more, depending on the number of CPUs available to Moloch and what else the machine is doing.  Many times the limiting factor can be the speed of the disks and RAID system.
+See link:./Architecture[Architecture] and link:./Multiple-Host-HOWTO[Multiple-Host-HOWTO] for more information.  Moloch allows multiple threads to be used to process the packets.
 
 To test the RAID device use:
 ```
 dd bs=256k count=50000 if=/dev/zero of=/THE_MOLOCH_PCAP_DIR/test oflag=direct
 ```
-This is the MAX disk performance.  If you don't want to drop any packets, you shouldn't average more then ~80% of the value returned. If using a RAID and want to not drop packets during a future rebuild, you probably don't want to count on more then 60% of the value returned.
+This is the MAX disk performance.  Run several times if desired and take the average. If you don't want to drop any packets, you shouldn't average more then ~80% of the MAX disk performance. If using RAID and don't want drop packets during a future rebuild, ~60% is a better value.  Remember that most network numbers will be in bits while the disk performance will be in bytes, so you'll need to adjust the values before comparing.
 
 Prior to version 0.14 the recommended assumption was 1.5Gbps.
 
