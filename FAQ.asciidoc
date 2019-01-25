@@ -200,11 +200,13 @@ You may only see the error message on your busiest capture nodes since capture t
 
 Some things to check:
 
+* Since Moloch 1.7.0 the ES Nodes tab of the Stats section now has the ability to turn on Write Task completed and rejected.  Look for nodes having issues.  Make sure those nodes don't have disk issues.
 * Make sure each Elasticsearch node has 30G of memory (no more) and 30G of disk cache (at least) available to it.  So for example if you are on a 64G machine only run 1 Elasticsearch node on the machine
 * If you are running multiple Elasticsearch nodes make sure the disks can support the iops load
 * Make sure you are running the latest Elasticsearch that the version of Moloch supports, for example 5.6.7 if using Elasticesarch 5
 * If using replication on the sessions index, turn off replication of the current day and only replicate past days.  This can be done by using `--replicas 1` with your daily `./db.pl expire` run after turning off replicate in the sessions template using `./db.pl upgrade` without the `--replicas` option
 * Make sure there is at most 1 shard of each sessions per node, if there are more run `./db.pl upgrade` again
+* You can increase the size of the write task Q in elasticsearch, see https://github.com/aol/moloch/wiki/FAQ#recommended-elasticsearch-settings[Recommended Elasticsearch Settings].
 
 If these don't help, you need to add more nodes or reduce the number of sessions being monitored.  You can reduce the number of sessions with link:./Settings#packetdropips[packet-drop-ips] or bpf filters or link:./RulesFormat[rules files] for example.
 
@@ -393,10 +395,10 @@ https://www.elastic.co/guide/en/elasticsearch/reference/current/search.html[Elas
 action.search.shard_count.limit: 100000
 ```
 
-If you hit a lot of bulk failures this can help, but Elastic doesn't recommend raising too much.  In older versions of Elasticsearch it is named `thread_pool.write.queue_size` so check the docs for your version.
+If you hit a lot of bulk failures this can help, but Elastic doesn't recommend raising too much.  In older versions of Elasticsearch it is named `thread_pool.bulk.queue_size` so check the docs for your version.
 https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-threadpool.html[Elasticsearch Docs]
 ```
-thread_pool.bulk.queue_size: 2000
+thread_pool.write.queue_size: 2000
 ```
 
 On by default in most versions, allows for http compression.
