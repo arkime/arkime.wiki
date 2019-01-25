@@ -368,6 +368,8 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 
 === Recommended Elasticsearch Settings ===
 
+Here are some of our recommended Elasticsearch settings.  Many of these can be updated on the fly, but it is still best to put them in your `elasticsearch.yml` file.
+
 So you can use more of your disk space increase the watermarks. https://www.elastic.co/guide/en/elasticsearch/reference/current/disk-allocator.html[Elasticsearch Docs] 
 
 ```
