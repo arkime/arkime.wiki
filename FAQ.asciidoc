@@ -368,9 +368,10 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 
 === Recommended Elasticsearch Settings ===
 
-Here are some of our recommended Elasticsearch settings.  Many of these can be updated on the fly, but it is still best to put them in your `elasticsearch.yml` file.
+Here are some of our recommended Elasticsearch settings.  Many of these can be updated on the fly, but it is still best to put them in your `elasticsearch.yml` file.  We strongly recommend using the same `elasticsearch.yml` file on all hosts, things that need to be different per host can be set with variables.
 
-So you can use more of your disk space increase the watermarks. https://www.elastic.co/guide/en/elasticsearch/reference/current/disk-allocator.html[Elasticsearch Docs] 
+You will probably want to change the watermark settings so you can use more of your disk space. You have the option to use ALL percentages or ALL values, but you can't mix them. 
+ https://www.elastic.co/guide/en/elasticsearch/reference/current/disk-allocator.html[Elasticsearch Docs] 
 
 ```
 cluster.routing.allocation.disk.watermark.low: 97%
@@ -378,22 +379,41 @@ cluster.routing.allocation.disk.watermark.high: 98%
 cluster.routing.allocation.disk.watermark.flood_stage: 99%
 ```
 
-If you have a lot of shards.
-https://www.elastic.co/guide/en/elasticsearch/reference/6.5/search.html[Elasticsearch Docs]
+or if you want more control use values instead of percentages.
+
+```
+cluster.routing.allocation.disk.watermark.low: 300gb
+cluster.routing.allocation.disk.watermark.high: 200gb
+cluster.routing.allocation.disk.watermark.flood_stage: 100gb
+```
+
+If you have a lot of shards that you want to be able to search against at once
+https://www.elastic.co/guide/en/elasticsearch/reference/current/search.html[Elasticsearch Docs]
 ```
 action.search.shard_count.limit: 100000
 ```
 
-If you hit a lot of bulk failures this can help, but Elastic doesn't recommend raising too much.  In older versions of Elasticsearch it is `thread_pool.write.queue_size` so check the docs for your version.
-https://www.elastic.co/guide/en/elasticsearch/reference/6.5/modules-threadpool.html[Elasticsearch Docs]
+If you hit a lot of bulk failures this can help, but Elastic doesn't recommend raising too much.  In older versions of Elasticsearch it is named `thread_pool.write.queue_size` so check the docs for your version.
+https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-threadpool.html[Elasticsearch Docs]
 ```
 thread_pool.bulk.queue_size: 2000
 ```
 
 On by default in most versions, allows for http compression.
-https://www.elastic.co/guide/en/elasticsearch/reference/6.5/modules-http.html[Elasticsearch Docs]
+https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-http.html[Elasticsearch Docs]
 ```
 http.compression: true
+```
+
+To speed up recovery times and startup times there are a few controls to play with.  Make sure you test them in your environment, and slowly increase them, because they can break things badly.
+https://www.elastic.co/guide/en/elasticsearch/reference/current/shards-allocation.html[Elasticsearch Allocation Docs] and
+https://www.elastic.co/guide/en/elasticsearch/reference/current/recovery.html[Elasticsearch Recovery Docs]
+
+```
+cluster.routing.allocation.cluster_concurrent_rebalance: 10
+cluster.routing.allocation.node_concurrent_recoveries: 5
+cluster.routing.allocation.node_initial_primaries_recoveries: 5
+indices.recovery.max_bytes_per_sec: "400mb"
 ```
 
 
