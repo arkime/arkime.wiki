@@ -324,31 +324,6 @@ Second outage: Upgrade to ES 5
 * Wait for cluster to go GREEN, this will take **LONGER** then usual as ES upgrades things from 2.x to 5.x format.  `curl http://localhost:9200/_cat/health`
 * Start viewers and captures
 
-[#How_do_I_upgrade_to_ES_2x_from_ES_1x]
-=== How do I upgrade to ES 2.x from ES 1.x? ===
-**ES 2.x is only supported by Moloch 0.12.3 and later.**
-
-* Make sure the cluster is GREEN and you are running at least ES 1.7.3, the upgrade has only been tested with 1.7.3.  If not using 1.7.3 upgrade to that first.
-* Run the following command twice (just to make sure everything is upgraded :).  This makes sure all ES files are using a recent version of lucene data format.  This is only really needed if ES 0.x was ever used, but doesn't hurt.
-```
-curl -XPOST 'http://localhost:9200/_upgrade?pretty&human&only_ancient_segments'
-```
-* Make sure the cluster is GREEN.
-* Upgrade the Moloch db scheme while still on the OLD version of ES.
-```
-db.pl 127.0.0.1:9200 upgrade
-```
-* Make sure the cluster is GREEN.
-* Completely shutdown everything (ES, viewer, cluster).  Do **NOT** do a rolling ES restart.
-* YOU MUST SHUTDOWN EVERYTHING, even if you normally don't, this time you **MUST**!
-* Upgrade ES to 2.x (see the instructions above).
-* Make sure that in `elasticsearch.yml` you've set "gateway.recover_after_nodes:" to number of ALL nodes in the cluster (data + master only).
-* Start just 1 or 2 nodes and make sure new ES actually starts.  If it doesn't, you can usually go back to previous version of ES since you haven't fully started ES yet.
-* **DO NOT** start the full ES cluster until all capture/viewer process are shutdown AND you tried 1 ES node by itself.
-* Start full ES cluster.
-* Wait for cluster to go GREEN.
-* Start viewers and captures.
-
 === ES 2 - org.elasticsearch.common.breaker.CircuitBreakingException: [FIELDDATA] Data too large ===
 
 This seems to happen with old indices that are upgraded from ES versions before 2 to ES 2, because old indices didn't use the `doc_values` settings.  Increasing the size of the fielddata cache will fix the problem.
