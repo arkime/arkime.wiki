@@ -200,7 +200,7 @@ You may only see the error message on your busiest capture nodes since capture t
 
 Some things to check:
 
-* Since Moloch 1.7.0 the ES Nodes tab of the Stats section now has the ability to turn on Write Task completed and rejected.  Look for nodes having issues.  Make sure those nodes don't have disk issues.
+* Since Moloch 1.7.0 the ES Nodes tab of the Stats section now has the ability to turn on Write Task completed and rejected columns.  Look for nodes having issues.  Make sure those nodes don't have disk issues.
 * Make sure each Elasticsearch node has 30G of memory (no more) and 30G of disk cache (at least) available to it.  So for example if you are on a 64G machine only run 1 Elasticsearch node on the machine
 * If you are running multiple Elasticsearch nodes make sure the disks can support the iops load
 * Make sure you are running the latest Elasticsearch that the version of Moloch supports, for example 5.6.7 if using Elasticesarch 5
