@@ -347,7 +347,7 @@ If that doesn't work, you can try increasing the heap size per node, but don't g
 
 Here are some of our recommended Elasticsearch settings.  Many of these can be updated on the fly, but it is still best to put them in your `elasticsearch.yml` file.  We strongly recommend using the same `elasticsearch.yml` file on all hosts, things that need to be different per host can be set with variables.
 
-You will probably want to change the watermark settings so you can use more of your disk space. You have the option to use ALL percentages or ALL values, but you can't mix them. 
+You will probably want to change the watermark settings so you can use more of your disk space. You have the option to use ALL percentages or ALL values, but you can't mix them. The most common sign of a problem with these settings is an error that has `FORBIDDEN/12/index read-only / allow delete` in it.  You can use `./db.pl http://localhost:9200 unflood-stage _all` to clear the error, once you adjust the settings and/or delete some data.
  https://www.elastic.co/guide/en/elasticsearch/reference/current/disk-allocator.html[Elasticsearch Docs] 
 
 ```
