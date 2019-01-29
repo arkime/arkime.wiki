@@ -419,7 +419,7 @@ When selecting Moloch capture boxes, standard "Big Data" boxes might be the best
 We are big fans of using Network Packet Brokers ($6k+).  They allow multiple taps/mirrors to be aggregated and load balanced across multiple moloch-capture machines.  Read more below.
 
 === What kind of Network Packet Broker should we buy? ===
-We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give medium or large Moloch deployments -- use a NPB.
+We are big fans of using Network Packet Brokers.  If there is one piece of advice we can give medium or large Moloch deployments -- use a NPB.  See https://github.com/aol/moloch/wiki/NPB.pptx[MolochON 2017 NPB Preso] 
 
 Main Advantages:
 
