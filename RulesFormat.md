@@ -9,7 +9,7 @@ A rule then must also have one of the following
 * fields - what fields to check
 * bpf - A bpf expression
 
-Sample rule that will drop all tls packets after the first 10
+Sample rule that will drop all tls packets after the first 12 packets
 ```
 ---
 version: 1
@@ -20,7 +20,7 @@ rules:
       protocols:
       - tls
     ops:
-      _maxPacketsToSave: 10
+      _maxPacketsToSave: 12
 ```
 ## When
 
