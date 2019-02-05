@@ -662,29 +662,31 @@ Listed in order from highest to lowest benefit to Moloch
 === Life of a packet ===
 Moloch capture supports many options for controlling which packets are captured, processed, and saved to disk.
 
-* The first gatekeeper and most important is the bpf filter `bpf=`.  This filter can be implemented in the kernel, the network card, libpcap or network drivers.  It is a single filter and it controls what moloch capture "sees" or doesn't "see".  Any packet that is dropped because of the bpf filter is usually not counted in ANY Moloch stats, but some implementation do expose it.
+* The first gatekeeper and most important is the bpf filter,  `bpf=` in the config file.  This filter can be implemented in the kernel, the network card, libpcap or network drivers.  It is a single filter and it controls what moloch capture "sees" or doesn't "see".  Any packet that is dropped because of the bpf filter is usually not counted in ANY Moloch stats, but some implementation do expose stats.
 
 * Moloch does a high level decode of the ethernet, ip, ip protocol information and sees if it understands it.  If it doesn't supports it, moloch will discard the packet.
 
-* Moloch checks the `packet-drop-ips` section to see if the ips involved are marked to be discarded.  If there are only a few ips to drop then `bpf=` should be used, otherwise this is much more efficient then a huge bpf.
+* Moloch checks the `packet-drop-ips` config section to see if the ips involved are marked to be discarded.  If there are only a few ips to drop then `bpf=` should be used, otherwise this is much more efficient then a huge bpf.
+
+* For TCP packets, Moloch checks against previous matched against rules that set a `_dropByDst` or `_dropBySrc` timeout, if it matches they will be discarded.
 
 * Moloch picks a packet queue to send the packet to, if the packet queue is too busy it will drop the packet.  Potentially increase increase `packetThreads` or `maxPacketsInQueue` if too many packets are being dropped here.
 
 * A packet queue will start processing a packet and update all the stats and basic information for the session the packet is associated with
 
-* Since 0.19 it will execute sessionSetup rules for first packets in a session.
+* The sessionSetup rules for first packets in a session are executed, which might set operations that control packet saving
 
-* If this is the first packet of the session the packet queue will then check all the `dontSaveBPFs`, and if one matches it will save off the max number of packets to save for the session.
+* If this is the first packet of the session the packet queue will then check all the `dontSaveBPFs`, and if one matches it will save off the max number of packets to save for the session.  This will override the `maxPackets` config setting.
 
 * If this is the first packet of the session AND no dontSaveBPFs matched, the packet queue will then check all the `minPacketsSaveBPFs` and save off a min number of packets that must be received.
 
-* Finally moloch goes to save the packet, if it has already saved the max number of packets for the session OR if there was another method (plugin) that said stop saving packets for the session the packet won't be saved.
+* Finally moloch goes to save the packet, if it has already saved the max number of packets for the session (set by rules or `dontSaveBPFs`) OR if there was another method (plugin) that said stop saving packets for the session the packet won't be saved.
 
-* If the number of packets for the session is greater then `maxPackets` the session will be saved.  Since 0.19 the beforeMiddleSave and beforeBothSave rules will be executed.
+* If the number of packets for the session is greater then `maxPackets` the session will be saved, a new linked session will be started for future packets.  The beforeMiddleSave and beforeBothSave rules will be executed before saving.
 
-* The packet queue sends the packet off to the various classifiers and parsers to gather more meta data. Since 0.19 the after afterClassify rules will be executed, and if any fields are set during this processing the fieldSet rules will be executed.
+* The packet queue sends the packet off to the various classifiers and parsers to gather more meta data. The afterClassify rules will be executed, and if any fields are set during this processing the fieldSet rules will be executed.  Rules may change if future packets are saved.
 
-* At some point in the future the session will hit one of the timeouts and the session will be saved if there have been enough packets saved to meet the min number of packets received setting per session.  (Defaults to 0)  Since 0.19 the beforeFinalSave and beforeBothSave rules will be executed.
+* At some point in the future the session will hit one of the timeouts and the session will be saved if there have been enough packets saved to meet the min number of packets received setting per session.  (Defaults to 0)  The beforeFinalSave and beforeBothSave rules will be executed.
 
 === PCAP Deletion ===
 PCAP deletion is actually handled by the viewer process, so make sure the viewer process is running on all capture boxes.
