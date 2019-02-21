@@ -19,7 +19,7 @@ New installs can start from the latest version.
 
 |=======
 |Moloch Version | ES Versions | Special Instructions | Notes
-|1.6 | 5.x or 6.x | https://github.com/aol/moloch/wiki/FAQ#how-do-i-upgrade-to-es-6-x[ES 6 instructions] | Must have finished the 1.x reindexing
+|1.7 | 5.x or 6.x | https://github.com/aol/moloch/wiki/FAQ#how-do-i-upgrade-to-es-6-x[ES 6 instructions] | Must have finished the 1.x reindexing
 |1.1.1 | 5.x or 6.x (new only) | https://github.com/aol/moloch/wiki/FAQ#How_do_I_upgrade_to_Moloch_1[Instructions] | Must be on ES 5 already
 |0.20.2 | 2.4, 5.x | https://github.com/aol/moloch/wiki/FAQ#How_do_I_upgrade_to_ES_5x[ES 5 instructions] |
 |=======
@@ -267,9 +267,9 @@ kill <pid(s)>
 ```
 
 === How do I upgrade to ES 6.x ===
-**ES 6.x is supported by Moloch 1.x for NEW clusters and 1.5 for UPGRADING clusters.**
+**ES 6.x is supported by Moloch 1.x for NEW clusters and > 1.5 for UPGRADING clusters.**
 
-NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 before upgrading to 1.5.  Also all reindex operations needs to be finished.
+NOTE - If upgrading, you must FIRST upgrade to Moloch 1.0 or 1.1 (1.1.1 recommended) before upgrading to > 1.5.  Also all reindex operations needs to be finished.
 
 We do NOT provide ES 6 startup scripts or configuration, so if upgrading please make sure you get startup scripts working on test machines before shutting down your current cluster.
 
@@ -277,7 +277,7 @@ We do NOT provide ES 6 startup scripts or configuration, so if upgrading please 
 
 First outage: If you are NOT using Moloch DB version 51 (or later) you must follow these steps while still using ES 5.x.  To find what DB version you are using, either run `db.pl localhost:9200 info` or mouse over the (I) in Moloch.
 
-* Install Moloch 1.5.x
+* Install Moloch >= 1.5
 * Shutdown capture
 * run "./db.pl http://ESHOST:9200 upgrade"
 * Restart capture
