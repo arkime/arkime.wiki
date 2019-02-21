@@ -19,7 +19,7 @@ New installs can start from the latest version.
 
 |=======
 |Moloch Version | ES Versions | Special Instructions | Notes
-|1.7 | 5.x or 6.x | https://github.com/aol/moloch/wiki/FAQ#how-do-i-upgrade-to-es-6-x[ES 6 instructions] | Must have finished the 1.x reindexing
+|1.7 | 5.x or 6.x | https://github.com/aol/moloch/wiki/FAQ#how-do-i-upgrade-to-es-6-x[ES 6 instructions] | Must have finished the 1.x reindexing, stop capture for best results
 |1.1.1 | 5.x or 6.x (new only) | https://github.com/aol/moloch/wiki/FAQ#How_do_I_upgrade_to_Moloch_1[Instructions] | Must be on ES 5 already
 |0.20.2 | 2.4, 5.x | https://github.com/aol/moloch/wiki/FAQ#How_do_I_upgrade_to_ES_5x[ES 5 instructions] |
 |=======
