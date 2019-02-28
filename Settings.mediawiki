@@ -988,7 +988,7 @@ Add <code>suricata.so</code> to the <code>plugins=</code> line in the config fil
 |-
 |suricataExpireMinutes
 |60
-|(Since 1.5.1) The number of minutes to keep suricata alerts in memory before expiring
+|(Since 1.5.1) The number of minutes to keep Suricata alerts in memory before expiring them based on the Suricata alert timestamp.  For example if a Suricata alert has a timestamp of 1am, the default is to keep looking for matching traffic until 2am (60 minutes).
 |}
 
 Sample Config:
