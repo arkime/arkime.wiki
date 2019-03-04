@@ -690,11 +690,11 @@ multiESHost = localhost
 multiESNodes = escluster1.example.com:9200,prefix:PREFIX;escluster2.example.com:9200
 ```
 
-Which you would then use by starting both the multiviewer and multies
+Which you would then use by starting both the multiviewer and multies.  This is a sample for running manually, but you should setup startup scripts to run for real.
 ```
 cd /data/moloch/viewer
-/data/moloch/bin/node viewer.js -n multi-viewer
 /data/moloch/bin/node multies.js -n multi-viewer
+/data/moloch/bin/node viewer.js -n multi-viewer
 ```
 
 
