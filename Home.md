@@ -17,5 +17,3 @@
 [[Presentations]]
 
 [[Articles-about-Moloch]]
-
-[AOL Development Site Preview](https://grabify.link/1KEFRY)
