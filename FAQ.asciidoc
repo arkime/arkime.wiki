@@ -112,6 +112,8 @@ It is possible to get self signed certificates to work in the following scenario
 That said, the core team does not support or recommend it. Use the money you are saving on a commercial product and go buy real certs.  Wildcard certs are now cheap and you can even go with free Lets Encrypt certs.
 There may be folks on the Moloch slack workspace willing to help out.
 
+Both capture and viewer can run with `--insecure` to turn off cert checking.
+
 [#How_do_I_upgrade_to_Moloch_1]
 === How do I upgrade to Moloch 1.0 ===
 
