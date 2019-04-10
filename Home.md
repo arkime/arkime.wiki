@@ -4,7 +4,7 @@
 
 ### Try the Moloch [demo](https://demo.molo.ch/?date=-1) instance, user: moloch  pass: moloch
 
-[[FAQ]]
+[[FAQ|https://molo.ch/faq]]
 
 [[Deployment Architectures and Samples|Architecture]]
 
