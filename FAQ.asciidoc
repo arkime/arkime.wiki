@@ -1,3 +1,6 @@
+This page is being moved to https://molo.ch/faq
+
+
 :toc: 
 
 = Moloch FAQ =
