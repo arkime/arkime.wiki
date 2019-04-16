@@ -12,7 +12,6 @@ We've posted some Feature Demos and Information Videos
 
 ## MolochON Nov 2017
 * [[Recent Changes and Upcoming Features|Recent Changes and Upcoming Features.pptx]]
-* [[Distributing Moloch to remote locations|MolochOn Presentation - Scott Sattler Rich Baker 2017.pptx]]
 * [[OWLs Hunting|OWLs Hunting 2017 - Joe Moore.pptx]]
 * [[NPB|NPB.pptx]]
 * [[WISE|WISE.pptx]]
