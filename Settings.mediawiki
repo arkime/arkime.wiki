@@ -1,4 +1,4 @@
-This page is being moved to https://molo.ch/settings
+This page has moved to https://molo.ch/settings and this version will be deleted soon.
 
 =INI Settings=
 Moloch uses a tiered system for configuration variables.  A tiered system allows Moloch to share one config file for many machines.  The ordering of sections within the config file doesn't matter.
