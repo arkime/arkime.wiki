@@ -163,7 +163,7 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |-
 |view
 |EMPTY
-|The view to show in session detail when openning up a session with unique fields.  The value for view can either be writen in simplied format or in more powerful jade format.  For the jade format [[TaggerFormat]] for more information excepteverything has to be on one line, so replace newlines with \n.  Simple format looks like <code>require:[toplevel db name];title:[title string];fields:[field1],[field2],[fieldN]
+|The view to show in session detail when openning up a session with unique fields.  The value for view can either be writen in simplied format or in more powerful jade format.  For the jade format [[TaggerFormat]] for more information excepteverything has to be on one line, so replace newlines with \n.  Simple format looks like <code>require:[toplevel db name];title:[title string];fields:[field1],[field2],[fieldN]</code>
 |}
 
 ===Glob Rules===
@@ -454,7 +454,7 @@ The JSON File
 '''note:''' You use shortcut to match between fields in the JSON dictionary and the properties in ElasticSearch.
 
 ==== Subnets Example ====
-More complex example of the above where you want to create a new section.  This example defines t
+More complex example of the above where you want to create a new section.
 
 <pre>
 [file:subnets]
