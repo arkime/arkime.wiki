@@ -163,7 +163,7 @@ All sources support some common settings such excluding IPs, Domains and Email a
 |-
 |view
 |EMPTY
-|The view to show in session detail when openning up a session with unique fields.  It is in jade format and spaces matter.  See [[TaggerFormat]] for more information on views.  However because this is a ini file, everything has to be on one line.  Replace newlines with \n.
+|The view to show in session detail when openning up a session with unique fields.  The value for view can either be writen in simplied format or in more powerful jade format.  For the jade format [[TaggerFormat]] for more information excepteverything has to be on one line, so replace newlines with \n.  Simple format looks like <code>require:[toplevel db name];title:[title string];fields:[field1],[field2],[fieldN]
 |}
 
 ===Glob Rules===
@@ -452,6 +452,29 @@ The JSON File
 </pre>
 
 '''note:''' You use shortcut to match between fields in the JSON dictionary and the properties in ElasticSearch.
+
+==== Subnets Example ====
+More complex example of the above where you want to create a new section.  This example defines t
+
+<pre>
+[file:subnets]
+type=ip
+format=json
+file=subnets.json
+keyColumn=ip
+fields=field:subnets.description;kind:termfield;count:true;friendly:Description;db:subnets.description;help:Description;shortcut:description\nfield:subnets.securityzone;kind:termfield;count:true;friendly:Security Zone;db:subnets.securityzone;help:Security Zone;shortcut:securityZone\nfield:subnets.vlan;kind:integer;count:true;friendly:Vlan;db:subnets.vlan;help:Vlan;shortcut:vlan\nfield:subnets.site;kind:termfield;count:true;friendly:Site;db:subnets.site;help:Site;shortcut:site
+# Jade view method
+view=if (session.subnets)\n    +arrayList(session.subnets, 'description', 'Description', 'subnets.description')\n    +arrayList(session.subnets, 'label', 'Label', 'subnets.label')\n    +arrayList(session.subnets, 'securityzone', 'Security Zone', 'subnets.securityzone')\n    +arrayList(session.subnets, 'vlan', 'Vlan', 'subnets.vlan')\n    +arrayList(session.subnets, 'site', 'Site', 'subnets.site')
+# Simple view method
+#view=require:subnets;title:Subnets;fields:subnets.description,subnets.label,subnets:securityzone,subnets.vlan,subnets.site
+</pre>
+
+The JSON File
+
+<pre>
+[{"description": "the description", "label": "interesting label", "securityzone": "hot", "vlan": 123, "site": "secret",  "ip": "10.0.0.3"},
+ {"description": "the description2", "label": "interesting label2", "securityzone": "cold", "vlan": 123, "site": "secret",  "ip": "10.0.0.2"}]
+</pre>
 
 ===Redis===
 Since 0.15.1 Redis can be used as a wise data source.  
