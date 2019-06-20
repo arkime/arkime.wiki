@@ -50,4 +50,4 @@ In some cases, it’s not practical or possible to physical co-locate a moloch c
 
 Diagram with Steps to implement:
 
-
+[[remote-capture-arch.gif]]
