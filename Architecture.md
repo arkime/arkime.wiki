@@ -44,7 +44,7 @@ Notes:
 * Operator uses apache fronted viewers and doesn't hit the other viewers directly.  The apache provides authentication.  Can use virtual paths to route to different clusters.
 * NPBs are recommended for high traffic networks
 
-# Remote Device capture instrumentation
+# Remote Device capture
 
 In some cases, it’s not practical or possible to physical co-locate a moloch capture server near a device we want to instrument.  If the device is reachable via ssh, we can use ssh to login to the remote device, initiate a capture and stream the raw pcap data back to a moloch server.  This streaming pcap data is written into a UNIX pipe.   One starts a moloch capture process using the pipe as the capture interface, resulting in real-time capture instrumentation of a remote device.
 
