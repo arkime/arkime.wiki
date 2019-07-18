@@ -18,497 +18,67 @@ Moved to https://molo.ch/settings#reader-tpacketv3-settings
 
 ===Reader daq Settings===
 
-To use daq
-
-* load the daq plugin by changing configuration file so it has reader-daq.so as a rootPlugins <code>rootPlugins=reader-daq.so</code>
-* tell moloch-capture to use daq as the reader method with <code>pcapReadMethod=daq</code> in your configuration file
-* optinally change <code>interface</code> to any special daq interface value
-
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| daqModuleDirs
-| /usr/local/lib/daq
-| Directories where the daq modules live
-|-
-| daqModule
-| pcap
-| The daq module to use
-|}
+Moved to https://molo.ch/settings#reader-daq-settings
 
 ===Reader pfring Settings===
-* We suggest you try tpacketv3 (afpacket) first if available on the host
-* install the pfring package on all hosts that will run moloch-capture from http://packages.ntop.org/
-* load the pfring plugin by changing configuration file so it has reader-pfring.so as a rootPlugins <code>rootPlugins=reader-pfring.so</code>
-* Configure moloch-capture to use pfring as the reader method with <code>pcapReadMethod=pfring</code> in your configuration file
-* optionally change <code>interface</code> to any special pfring interface value
 
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| pfringClusterId
-| 0
-| The pfring cluster id
-|}
+Moved to https://molo.ch/settings#reader-pfring-settings
 
 ===Reader snf Settings===
-* install the snf package on all hosts that will run moloch-capture
-* load the snf plugin by changing configuration file so it has reader-snf.so as a rootPlugins <code>rootPlugins=reader-snf.so</code>
-* Configure moloch-capture to use snf as the reader method with <code>pcapReadMethod=snf</code> in your configuration file
-* optionally change <code>interface</code> to any special snf interface value
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| snfNumRings
-| 1
-| Number of rings per interface
-|-
-| snfDataRingSize
-| 0
-| The data ring size to use, 0 means use the SNF default
-|-
-| snfFlags
-| -1
-| Controls process-sharing (1), port aggregation (2), and packet duplication (3). (Default value uses SNF_FLAGS environment variable)
-|}
+
+Moved to https://molo.ch/settings#reader-snf-settings
 
 ===Writer S3 Settings===
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| s3Region
-| us-east-1
-| S3 Region to send data to
-|
-|-
-| s3Bucket
-| none
-| S3 Bucket to store pcap info
-|-
-| s3AccessKeyId
-| none
-|
-|-
-| s3SecretAccessKey
-| none
-|
-|-
-| s3Compress
-| FALSE
-| Should traffic be compressed before sending
-|-
-| s3MaxConns
-| 20
-| Max connections to S3
-|-
-| s3MaxRequests
-| 500
-| Max number of outstanding S3 requests
-|}
 
+Moved to https://molo.ch/settings#reader-s3-settings
 
 ==Debug Settings==
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-|logESRequests
-| false
-| Write to stdout Elasticsearch requests
-|-
-|logEventXPackets
-| 50000
-| Write to stdout info every X packets. Set to -1 to never log status.
-|-
-|logFileCreation
-| false
-|Write to stdout file creation information
-|-
-|logUnknownProtocols
-| false
-| Write to stdout unknown IP protocols
-|}
+
+Moved to https://molo.ch/settings#debug-settings
 
 ==custom-fields==
 
-You can add custom fields to Moloch several ways, including the wise and tagger plugins.
-Since Moloch 1.5.2 the easiest way is to use a [custom-fields] section in the ini file.
-At capture startup it will check to make sure all those fields exist in the database.
-The format of the line is the similar as used in wise and tagger, except you use `expression=definition`.
-You will need to also create a [custom-views] section to display the data on the Sessions tab.
-
-
-Field definition
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-|field
-|The field expression, overrides the key in the ini file
-|-
-|kind
-|REQUIRED
-|* integer
-* ip
-* lotermfield - lowercased string
-* termfield - string
-* uptermfield - uppercased string
-|-
-|count
-|false
-|Track number of items with a .cnt field auto created
-|-
-|friendly
-|fieldname
-|A SHORT description, used in SPI View
-|-
-|db
-|REQUIRED
-|The DB field name
-|-
-|group
-|Before first dot in field or general
-|Category for SPI view
-|-
-|help
-|fieldname
-|Help to display in about box or help page
-|}
-
-
-```
-[custom-fields]
-# Format is FieldExpr=text format
-theexpression=db:theexpression
-
-sample.md5=db:sample.md5;kind:lotermfield;friendly:Sample MD5;count:true;help:MD5 of the sample
-```
+Moved to https://molo.ch/settings#custom-fields
 
 ==custom-views==
 
-With Moloch "views" are how the SPI data is displayed in the Sessions tab.
-Usually there is a unique "view" for each category of data.
-You can add custom views to Moloch several ways, including the wise and tagger plugins.
-Since Moloch 1.5.2 the easiest way is to use a [custom-views] section in the ini file.
-At viewer startup, a new section will be created for each entry.
-The format of the line is `name=definition`.  Viewer will sort all views by name when choosing the order to display in.
-
-Field definition
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-|fields
-|REQUIRED
-|A comma separated list of field expression to display.  They will be displayed in order listed.
-|-
-|title
-|Defaults to name
-|The title to get the section on Sessions tab
-|-
-|require
-|REQUIRED
-|The db session name to require be set to show the section.
-|}
-
-
-```
-[custom-views]
-sample=title:Samples;require:sample;fields:sample.md5,sample.house
-
-[custom-fields]
-sample.md5=db:sample.md5;kind:lotermfield;friendly:Sample MD5;count:true;help:MD5 of the sample
-sample.house=db:sample.house;kind:termfield;friendly:Sample House;count:true;help:House the sample lives in
-```
+Moved to https://molo.ch/settings#custom-views
 
 ==moloch-clusters==
-The moloch-clusters section is used to describe the various moloch-clusters that are available to forward traffic to either manually or through the CRON functionality.  Each line represents a single cluster, with the name just being any unique string.
 
-```
-[moloch-clusters]
-cluster1=url:https://moloch.example.com:8005;passwordSecret:password;name:Cluster
-cluster2=url:https://cluster2.example.com:8005;passwordSecret:foo;name:Test Cluster
-```
-
-{|
-|url
-|The base url to use to contact cluster
-|-
-|passwordSecret
-|The passwordSecret for the remote cluster, if it is different from current cluster
-|-
-|name
-|Friendly name to display in UI
-|}
+Moved to https://molo.ch/settings#moloch-clusters
 
 ==Multi Viewer Settings==
-The multi viewer is useful when you have multiple Moloch clusters that you want to search across.  To use the multi viewer, an extra viewer process and a multies process must be started.  The viewer process works like a normal viewer process, except instead of talking to a elasticsearch server, it talks to a multies server that proxies the queries to all the real elasticsearch servers. These two processes can share the same config file and node name section.  The viewer part uses the SAME configuration values as above if you need to set anything.
 
-A sample configuration for multi viewer.  The elasticsearch variable points to the multies.js process.
-```
-[multi-viewer]
-elasticsearch=127.0.0.1:8200
-viewPort = 8009
-viewHost = localhost
-multiES = true
-multiESPort = 8200
-multiESHost = localhost
-multiESNodes = escluster1.example.com:9200,prefix:PREFIX;escluster2.example.com:9200
-```
-
-Which you would then use by starting both the multiviewer and multies.  This is a sample for running manually, but you should setup startup scripts to run for real.
-```
-cd /data/moloch/viewer
-/data/moloch/bin/node multies.js -n multi-viewer
-/data/moloch/bin/node viewer.js -n multi-viewer
-```
-
-
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| multiES
-| false
-| This is the multiES node
-|-
-|multiESPort
-|8200
-|Port that multies.js should listen on
-|-
-|multiESHost
-|EMPTY
-|Host interface that multies.js should listen on
-|-
-|multiESNodes
-|EMPTY
-|'''Semicolon''' separated list of Elasticsearch nodes that MultiES should connect to.  The first node listed will be considered the primary node and is used for users/views/queries.  An optional "prefix:" element can follow each host if that cluster was setup with an Elasticsearch prefix.
-|}
+Moved to https://molo.ch/settings#multi-viewer-settings
 
 ==override-ips==
 
-override-ips is a special section that overrides the MaxMind databases for the fields set, but fields not set will still use MaxMind (example if you set tags but not country it will use MaxMind for the country) Spaces and capitalization are very important.
-
-```
-[override-ips]
-10.1.0.0/16=tag:ny-office;country:USA;asn:AS0000 This is neat
-```
-
-{|
-|tag
-|A single tag to set for matches
-|-
-|country
-| A 3 character country code to set for matches
-|-
-|asn
-| An ASN value to set for matches
-|-
-|rir
-| A RIR value to set for matches
-|}
+Moved to https://molo.ch/settings#override-ips
 
 ==headers-http-request==
 
-This section makes it easy to specify HTTP Request headers to index.  They will be searchable in the UI using http.[HEADERNAME]
-
-```
-[headers-http-request]
-referer=type:string;count:true;unique:true
-```
-
-{|
-|type
-|* string - index as a string
-* integer - index as an integer
-* ip - index as an IP
-|-
-|unique
-| true by default, only index unique values
-|-
-|count
-| false by default, create a second field http.[HEADERNAME].cnt with the number items found
-|}
-
+Moved to https://molo.ch/settings#headers-http-request
 
 ==headers-http-response==
-This section makes it easy to specify HTTP Request headers to index.  They will be searchable in the UI using http.[HEADERNAME]
 
-```
-[headers-http-response]
-location=type:string
-server=type:string
-```
+Moved to https://molo.ch/settings#headers-http-response
 
 ==headers-email==
-This section makes it easy to specify email headers to index.  They will be searchable in the UI using email.[HEADERNAME]
 
-```
-[headers-email]
-x-priority=type:integer
-```
+Moved to https://molo.ch/settings#headers-email
 
 ==right-click==
 
-Starting with Moloch 0.11.4 it is possible to configure right click actions on any SPI data fields.  Currently the only actions supported are url opening actions, but other action types will be added in the future.  Right click actions can be added based on either the field name or the category of the data.  They can be added either in the configuration file or by enabled WISE data sources.
-
-Configuration File Sample:
-```
-[right-click]
-VTIP=url:https://www.virustotal.com/en/ip-address/%TEXT%/information/;name:Virus Total IP;category:ip
-VTHOST=url:https://www.virustotal.com/en/domain/%HOST%/information/;name:Virus Total Host;category:host
-VTURL=url:https://www.virustotal.com/latest-scan/%URL%;name:Virus Total URL;category:url
-```
-
-Each line in the right-click section contains possible actions
-{|
-|'''Piece'''
-|'''Notes'''
-|-
-|[key]=
-|The key must be unique and is also used as the right click menu name if the '''name''' field is missing
-|-
-|url
-|The url to open if selected.  There are some basic URL substitutions defined below.
-|-
-|name
-|The menu text to display
-|-
-|category
-|If the field that is right clicked on has this category then display this menu item.  All right click entries must have either a '''category''' or '''fields''' variable defined.
-|-
-|fields
-|A comma separated list of field names.  If the field that is right clicked on has one the field expressions in the list then display this menu item.  All right click entries must have either a '''category''' or '''fields''' variable defined.
-|-
-|regex
-|A regex to use on the right clicked text to extract a piece for the URL.  The first matching group is substituted for %REGEX% in the url.  If the regex doesn't match at all then the menu isn't displayed.
-|-
-|users
-|A comma separated list of user names that can see the right click item.  If not set then all users can see the right click item.
-|}
-
-The possible URL Substitutions are
-{|
-|'''URL Substitutions'''
-|'''Notes'''
-|-
-|%TEXT%
-|The text clicked on in raw form
-|-
-|%URL%
-|An URL extracted from the text clicked on
-|-
-|%HOST%
-|A hostname extracted from the text clicked on.  Sometimes the same as %TEXT% sometimes a subset.
-|-
-|%REGEX%
-|The first regex group match
-|}
-
-The categories that Moloch uses are
-{|
-|'''Category'''
-|'''Notes'''
-|-
-|asn
-|An ASN field
-|-
-|country
-|A three letter country code
-|-
-|host
-|A domain or host name
-|-
-|ip
-|An ip address
-|-
-|md5
-|A md5 of a payload, such as for http body or smtp attachment
-|-
-|port
-|The TCP/UDP port
-|-
-|rir
-|The Regional Internet Registry
-|-
-|url
-|A URL
-|-
-|user
-|A user name or email address
-|}
+Moved to https://molo.ch/settings#right-click
 
 ==packet-drop-ips==
-(Since 0.16.1) This section allows you to specify ips or cidrs to drop from being processed.  This is different from a bpf filter since the packets will actually reach moloch-capture (and counted) but won't be fully processed.  However if you have many ranges/ips to drop it can be more efficient then bpfs. It is possible to also allow ranges inside of dropped ranges using the "allow" keyword.  Order added doesn't matter, searching always finds the best match.
 
-```
-[packet-drop-ips]
-10.0.0.0/8=drop
-10.10.0.0/16=allow
-10.10.10.0/24=drop
-10.10.10.10=allow
-```
+Moved to https://molo.ch/settings#packet-drop-ips
 
 ==PCAP at Rest Encryption==
-(Since version 0.17.0, 1.5.3 recommended) Moloch provides support for PCAP at rest encodings.
-Two forms of encodings are presently supported: "aes-256-ctr" and "xor-2048".
-Please note that xor-2048 does not provide the same level of protection as aes-256-ctr.
 
-The current implementation is based around openssl.
-The encoding that you wish to use is configured in the config file by setting the <code>simpleEncoding</code> variable. 
-The simpleEncoding may be set either globally or per node.
-
-Each file on disk is encoded by a unique data encryption key (dek).
-The dek is encrypted using a key encryption key (kek) when stored.
-The encrypted dek, the id of the kek, and the initialization vector (IV) are all stored per file in Elasticsearch.
-Which kek is used when creating files, is selected with the <code>simpleKEKId</code> variable.  
-The simpleKEKId may be set either globally or per node.
-
-The kek passwords that may be used should be placed in a <code>[keks]</code> section of the config file.
-There is one line for each kekid to kek mapping.
-An easy way to create kek passwords is <code>openssl rand -base64 30</code>.
-Remember a kek is password used to encrypt the dek and NOT the password used to encrypt the files.
-The dek is what is used to encrypt the files, and is unique per file.
-
-'''You MUST secure your config file.'''
-
-You are not required to use the same keks on all nodes, however, you can if you wish.
-It is recommended that you rotate your keks occasionally (timing dependent on your risk tolerance) and create new keks to be used.
-'''Do NOT delete the old keks until all pcaps which have been encoded with those keks have been expired.'''
-
-Currently it is not possible to re-encrypt a data encryption key, however, this should be possible in the future with a db.pl command.
-
-Example:
-<pre>
-[default]
-pcapWriteMethod=simple
-simpleEncoding=aes-256-ctr
-simpleKEKId=kekid1
-
-[keks]
-kekid1=Randomkekpassword1
-kekid2=Randomkekpassword2
-</pre>
-
-Advantages
-* Don't need to mess with disk encryption
-* Access to just the host doesn't give you access to the pcap file
-
-Disadvantages
-* Normal pcap tools will no longer work
-* If the files index in elasticsearch gets corrupt, you can not reingest the files
+Moved to https://molo.ch/settings#packet-drop-ips
 
 = Plugins =
 
@@ -518,64 +88,11 @@ See https://github.com/aol/moloch/wiki/WISE
 
 == Netflow ==
 
-Moloch can generate netflow for all sessions it saves SPI data for.  Add `netflow.so` to the `plugins=` line in the config file.
-
-
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-| netflowSNMPInput
-| 0
-| What to fill in the input field
-|-
-| netflowSNMPOutput
-| 0
-| What to fill in the output field
-|-
-| netflowVersion
-| 5
-| Version of netflow to send: 1, 5, 7
-|-
-| netflowDestinations
-| EMPTY
-| Semicolon ';' separated list of host:port destinations to send the netflow
-|}
+Moved to https://molo.ch/settings#netflow
 
 == Suricata ==
 
-Since 1.5 Moloch can enrich sessions with Suricata alerts.
-Suricata and Moloch must be running on the same machine and looking at the same traffic for the plugin to work.
-Sessions that have been enriched will have several new fields, all starting with suricata, and will be displayed in a Suricata section of the standard Moloch session UI.
-Moloch matches sessions based on the 5 tuple from the alert.json or eve.json file, only using items with event_type of alert.
-A very simple query to find all sessions that have Suricata data is <code>suricata.signature == EXISTS!</code>.
-Note, there isn't a special Suricata UI inside Moloch, this is just adding new fields to Moloch sessions like wise or tagger do.  The Suricata enrichment is done by moloch-capture, so moloch-capture must see the traffic.
-
-Add <code>suricata.so</code> to the <code>plugins=</code> line in the config file.
-
-{|
-|'''Setting'''
-|'''Default'''
-|'''Description'''
-|-
-|suricataAlertFile
-|REQUIRED
-|The full path to either the alert.json or eve.json file, make sure the `dropUser` or `dropGroup` can open the file
-|-
-|suricataExpireMinutes
-|60
-|(Since 1.5.1) The number of minutes to keep Suricata alerts in memory before expiring them based on the Suricata alert timestamp.  For example if a Suricata alert has a timestamp of 1am, the default is to keep looking for matching traffic until 2am (60 minutes).
-|}
-
-Sample Config:
-<pre>
-# Add suricata.so to your plugins line, or add a new plugins line
-plugins=suricata.so
-
-# suricataAlertFile should be the full path to your alert.json or eve.json file
-suricataAlertFile=/nids/suricata/eve.json
-</pre>
+Moved to https://molo.ch/settings#suricata
 
 == Tagger ==
 
@@ -583,69 +100,4 @@ See https://github.com/aol/moloch/wiki/plugins:Tagger and https://github.com/aol
 
 =High Performance Settings=
 
-Sample config items for max performance with 0.16.1 or higher.  Most of the defaults are fine.  Reading [[Moloch FAQ - Why am I dropping packets | https://github.com/aol/moloch/wiki/FAQ#Why_am_I_dropping_packets]] and https://github.com/pevma/SEPTun or https://github.com/pevma/SEPTun-Mark-II may be helpful.
-
-<pre>
-# MOST IMPORTANT, use basic magicMode, libfile kills performance
-magicMode=basic
-
-pcapReadMethod=tpacketv3
-tpacketv3BlockSize=8388608
-
-# Increase by 1 if still getting Input Drops
-tpacketv3NumThreads=2
-
-# Defaults
-pcapWriteMethod=simple
-pcapWriteSize = 2560000
-
-# Start with 5 packet threads, increase by 1 if getting thread drops.  Should be about 1.5 x # Gbps that need to be captured
-packetThreads=5
-
-# Increase the size of ES messages and compress them for lower traffic rates
-dbBulkSize=4000000
-compressES=true
-
-# Set to number of packets a second, if still overflowing try 400k
-maxPacketsInQueue = 300000
-
-# Uncomment to disable features you don't need
-# parseQSValue=false
-# parseCookieValue=false
-</pre>
-
-The following rules can help greatly reduce the number of SPI sessions being written to disk
-<pre>
----
-version: 1
-rules:
-- name: "Dont write tls packets or check yara after 10 packets, still save SPI"
-  when: "fieldSet"
-  fields:
-    protocols:
-    - tls
-  ops:
-    _dontCheckYara: 1
-    _maxPacketsToSave: 10
-
-- name: "Dont save SPI sessions to ES with only 1 src packet"
-  when: "beforeFinalSave"
-  fields:
-    packets.src: 1
-    packets.dst: 0
-    tcpflags.syn: 1
-  ops:
-    _dontSaveSPI: 1
-
-- name: "Dont save SPI data for listed hostnames tracked by dst ip:port, use on cloud destinations"
-  when: "fieldSet"
-  fields:
-    host.http:
-    - ad.doubleclick.net
-    protocols:
-    - tls
-  ops:
-    _dontSaveSPI: 1
-    _maxPacketsToSave: 1
-    _dropByDst: 10
-</pre>
+Moved to https://molo.ch/settings#high-performance-settings
