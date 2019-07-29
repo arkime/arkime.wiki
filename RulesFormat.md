@@ -25,7 +25,7 @@ rules:
 ## When
 
 Possible values for the when field, only available when using a field check:
-* sessionSetup     - Check just during the first few packets of a session
+* sessionSetup     - Check just during the first few packets of a session.
 * afterClassify    - Check after the session has run thru the classifiers
 * fieldSet         - Check when ever a field has been set
 * beforeMiddleSave - Check before doing a mid save
@@ -33,6 +33,7 @@ Possible values for the when field, only available when using a field check:
 * beforeBothSave   - Check before either a mid or final save
 
 Possible values for the when field, only available when using a bpf check:
+* sessionSetup     - Check just during the first few packets of a session. The config settings dontSaveBPFs and minPacketsSaveBPFs are converted to sessionSetup rules.
 * everyPacket      - Check after every packet
 
 ## Fields
