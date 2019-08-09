@@ -8,12 +8,10 @@
 
 [[Deployment Architectures and Samples|Architecture]]
 
-[[Settings]]
+[[Settings|https://molo.ch/settings]]
 
-[[API]]
-
-[[Multiple Host HOWTO]]
+[[API|https://molo.ch/api]]
 
 [[Presentations]]
 
-[[Articles-about-Moloch]]
+[[Articles-about-Moloch|https://molo.ch/articles]]
