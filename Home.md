@@ -1,4 +1,4 @@
-# Welcome to the Moloch wiki!
+The Moloch wiki has moved to https://molo.ch/docshome
 
 ### Please join [Slack](https://slackinvite.molo.ch) for help or submit bugs to [github](https://github.com/aol/moloch/issues)
 
@@ -6,12 +6,10 @@
 
 [[FAQ|https://molo.ch/faq]]
 
-[[Deployment Architectures and Samples|Architecture]]
+[[Deployment Architectures and Samples|https://molo.ch/architecture]]
 
 [[Settings|https://molo.ch/settings]]
 
 [[API|https://molo.ch/api]]
-
-[[Presentations]]
 
 [[Articles-about-Moloch|https://molo.ch/articles]]
