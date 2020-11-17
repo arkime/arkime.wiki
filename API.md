@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/api
+This page has moved to https://arkime.com/api
