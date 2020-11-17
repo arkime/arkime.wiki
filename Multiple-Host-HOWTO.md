@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/multihost
+This page has moved to https://arkime.com/multihost
