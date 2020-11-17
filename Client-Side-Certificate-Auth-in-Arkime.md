@@ -1,4 +1,4 @@
-Nginx (and other web servers) can be used to provide TLS client side certificate authentication for Moloch. 
+Nginx (and other web servers) can be used to provide TLS client side certificate authentication for Arkime. 
 
 
 ***
@@ -6,7 +6,7 @@ Nginx (and other web servers) can be used to provide TLS client side certificate
 Change config for nginx:
 * parse out _CN_ and _Serial_ 
 * add _CN_ as username to access log
-* pass _CN_ and _Serial_ to Moloch (==backend)
+* pass _CN_ and _Serial_ to Arkime (==backend)
 
 ```
 
@@ -47,9 +47,9 @@ server {
 	location / {
 		root /var/www/;
 	}
-	location ~ ^/moloch$ {
+	location ~ ^/arkime$ {
 
-	  proxy_pass http://_PUT_YOUR_MOLOCH_SERVER_IP_AND_PORT_HERE_;
+	  proxy_pass http://_PUT_YOUR_Arkime_SERVER_IP_AND_PORT_HERE_;
 	  proxy_read_timeout 600;
 	}
 }  
@@ -61,7 +61,7 @@ server {
 
 
 
-Change config for Moloch:
+Change config for Arkime:
  * set userNameHeader to the **lower case version** of the header nginx is setting.
 
 
@@ -72,4 +72,4 @@ userNameHeader=x-client-ssl-serial
 ```
 
 
-> Using the Moloch UI make sure the "Web Auth Header" is checked for the users.
+> Using the Arkime UI make sure the "Web Auth Header" is checked for the users.
