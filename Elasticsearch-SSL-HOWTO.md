@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/esssl
+This page has moved to https://arkime.com/esssl
