@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/rulesformat
+This page has moved to https://arkime.com/rulesformat
