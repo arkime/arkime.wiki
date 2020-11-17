@@ -1,15 +1,15 @@
-The Moloch wiki has moved to https://molo.ch/docshome
+The Arkime wiki has moved to https://arkime.com/learn
 
-### Please join [Slack](https://slackinvite.molo.ch) for help or submit bugs to [github](https://github.com/aol/moloch/issues)
+### Please join [Slack](https://slackinvite.arkime.com) for help or submit bugs to [github](https://github.com/arkime/arkime/issues)
 
-### Try the Moloch [demo](https://demo.molo.ch/?date=-1) instance, user: moloch  pass: moloch
+### Try the Arkime [demo](https://demo.arkime.com/?date=-1) instance, user: arkime  pass: arkime
 
-[[FAQ|https://molo.ch/faq]]
+[[FAQ|https://arkime.com/faq]]
 
-[[Deployment Architectures and Samples|https://molo.ch/architecture]]
+[[Deployment Architectures and Samples|https://arkime.com/architecture]]
 
-[[Settings|https://molo.ch/settings]]
+[[Settings|https://arkime.com/settings]]
 
-[[API|https://molo.ch/api]]
+[[API|https://arkime.com/api]]
 
-[[Articles-about-Moloch|https://molo.ch/articles]]
+[[Articles About Arkime|https://arkime.com/articles]]
