@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/tagger
+This page has moved to https://arkime.com/tagger
