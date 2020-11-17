@@ -1,4 +1,4 @@
-Other FPC systems out there that might be useful to compare against Moloch.
+Other FPC systems out there that might be useful to compare against Arkime.
 
 {|
 |'''Name'''
