@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/articles
+This page has moved to https://arkime.com/articles
