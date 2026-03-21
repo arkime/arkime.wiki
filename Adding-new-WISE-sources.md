@@ -1,1 +1,1 @@
-This page has moved to https://molo.ch/wisesources
+This page has moved to https://arkime.com/wisesources
