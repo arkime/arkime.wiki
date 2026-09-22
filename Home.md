@@ -2,7 +2,7 @@ The Arkime wiki has moved to https://arkime.com/learn
 
 ### Please join [Slack](https://slackinvite.arkime.com) for help or submit bugs to [github](https://github.com/arkime/arkime/issues)
 
-### Try the Arkime [demo](https://demo.arkime.com/?date=-1) instance, user: arkime  pass: arkime
+### Try the Arkime [demo](https://demo.arkime.com) instance
 
 [[FAQ|https://arkime.com/faq]]
 
